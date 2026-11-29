@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "kicad": {
+      "type": "stdio",
+      "command": "kicad-mcp-pro",
+      "args": [
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "KICAD_MCP_PROJECT_DIR": "plasma_board/plasma_board",
+        "KICAD_CLI_PATH": "${USERPROFILE}\\bin\\out\\kicad-10.0.8-portable\\bin\\kicad-cli.exe",
+        "KICAD_CONFIG_HOME": "${USERPROFILE}\\bin\\out\\kicad-10.0.8-portable\\config",
+        "KICAD_MCP_PROFILE": "expert",
+        "KICAD_MCP_OPERATING_MODE": "experimental"
+      }
+    }
+  }
+}
