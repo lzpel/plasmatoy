@@ -1,3 +1,12 @@
 .venv/
 __pycache__/
 out/
+
+# KiCad: ローカル状態・ロック・履歴・生成物
+*.kicad_prl
+~*.lck
+fp-info-cache
+*-backups/
+.history/
+.kicad-mcp/
+plasma_board/plasma_board/output/
