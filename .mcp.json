@@ -8,7 +8,7 @@
         "stdio"
       ],
       "env": {
-        "KICAD_MCP_PROJECT_DIR": "board20261206",
+        "KICAD_MCP_PROJECT_DIR": "board00",
         "KICAD_CLI_PATH": "${USERPROFILE}\\bin\\out\\kicad-10.0.8-portable\\bin\\kicad-cli.exe",
         "KICAD_CONFIG_HOME": "${USERPROFILE}\\bin\\out\\kicad-10.0.8-portable\\config",
         "KICAD_MCP_PROFILE": "expert",

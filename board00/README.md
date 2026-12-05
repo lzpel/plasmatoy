@@ -1,4 +1,4 @@
-# board20261206
+# board00
 
 プラズマトイの駆動基板。KiCad 10 のプロジェクト 1 つに、給電・制御・共振×3 の 5 回路をまとめている。
 設計の経緯は [notes/20261205-回路設計方針.md](../notes/20261205-回路設計方針.md) の設計案 2。
@@ -87,7 +87,7 @@ PPP MMM CCC
 回路図と基板は `gen/` のスクリプトから生成している。KiCad で直接編集してもよいが、スクリプトを再実行すると上書きされる。
 
 ```sh
-cd board20261206
+cd board00
 K=~/bin/out/kicad-10.0.8-portable
 python gen/gen_lib.py                 # board.kicad_sym, board.pretty
 python gen/gen_sch.py                 # 回路図 4 ファイル

@@ -1,5 +1,5 @@
 #!/bin/sh
-# usage: gen/drc.sh  (run from board20261206/) - DRC summary by type
+# usage: gen/drc.sh  (run from board00/) - DRC summary by type
 K=~/bin/out/kicad-10.0.8-portable
 export KICAD_CONFIG_HOME="$(cygpath -w $K/config)"
 T="${TMPDIR:-/tmp}/board_drc.json"
