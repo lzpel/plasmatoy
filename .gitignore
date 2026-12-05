@@ -9,4 +9,5 @@ fp-info-cache
 *-backups/
 .history/
 .kicad-mcp/
-plasma_board/plasma_board/output/
+board*/output/
+*.kicad_sch.*.bak

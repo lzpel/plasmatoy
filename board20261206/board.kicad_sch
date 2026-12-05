@@ -1,0 +1,471 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "0eed6208-628e-5149-b4a5-65f8c49fded3")
+	(paper "A4")
+	(title_block
+		(title "plasmatoy 基板 20261206 全体図")
+		(date "2026-12-06")
+		(rev "0.2")
+		(comment 1 "1 枚の基板に 5 つの回路を面付けし、ミシン目で割って使う")
+		(comment 2 "P: 給電 (1xx) / M: 制御 (2xx) / A,B,C: 共振 (3xx,4xx,5xx)")
+		(comment 3 "基板間は 2.54mm 5 ピンヘッダ。どれも逆挿ししても壊れない並び")
+	)
+	(lib_symbols)
+	(polyline
+		(pts
+			(xy 172.72 55.88)
+			(xy 203.2 55.88)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f4f84626-3b74-56ea-b5a7-ddd128e62f2b")
+	)
+	(polyline
+		(pts
+			(xy 264.16 55.88)
+			(xy 279.4 55.88)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "578a2de4-d4d7-5611-803d-e2e21c164d37")
+	)
+	(polyline
+		(pts
+			(xy 172.72 96.52)
+			(xy 203.2 96.52)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "69ebc3ab-f0ea-5002-9851-90a17d114457")
+	)
+	(polyline
+		(pts
+			(xy 264.16 96.52)
+			(xy 279.4 96.52)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "27699525-e16f-5e89-b9ce-39bf075754dc")
+	)
+	(polyline
+		(pts
+			(xy 172.72 137.16)
+			(xy 203.2 137.16)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c87644a0-e510-5d48-86dc-b431d2352307")
+	)
+	(polyline
+		(pts
+			(xy 264.16 137.16)
+			(xy 279.4 137.16)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "82a8bdf9-a305-5fb3-be40-c66f29ae8007")
+	)
+	(polyline
+		(pts
+			(xy 5.08 96.52)
+			(xy 25.4 96.52)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3e93f693-bcc9-53d5-a309-5e19442c1a10")
+	)
+	(polyline
+		(pts
+			(xy 81.28 96.52)
+			(xy 111.76 96.52)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "966dfe86-0f6c-5cfa-a652-52975fa40bda")
+	)
+	(text "給電回路 P\n\nUSB-C PD 9V 要求\n5V なら 9V へ昇圧\n5V は VBUS から直接\nスイッチは 9V のみ"
+		(exclude_from_sim no)
+		(at 27.94 60.96 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "2f6dd400-3da1-52b4-a29f-4b6e5603131f")
+	)
+	(text "制御回路 M\n\nRaspberry Pi Pico\n既定発振器 (Pico 無しで全開)\nH ブリッジ DRV8871 x3\n位相・バースト・周波数を制御\n電流検出を ADC で読む"
+		(exclude_from_sim no)
+		(at 114.3 60.96 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "81303259-fe6d-5ec9-87f1-4ea80b42ea71")
+	)
+	(text "共振回路 A\n9V 矩形波 → 約 1.5kV\n電極 A へ"
+		(exclude_from_sim no)
+		(at 205.74 50.8 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "b760c40b-4d27-5a74-b861-7c695efe4dc6")
+	)
+	(text "HV"
+		(exclude_from_sim no)
+		(at 269.24 53.34 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "39d1868c-af07-5be0-9e80-1bc3004f3802")
+	)
+	(text "共振回路 B\n9V 矩形波 → 約 1.5kV\n電極 B へ"
+		(exclude_from_sim no)
+		(at 205.74 91.44 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "ea5cf20a-5dd1-5413-95a2-de109799c74e")
+	)
+	(text "HV"
+		(exclude_from_sim no)
+		(at 269.24 93.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "482d3601-0fe6-53a6-b8f6-3f92b32522fc")
+	)
+	(text "共振回路 C\n9V 矩形波 → 約 1.5kV\n電極 C へ"
+		(exclude_from_sim no)
+		(at 205.74 132.08 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left)
+		)
+		(uuid "be3c497f-d31e-57b9-b0ea-c00fb298ee1f")
+	)
+	(text "HV"
+		(exclude_from_sim no)
+		(at 269.24 134.62 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "15bd36c4-91ed-594b-9fa2-bcc13289b7f9")
+	)
+	(text "USB-C"
+		(exclude_from_sim no)
+		(at 7.62 93.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "ab66bc2e-1f78-5285-a737-ded738052563")
+	)
+	(text "J102 - J201\n9V, GND, 5V, GND, 9V"
+		(exclude_from_sim no)
+		(at 82.55 104.14 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "20607cfb-aa01-55bd-a2fc-d66686a44b81")
+	)
+	(text "J202 - J301\nJ203 - J401\nJ204 - J501\nOUT_A, GND, SENSE, GND, OUT_B"
+		(exclude_from_sim no)
+		(at 111.76 156.21 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "e41178c9-f91c-5764-b1dd-9684541c8cf0")
+	)
+	(text "破線は基板間のピンヘッダ接続 (回路図上は別ネット。基板を割ってからケーブルかヘッダで結ぶ)\n面付け:  P | M | A / B / C   (基板 board.kicad_pcb)"
+		(exclude_from_sim no)
+		(at 25.4 167.64 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left)
+		)
+		(uuid "a01e7de0-0a90-58e1-990a-20900062a2f8")
+	)
+	(sheet
+		(at 25.4 40.64)
+		(size 55.88 111.76)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "c860278f-30c1-5546-85bb-c3b1efb67aec")
+		(property "Sheetname" "P_power"
+			(at 25.4 39.878 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 25.4 153.162 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/0eed6208-628e-5149-b4a5-65f8c49fded3"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 40.64)
+		(size 60.96 111.76)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "780987d7-65e0-57aa-bc73-e75a55e16b12")
+		(property "Sheetname" "M_control"
+			(at 111.76 39.878 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "control.kicad_sch"
+			(at 111.76 153.162 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/0eed6208-628e-5149-b4a5-65f8c49fded3"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 40.64)
+		(size 60.96 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "803f883b-e44b-5e0e-9799-19b5185026c7")
+		(property "Sheetname" "A_resonant"
+			(at 203.2 39.878 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 203.2 71.882 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/0eed6208-628e-5149-b4a5-65f8c49fded3"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 81.28)
+		(size 60.96 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "4db0aad7-91a2-5e22-bd9d-dbaaabe40f80")
+		(property "Sheetname" "B_resonant"
+			(at 203.2 80.518 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 203.2 112.522 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/0eed6208-628e-5149-b4a5-65f8c49fded3"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 203.2 121.92)
+		(size 60.96 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "b46a3f6b-1109-5fb0-b13b-2e649d4089f9")
+		(property "Sheetname" "C_resonant"
+			(at 203.2 121.158 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 203.2 153.162 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/0eed6208-628e-5149-b4a5-65f8c49fded3"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
