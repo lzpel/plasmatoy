@@ -4,23 +4,33 @@
     python board01/sim/board.py
 
 sim.py / ring.py との違い (回路図に合わせた点):
-    - 比較器は MCP6562 相当 (オフセット数 mV, ヒステリシス 5 mV, 遅延 約 50 ns)。線形域は使えない
+    - トランスは XRSUTFEE16-H1 (一次 12 回, 二次 1350 回)。sim.py / ring.py は前の FL2810-1L のまま
+    - 比較器は LM393 相当 (オフセット数 mV, ヒステリシスなし, オープンコレクタを 3.3 V へ 2.2k でプルアップ)
+      遅延は入力の大きさで変わる: 5 mV で 1.3 us, 大振幅で 0.3 us になる簡易モデル
     - ドライバは DRV8838 相当 (PH = 比較器出力, EN = RUN, 遅延 160 ns, オン抵抗 上下合計 0.28 ohm)
       EN = 0 で両出力 Low (ブレーキ)
     - 検出信号は 2.2k + 10n + 2.2k で 1.65 V に持ち上げて比較器へ
     - 前のチャンネルの検出信号を 22k + 22k / 47k で比較器の反転入力へ (eps = 約 0.5)
-    - リミッタは SENSE のピーク (BAT54 + 1n + 4.7k/4.7k で半分) と共通の VLIM を比べ、超えたら EN を落とす
+    - リミッタは SENSE のピーク (1N5819WS + 1n + 4.7k/4.7k で半分) と共通の VLIM を比べ、超えたら EN を落とす
     - 起動は VLIM が立ち上がって EN が入る瞬間のエッジに頼る (Pico なし)。
       ピーク検波の出力を 100k で 0.3 V に持ち上げ、入力バイアスが落ち着くまで EN を入れない
-部品値の仮定 (k, CW, CE, 負荷) は sim.py と同じ。
+部品値の仮定 (k, CW, CE, 負荷) は sim.py と同じ。SENSE の TVS は P6SMB6.8CA の 0 V での容量 (約 2.2 nF)。
 """
 import math
 import sys
 
 import sim
 
-P0 = dict(sim.BASE, LX=10e-6, RON=0.14, R1=220.0, CTVS=400e-12, TPD=160e-9,
+P0 = dict(sim.BASE, LP=36e-6, RP=0.2, N=1350 / 12, RS=505.0,
+          LX=10e-6, RON=0.14, R1=330.0, CTVS=2.2e-9, TPD=160e-9,
           VLIM=0.70, TAU_LIM=1e-3, TSTOP=8e-3, TRAMP=0.3e-3, EPS_R=22e3)
+
+
+def lm393(name, pos, neg, vos, out):
+    """内部ノード x が -1..1 を動く時間で遅延を表す。出力は 3.3 V 系の矩形波。"""
+    return f"""B{name} 0 x{name} I = 1u*(3.3*tanh((v({pos}) - v({neg}) + {vos})/0.021) - 50*(max(v(x{name}) - 1, 0) + min(v(x{name}) + 1, 0)))
+CX{name} x{name} 0 1p
+BO{name} {out} 0 V = v(v33)*(0.5 + 0.5*tanh(20*v(x{name})))"""
 
 
 def channel(p, x, prev=None, ce=1.0, rl=None, vos=0.0, vlim=None, nxt=None):
@@ -64,20 +74,20 @@ CIN{x} s{x} 0 15p
 * ---- summing node for the neighbours
 RN{x} n{x} vmid 47k
 CN{x} n{x} 0 8p
-* ---- feedback comparator (offset {vos*1e3:.0f} mV, hysteresis 5 mV)
-BQ{x} qi{x} 0 V = v(v33)*(0.5 + 0.5*tanh(3000*(v(s{x}) - v(n{x}) + {vos} + 0.0025*(2*v(q{x})/3.3 - 1))))
+* ---- feedback comparator (offset {vos*1e3:.0f} mV)
+{lm393('Q' + x, 's' + x, 'n' + x, vos, 'qi' + x)}
 RQ{x} qi{x} q{x} 100
 CQ{x} q{x} 0 470p
 * ---- limiter: peak detector, halved for the comparator and the ADC; VLIM is shared, no added hysteresis
-DPK{x} slo{x} pk{x} DSCH
+DPK{x} slo{x} pk{x} DPKM
 CPK{x} pk{x} 0 1n
 RPK1{x} pk{x} pkh{x} 4.7k
 RPK2{x} pkh{x} 0 4.7k
 RPB{x} pkh{x} v33 100k
-BOK{x} oki{x} 0 V = v(v33)*(0.5 + 0.5*tanh(3000*(v(vlim) - v(pkh{x}) + {vos} + 0.0025*(2*v(ok{x})/3.3 - 1))))
+{lm393('K' + x, 'vlim', 'pkh' + x, vos, 'oki' + x)}
 ROK{x} oki{x} ok{x} 100
 COK{x} ok{x} 0 470p
-RRUN{x} ok{x} run{x} 2.2k
+RRUN{x} ok{x} run{x} 100
 REN{x} run{x} 0 100k
 CRUN{x} run{x} 0 10p
 """
@@ -105,6 +115,7 @@ RLF vls vlim 100k
 CLF vlim 0 {p['TAU_LIM'] / 100e3}
 .model DTVS D(BV=6.4 IBV=1m RS=1 CJO=1p)
 .model DSCH D(IS=2u N=1.05 RS=5 CJO=10p)
+.model DPKM D(IS=5u N=1.05 RS=0.2 CJO=110p)
 {body}
 .options method=gear
 .control
@@ -141,7 +152,7 @@ def report(label, chans, p, d):
             ip = d[f'i(lp{k})'][j0:j1]
             br = [u - v for u, v in zip(d[f'v(oa{k})'][j0:j1], d[f'v(ob{k})'][j0:j1])]
             z = sim.phasor(ts, hv, f) / href
-            row.append(dict(v=sim.rms(hv), pk=max(abs(v) for v in hv), i=sim.rms(ip),
+            row.append(dict(v=sim.rms(hv), pk=max(abs(v) for v in hv), i=sim.rms(ip), ipk=max(abs(v) for v in ip),
                             ph=math.degrees(math.atan2(z.imag, z.real)) % 360,
                             pin=sum(u * v for u, v in zip(br, ip)) / len(ts) + 2 * p['RON'] * sim.rms(ip) ** 2))
         win.append((f, row))
@@ -153,7 +164,7 @@ def report(label, chans, p, d):
     state = '同期' if drift < 2.0 else f'位相が流れる ({drift:.0f} deg / 2 区間)'
     print(f"  {label}: f = {f/1e3:.1f} kHz, {state}, 入力合計 {sum(r['pin'] for r in row):.2f} W, 起動 {t_on*1e3:.2f} ms")
     for x, r in zip(chans, row):
-        print(f"      {x}: HV {r['v']:5.0f} Vrms (peak {r['pk']:5.0f})  位相 {r['ph']:6.1f} deg  一次 {r['i']:4.2f} A  入力 {r['pin']:5.2f} W")
+        print(f"      {x}: HV {r['v']:5.0f} Vrms (peak {r['pk']:5.0f})  位相 {r['ph']:6.1f} deg  一次 {r['i']:4.2f} A (peak {r['ipk']:4.2f})  入力 {r['pin']:5.2f} W")
 
 
 def case(label, chans, load=1.0, **kw):
@@ -179,6 +190,10 @@ def main():
     case('9 A,B,C リンクなし (各自独立)', ABC, fwd=False)
     case('10 A,B,C 片方向、VLIM 0.5 V', ABC, VLIM=0.5)
     case('11 A,B,C 片方向、オフセットを逆符号に', ABC, vos=dict(A=-0.005, B=0.005, C=-0.003))
+    case('12 A 単独、VLIM 0.5 V', ['A'], VLIM=0.5)
+    case('13 A 単独、巻線容量 15 pF', ['A'], CW=15e-12)
+    case('14 A 単独、結合係数 0.90', ['A'], K=0.90)
+    case('15 A 単独、結合係数 0.98', ['A'], K=0.98)
 
 
 if __name__ == '__main__':

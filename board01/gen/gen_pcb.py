@@ -42,15 +42,15 @@ PANEL_W = RX + RW
 # ---------------------------------------------------------------- placement (local mm, rotation deg)
 P_PARTS = {
     'J101': (36.0, 15.7, 0), 'R101': (29.0, 17.2, 90), 'R102': (27.0, 17.2, 90),
-    'F101': (35.5, 6.5, 0), 'D101': (28.5, 7.2, 90), 'C101': (24.0, 12.0, 0),
+    'F101': (35.5, 6.5, 0), 'D101': (28.5, 6.75, 90), 'C101': (23.6, 12.2, 0),
     'Q101': (22.5, 5.5, 0), 'R103': (22.5, 2.2, 0), 'C102': (18.8, 2.2, 0), 'R104': (26.4, 2.2, 0),
-    'SW101': (42.4, 5.5, 90), 'C103': (15.0, 12.0, 0), 'R105': (10.5, 3.0, 0), 'D102': (14.4, 3.0, 0),
+    'SW101': (42.4, 5.5, 90), 'C103': (15.0, 10.5, 0), 'C104': (15.0, 13.75, 0), 'R105': (10.5, 3.0, 0), 'D102': (14.4, 3.0, 0),
     'J102': (4.5, 10.0, 0),
 }
 M_PARTS = {
     'U201': (12.5, 27.5, 0), 'R205': (25.75, 21.25, 0),
     'D201': (21.5, 57.0, 0), 'C204': (15.5, 57.0, 0),
-    'J201': (49.5, PY + 10.0, 0), 'C201': (39.5, PY + 14.5, 0),
+    'J201': (49.5, PY + 10.0, 0), 'C201': (39.5, PY + 13.0, 0), 'C207': (39.5, PY + 16.25, 0),
     'U202': (27.0, 78.5, 0), 'C202': (27.0, 82.0, 0), 'C203': (27.0, 75.25, 0),
     'R201': (21.5, 75.0, 0), 'R202': (21.5, 77.0, 0), 'C205': (21.5, 80.0, 0),
     'RV201': (8.0, 63.0, 0), 'R203': (13.5, 61.5, 0), 'C206': (13.5, 63.25, 0), 'R204': (13.5, 65.0, 0),
@@ -59,19 +59,19 @@ CX0 = 24.5
 # channel template: suffix -> (u, v, rot); refs are <prefix><channel><suffix>
 CH = {
     'J%d0': (25.0, 11.0, 180), 'U%d0': (18.5, 11.0, 180), 'C%d0': (19.0, 15.0, 270), 'C%d1': (15.0, 13.0, 180),
-    'R%d9': (11.0, 8.0, 0), 'U%d1': (4.0, 6.0, 0), 'C%d2': (4.0, 1.5, 0),
-    'R%d1': (1.5, 10.0, 0), 'C%d3': (5.75, 10.0, 0),
-    'R%d2': (1.5, 12.25, 0), 'R%d4': (5.75, 12.25, 0), 'R%d0': (10.5, 12.5, 0),
-    'R%d5': (1.5, 14.5, 0), 'R%d3': (5.75, 14.5, 0), 'D%d0': (10.5, 14.75, 0),
-    'R%d8': (1.5, 16.75, 0), 'C%d4': (5.75, 16.75, 0), 'R%d6': (10.5, 17.0, 0),
-    'R%d7': (5.75, 19.0, 0), 'C%d5': (10.5, 19.25, 0),
+    'R%d9': (11.5, 7.5, 0), 'R4%d': (11.5, 4.5, 0), 'U%d1': (4.0, 6.0, 0), 'C%d2': (4.75, 1.5, 180),
+    'R%d1': (1.5, 10.25, 0), 'C%d3': (6.0, 10.25, 0),
+    'R%d2': (1.5, 12.75, 0), 'R%d4': (6.0, 12.75, 0), 'R%d0': (11.0, 12.0, 0),
+    'R%d5': (1.5, 15.25, 0), 'R%d3': (6.0, 15.25, 0), 'D%d0': (11.0, 14.5, 0),
+    'R%d8': (1.5, 17.75, 0), 'C%d4': (6.0, 17.75, 0), 'R%d6': (11.0, 17.25, 0),
+    'R%d7': (6.0, 20.25, 0), 'C%d5': (11.0, 20.0, 0),
 }
 for n, y0 in zip((1, 2, 3), RY):
     for pat, (u, v, r) in CH.items():
         M_PARTS[pat[0] + '2' + pat[1:] % n] = (CX0 + u, y0 + v, r)
 R_PARTS = {       # template refs (3xx); 4xx/5xx reuse the same positions
-    'J301': (4.5, 11.0, 180), 'C301': (10.5, 16.1, 0), 'L301': (17.5, 16.8, 0), 'T301': (27.5, 6.5, 180),
-    'R301': (24.5, 14.2, 0), 'D301': (26.5, 18.6, 0), 'C302': (38.0, 17.5, 180), 'J302': (43.5, 17.5, 0),
+    'J301': (4.5, 11.0, 180), 'C301': (10.8, 19.8, 0), 'L301': (13.6, 15.0, 0), 'T301': (26.8, 11.0, 0),
+    'R301': (12.5, 9.2, 180), 'D301': (13.2, 2.9, 180), 'C302': (38.8, 11.0, 270), 'J302': (43.0, 7.25, 0),
 }
 R_GND_X = 13.5      # GND pour on resonant boards only on the low-voltage end (x < this)
 FINE_PITCH = ('U210', 'U220', 'U230')    # 0.5 mm pitch: pad gap is below the default clearance
@@ -84,8 +84,9 @@ TAB = 5.0
 POWER_PINS = ['J101.A4', 'F101.2', 'Q101.3', 'J201.1',
               'U210.2', 'U210.3', 'U220.2', 'U220.3', 'U230.2', 'U230.3']
 for i in (3, 4, 5):
-    POWER_PINS += ['J%d01.1' % i, 'J%d01.5' % i, 'C%d01.2' % i, 'T%d01.2' % i]
-HV_PINS = ['T301.7', 'T401.7', 'T501.7']
+    POWER_PINS += ['J%d01.1' % i, 'J%d01.5' % i, 'C%d01.2' % i, 'T%d01.4' % i]
+LIGHT_PINS = ['U202.3', 'C202.1', 'D201.2'] + [p % n for n in (1, 2, 3) for p in ('U2%d1.8', 'C2%d2.1')]   # mA loads on +5V_M
+HV_PINS = ['T301.11', 'T401.11', 'T501.11']
 
 
 def P(x, y):
@@ -105,7 +106,7 @@ def read_netlist():
         comps[c.get('ref')] = dict(
             value=c.findtext('value'), fp=c.findtext('footprint'),
             path=sp.get('tstamps') + c.findtext('tstamps').split()[0], sheet=sp.get('names'),
-            dnp='dnp' in props)
+            dnp='dnp' in props, lcsc=props.get('LCSC', ''))
     nets = {}
     for n in root.find('nets'):
         nets[n.get('name')] = [(x.get('ref'), x.get('pin')) for x in n]
@@ -242,10 +243,10 @@ def silk(board):
         y0 = RY[i]
         text(board, 'CH%d' % (i + 1), MX + 49.5, y0 + 20.2, 1.0)
         text(board, 'B G S G A', MX + 45.4, y0 + 11, 0.9, rot=90)
-        text(board, '%s  RESONANT' % n, RX + 16, y0 + 20.9, 1.0)
+        text(board, '%s  RESONANT' % n, RX + 22, y0 + 21.0, 1.0)
         text(board, 'B G S G A', RX + 8.9, y0 + 8.5, 0.9, rot=90)
-        text(board, 'HV 1.5kV', RX + 39.5, y0 + 20.7, 1.0)
-        text(board, 'DANGER', RX + 39.5, y0 + 13.6, 1.0)
+        text(board, 'HV 1.5kV', RX + 40.5, y0 + 3.2, 1.0)
+        text(board, 'DANGER', RX + 40.5, y0 + 18.5, 1.0)
     text(board, 'P  POWER', RX + 8, PY + 18.3, 1.2)
     text(board, '5V G 5V', RX + 8.9, PY + 10, 0.9, rot=90)
     text(board, 'ON', RX + 38.6, PY + 2.2, 0.9)
@@ -292,6 +293,9 @@ def place():
             fp.SetLocalClearance(FromMM(0.12))
         if c['dnp']:
             fp.SetDNP(True)
+        if c['lcsc']:
+            fp.SetField('LCSC', c['lcsc'])
+            fp.GetField('LCSC').SetVisible(False)
         fp.Reference().SetTextSize(VECTOR2I(FromMM(0.8), FromMM(0.8)))
         fp.Reference().SetTextThickness(FromMM(0.12))
         for pad in fp.Pads():
@@ -369,7 +373,7 @@ def finish():
     is_gnd = lambda name: name.startswith('GND') or name.endswith('/GND')
     first, best = set(), None
     for attempt in range(int(os.environ.get('ROUTE_ATTEMPTS', '14'))):
-        r = Router(board, OX, OY, rects, classes, skip)
+        r = Router(board, OX, OY, rects, classes, skip, LIGHT_PINS)
         failed = r.run(first, last=is_gnd, seed=attempt)
         hard = [f for f in failed if not is_gnd(f[0])]       # GND gaps are usually closed by the pour
         print('attempt %d: %d tracks, %d vias, failed: %d signal %s, %d GND' % (

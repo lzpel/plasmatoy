@@ -28,7 +28,7 @@ NECK = 2.0               # a Power net may be narrow within this distance of its
 
 
 class Router:
-    def __init__(self, board, ox, oy, rects, classes, skip=lambda name: False):
+    def __init__(self, board, ox, oy, rects, classes, skip=lambda name: False, light=()):
         self.b, self.ox, self.oy = board, ox, oy
         w = max(r[2] for r in rects)
         h = max(r[3] for r in rects)
@@ -36,6 +36,7 @@ class Router:
         self.ny = int(round(h / G)) + 1 + 2 * PAD
         self.plane = self.nx * self.ny
         self.classes, self.skip = classes, skip
+        self.light = set(light)        # 'REF.PAD' on Power nets that only draw mA: leaf branches with a narrow track
         shape = (2, self.ny, self.nx)
         self.m = {k: np.full(shape, -1, dtype=np.int32) for k in 'nwh'}
         self.hk = {'n': H_N, 'w': H_W, 'h': H_HV}
@@ -305,18 +306,25 @@ class Router:
                                     tight.add(self.idx(l, i + di, j + dj))
             state[net] = dict(cls=cls, acc=acc, root=root, cells=[set(a) for a in acc], neck=neck, tight=tight)
             dist = lambda u, v: abs(pads[u]['cx'] - pads[v]['cx']) + abs(pads[u]['cy'] - pads[v]['cy'])
-            intree, rest = [0], list(range(1, len(pads)))
-            while rest:                                   # Prim
-                u, v = min(((u, v) for u in intree for v in rest), key=lambda e: dist(*e))
+            islight = [cls == 'Power' and '%s.%s' % (p['ref'], p['num']) in self.light for p in pads]
+            intree = [islight.index(False)]
+            rest = [i for i in range(len(pads)) if i != intree[0]]
+            while rest:                                   # Prim; light pads join last, so they never feed others
+                heavy = [v for v in rest if not islight[v]]
+                u, v = min(((u, v) for u in intree for v in (heavy or rest)), key=lambda e: dist(*e))
                 rest.remove(v)
                 intree.append(v)
                 key = (name, '%s.%s' % (pads[u]['ref'], pads[u]['num']), '%s.%s' % (pads[v]['ref'], pads[v]['num']))
                 rank = 0 if cls == 'HV' else (3 if last(name) else (1 if key in first else 2))
+                if islight.count(True) and rank < 3:      # wide part of a mixed net before its narrow branches
+                    rank = 2 if islight[v] else 0.5
+                elif cls == 'Power' and self.light:       # driver outputs before the 5 V trunk walls them in
+                    rank = 0.4
                 jitter = rnd.uniform(0.85, 1.15) if seed else 1.0      # vary the order between attempts
-                conns.append((rank, dist(u, v) * jitter, net, u, v, key))
+                conns.append((rank, dist(u, v) * jitter, net, u, v, key, 'Default' if islight[v] else cls))
         conns.sort(key=lambda c: c[:2])
         failed = []
-        for rank, _, net, u, v, key in conns:
+        for rank, _, net, u, v, key, cls in conns:
             st = state[net]
             pads = self.pads[net]
 
@@ -332,15 +340,15 @@ class Router:
             else:
                 src = [q for q in self.access(net, pads[v], 'h' if st['cls'] == 'HV' else 'n')]
                 goal = [(pads[u]['cx'], pads[u]['cy'])]
-                path = self.search(net, st['cls'], src, st['cells'][ru], goal, st['neck']) if src else None
+                path = self.search(net, cls, src, st['cells'][ru], goal, st['neck']) if src else None
                 if path is None:
                     src = [q for q in self.access(net, pads[u], 'h' if st['cls'] == 'HV' else 'n')]
                     goal = [(pads[v]['cx'], pads[v]['cy'])]
-                    path = self.search(net, st['cls'], src, st['cells'][rv], goal, st['neck']) if src else None
+                    path = self.search(net, cls, src, st['cells'][rv], goal, st['neck']) if src else None
                 if path is None:
                     failed.append(key)
                     continue
-                self.commit(net, st['cls'], path, st['tight'])
+                self.commit(net, cls, path, st['tight'])
                 st['cells'][ru] |= set(path)
             st['cells'][ru] |= st['cells'][rv]
             st['root'][rv] = ru

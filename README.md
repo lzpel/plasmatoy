@@ -60,7 +60,7 @@ make run   # = uv run main.py → out/figure_*.svg を出力
 ![board01 給電回路](board01/sch_power.png)
 
 - 回路図の PDF は [board01/schematic.pdf](board01/schematic.pdf)
-- 設計の解説（PDF）は [technical_report_board01.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board01.pdf)（[リリース text-20261206](https://github.com/lzpel/plasmatoy/releases/tag/text-20261206)）
+- 設計の解説（PDF。トランスと部品を変更する前の版）は [technical_report_board01.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board01.pdf)（[リリース text-20261206](https://github.com/lzpel/plasmatoy/releases/tag/text-20261206)）
 - 実機は未製作。動作は ngspice のシミュレーションで確かめた範囲（詳細と未確認事項は [board01/README.md](board01/README.md)）
 
 ### パッシェン曲線（ソフトウェアS0: 何V・何Torrで光り始めるか）

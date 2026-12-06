@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "plasmatoy board01 A/B/C: 共振回路 (resonant board)")
-		(date "2026-12-06")
-		(rev "1.0")
+		(date "2026-12-07")
+		(rev "1.1")
 		(comment 1 "同じ回路を 3 枚 (A, B, C)。5V 矩形波 → 約 1.5kVrms")
 		(comment 2 "J1: A, GND, SENSE, GND, B")
 		(comment 3 "HV 側は基板端。沿面距離を確保すること")
@@ -544,6 +544,180 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:D_TVS"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_TVS"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Bidirectional transient-voltage-suppression diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode TVS thyrector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_TVS_0_1"
+				(polyline
+					(pts
+						(xy -2.54 1.27)
+						(xy -2.54 -1.27)
+						(xy 2.54 1.27)
+						(xy 2.54 -1.27)
+						(xy -2.54 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.27)
+						(xy 0 1.27)
+						(xy 0 -1.27)
+						(xy -0.508 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0)
+						(xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_TVS_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:L"
 			(pin_numbers
 				(hide yes)
@@ -862,195 +1036,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Diode:SMAJ5.0CA"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SMAJ5.0CA"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Diode_SMD:D_SMA"
-				(at 0 -5.08 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "400W bidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "bidirectional diode TVS voltage suppressor"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "D*SMA*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "SMAJ5.0CA_0_1"
-				(polyline
-					(pts
-						(xy -2.54 -1.27)
-						(xy 0 0)
-						(xy -2.54 1.27)
-						(xy -2.54 -1.27)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.508 1.27)
-						(xy 0 1.27)
-						(xy 0 -1.27)
-						(xy -0.508 -1.27)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 0)
-						(xy -1.27 0)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 1.27)
-						(xy 2.54 -1.27)
-						(xy 0 0)
-						(xy 2.54 1.27)
-					)
-					(stroke
-						(width 0.2032)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SMAJ5.0CA_1_1"
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "A1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "A2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "board:FL2810-1L"
+		(symbol "board:XRSUTFEE16-H1"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -1066,7 +1052,7 @@
 					)
 				)
 			)
-			(property "Value" "FL2810-1L"
+			(property "Value" "XRSUTFEE16-H1"
 				(at 0 -7.62 0)
 				(effects
 					(font
@@ -1074,7 +1060,7 @@
 					)
 				)
 			)
-			(property "Footprint" "board:Coilcraft_FL2810"
+			(property "Footprint" "board:XR_XRSUTFEE16-H1"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1083,7 +1069,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Datasheet" "https://jlcpcb.com/partdetail/C49451311"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1092,7 +1078,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "CCFL transformer 1:100, full-bridge, 35 uH primary, 1500 Vrms secondary (Coilcraft document 293)"
+			(property "Description" "EE16 step-up transformer 12T+12T : 1350T, 28-45 uH per half primary (XR, LCSC C49451311)"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1101,7 +1087,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "FL2810-1L_0_1"
+			(symbol "XRSUTFEE16-H1_0_1"
 				(arc
 					(start -2.54 5.08)
 					(mid -1.27 3.81)
@@ -1224,19 +1210,41 @@
 						(type none)
 					)
 				)
+				(circle
+					(center -3.3 -3.81)
+					(radius 0.3)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 3.3 -3.81)
+					(radius 0.3)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
 			)
-			(symbol "FL2810-1L_1_1"
+			(symbol "XRSUTFEE16-H1_1_1"
 				(pin passive line
 					(at -7.62 5.08 0)
 					(length 5.08)
-					(name "PRI_A"
+					(name "PRI_CT"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "2"
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1247,14 +1255,14 @@
 				(pin passive line
 					(at -7.62 0 0)
 					(length 5.08)
-					(name "PRI_CT"
+					(name "PRI_2"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "3"
+					(number "6"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1265,14 +1273,14 @@
 				(pin passive line
 					(at -7.62 -5.08 0)
 					(length 5.08)
-					(name "PRI_B"
+					(name "PRI_1"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "4"
+					(number "1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1290,7 +1298,7 @@
 							)
 						)
 					)
-					(number "7"
+					(number "11"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1308,7 +1316,7 @@
 							)
 						)
 					)
-					(number "6"
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1700,7 +1708,7 @@
 		)
 		(uuid "2e7410c9-8419-55a7-a4eb-40c9bbfa508e")
 	)
-	(text "一次: 5V フルブリッジ矩形波。C1 で直流分を除き、L1 で共振を約 135kHz に下げる"
+	(text "一次: 5V フルブリッジ矩形波。C1 で直流分を除き、L1 で共振を約 115kHz に下げる"
 		(exclude_from_sim no)
 		(at 66.04 93.98 0)
 		(effects
@@ -1709,7 +1717,7 @@
 			)
 			(justify left)
 		)
-		(uuid "c0880154-e967-5f01-8972-5594b4c7aac1")
+		(uuid "09c0a912-5435-58a4-aa93-db7e429d400c")
 	)
 	(text "高電圧 約 1.5kVrms\n電極 (ガラス外面) へ"
 		(exclude_from_sim no)
@@ -1744,7 +1752,7 @@
 		)
 		(uuid "f92c8fef-e0c5-55c5-88fa-f9d01e97a7de")
 	)
-	(text "T1: 2-4 が一次 (35uH, 3 は中点で未使用), 6-7 が二次。7 が高圧端"
+	(text "T1: 4-1 が一次 (12T, 28-45uH。残り半分の 4-6 は未使用), 8-11 が二次 (1350T)。11 を高圧端にする\n巻き始めは 1 と 8。この向きで帰還が正になる (逆だと低い周波数で大電流が流れる)"
 		(exclude_from_sim no)
 		(at 66.04 137.16 0)
 		(effects
@@ -1753,7 +1761,7 @@
 			)
 			(justify left)
 		)
-		(uuid "55d334f5-39ae-5613-a768-1b22f4a10bb7")
+		(uuid "59907a73-f821-5757-bba3-40cd8e0b44b2")
 	)
 	(label "AC_A"
 		(at 62.23 71.12 0)
@@ -1868,6 +1876,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C2979991"
+			(at 50.8 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a103b5bd-9cca-58fc-91db-7c6521d2a581")
 		)
@@ -1917,7 +1934,7 @@
 				)
 			)
 		)
-		(property "Value" "10u 25V X7R"
+		(property "Value" "10u 50V"
 			(at 74.93 74.295 90)
 			(effects
 				(font
@@ -1944,6 +1961,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 74.93 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C13585"
 			(at 74.93 71.12 0)
 			(effects
 				(font
@@ -2027,6 +2053,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C189932"
+			(at 95.25 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a1dc4d4d-2511-598f-bd20-573cde179f00")
 		)
@@ -2051,7 +2086,7 @@
 		)
 	)
 	(symbol
-		(lib_id "board:FL2810-1L")
+		(lib_id "board:XRSUTFEE16-H1")
 		(at 127 76.2 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2067,7 +2102,7 @@
 				)
 			)
 		)
-		(property "Value" "FL2810-1L 1:100"
+		(property "Value" "XRSUTFEE16-H1"
 			(at 127 84.836 0)
 			(effects
 				(font
@@ -2075,7 +2110,7 @@
 				)
 			)
 		)
-		(property "Footprint" "board:Coilcraft_FL2810"
+		(property "Footprint" "board:XR_XRSUTFEE16-H1"
 			(at 127 76.2 0)
 			(effects
 				(font
@@ -2102,20 +2137,29 @@
 				(hide yes)
 			)
 		)
-		(pin "2"
-			(uuid "ee137d3e-e181-5d79-9e20-b48a99ba820b")
-		)
-		(pin "3"
-			(uuid "84759fe4-13dc-5ca5-b29b-3568a1c6a2ae")
+		(property "LCSC" "C49451311"
+			(at 127 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
 		)
 		(pin "4"
 			(uuid "b63a59da-b6f6-5f58-a756-287413725dc2")
 		)
-		(pin "7"
-			(uuid "bf60454d-c24b-5e0c-9ee4-372576590786")
-		)
 		(pin "6"
 			(uuid "b859570e-ff98-5978-82c6-2242a68e3d85")
+		)
+		(pin "1"
+			(uuid "784e2082-eee4-5710-8992-90170a01a541")
+		)
+		(pin "11"
+			(uuid "cca1eaf6-8124-54cb-808d-78aa71efdb24")
+		)
+		(pin "8"
+			(uuid "fe7b3665-3759-59a1-bfec-76e9e9f63500")
 		)
 		(instances
 			(project "board"
@@ -2298,7 +2342,7 @@
 				)
 			)
 		)
-		(property "Value" "220"
+		(property "Value" "330"
 			(at 161.6202 91.567 0)
 			(effects
 				(font
@@ -2333,6 +2377,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C17630"
+			(at 157.48 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "8e12926c-9b58-5bdf-9c44-0b0bf0c602aa")
 		)
@@ -2357,7 +2410,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Diode:SMAJ5.0CA")
+		(lib_id "Device:D_TVS")
 		(at 172.72 90.17 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2373,7 +2426,7 @@
 				)
 			)
 		)
-		(property "Value" "SMAJ5.0CA"
+		(property "Value" "P6SMB6.8CA"
 			(at 180.848 91.567 90)
 			(effects
 				(font
@@ -2381,7 +2434,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Diode_SMD:D_SMA"
+		(property "Footprint" "Diode_SMD:D_SMB"
 			(at 172.72 90.17 0)
 			(effects
 				(font
@@ -2400,6 +2453,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 172.72 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C78395"
 			(at 172.72 90.17 0)
 			(effects
 				(font

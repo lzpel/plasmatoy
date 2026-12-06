@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "plasmatoy board01 全体図")
-		(date "2026-12-06")
-		(rev "1.0")
+		(date "2026-12-07")
+		(rev "1.1")
 		(comment 1 "1 枚の基板に 5 つの回路を面付けし、ミシン目で割って使う")
 		(comment 2 "P: 給電 (1xx) / M: 制御 (2xx) / A,B,C: 共振 (3xx,4xx,5xx)")
 		(comment 3 "board00 からの変更: 5V のみ / 自励共振 + リング結合 / 振幅リミッタ")
@@ -128,7 +128,7 @@
 		)
 		(uuid "536c7892-4efd-57cb-9bb5-f28d0adf3e01")
 	)
-	(text "制御回路 M\n\nRaspberry Pi Pico (無くても動く)\nH ブリッジ DRV8838 x3\n比較器 MCP6562 x3\n\n自励: 二次電流の向きで駆動を切替\n結合: 前のチャンネルを 0.5 倍で混ぜる\nリミッタ: 電流ピークで駆動を止める"
+	(text "制御回路 M\n\nRaspberry Pi Pico (無くても動く)\nH ブリッジ DRV8838 x3\n比較器 LM393 x3\n\n自励: 二次電流の向きで駆動を切替\n結合: 前のチャンネルを 0.5 倍で混ぜる\nリミッタ: 電流ピークで駆動を止める"
 		(exclude_from_sim no)
 		(at 38.1 55.88 0)
 		(effects
@@ -137,7 +137,7 @@
 			)
 			(justify left)
 		)
-		(uuid "186975c3-cf6a-58e8-8f89-521481968233")
+		(uuid "3668676d-76a8-552a-98ed-63da5bd89022")
 	)
 	(text "共振回路 A\n5V 矩形波 → 約 1.5kVrms"
 		(exclude_from_sim no)
