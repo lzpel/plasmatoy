@@ -25,6 +25,28 @@ F_SO8 = 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'
 F_DRV = 'Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm'
 
 
+# JLCPCB/LCSC part numbers, keyed by value (0603 R/C unless noted).  Basic first, then Preferred, then Extended.
+LCSC = {
+    # Basic
+    '0R': 'C21189', '1k': 'C21190', '2.2k': 'C4190', '4.7k': 'C23162', '5.1k': 'C23186', '22k': 'C31850',
+    '47k': 'C25819', '100k': 'C25803', '200k': 'C25811', '330': 'C17630',            # 330: 0805
+    '1n': 'C1588', '10n': 'C57112', '100n': 'C14663', '1u': 'C15849',
+    '10u 50V': 'C13585', '22u 25V': 'C12891', '47u 10V': 'C96123',                   # 1206
+    'AO3401A': 'C15127', 'B5819W': 'C8598', '1N5819WS': 'C191023', 'P6SMB6.8CA': 'C78395',
+    'XC6206P332MR': 'C5446', 'LM393': 'C7955', 'GREEN': 'C2297',
+    # Extended (no Basic or Preferred part does the job)
+    'USB-C': 'C165948', 'ON/OFF': 'C221841', '3A hold 16V': 'C883162', 'DRV8838': 'C86667', '10u 3A': 'C189932',
+    '10k': 'C36376', '5V,GND,5V': 'C2883760', 'A,GND,SENSE,GND,B': 'C2979991', 'XRSUTFEE16-H1': 'C49451311',
+}
+NO_LCSC = ('Raspberry Pi Pico', 'HV 出力', '22p 3kV C0G')     # soldered by hand / wire hole / not fitted
+
+
+def assign_lcsc(sheet):
+    for p in sheet.parts:
+        assert (p.value in LCSC) != (p.value in NO_LCSC), p.value
+        p.lcsc = LCSC.get(p.value, '')
+
+
 def V(s, lib, ref, val, top, fp, **kw):
     """2-pin part drawn vertically, pin 1 on top."""
     return s.sym(lib, ref, val, pin=('1', top), fp=fp, **kw)
@@ -66,12 +88,12 @@ def power():
     w(F1['2'], (48, 14))
     s.label('VBUS', (29, 14))
     s.pwr('PWR_FLAG', (27, 14))
-    D1 = s.sym('Device:D_TVS', 'D1', 'SMAJ5.0CA', rot=270, pin=('1', (32, 16)), fp='Diode_SMD:D_SMA',
+    D1 = s.sym('Device:D_TVS', 'D1', 'P6SMB6.8CA', rot=270, pin=('1', (32, 16)), fp='Diode_SMD:D_SMB',
                rp=(2.2, -0.55), vp=(3.0, 0.55))
     w((32, 14), (32, 16))
     s.gnd(D1['2'])
-    C1 = V(s, C, 'C1', '22u 25V', (37, 16), F_C12)
-    w((37, 14), (37, 16))
+    C1 = V(s, C, 'C1', '22u 25V', (38.5, 16), F_C12)
+    w((38.5, 14), (38.5, 16))
     s.gnd(C1['2'])
 
     # load switch: P-FET, gate pulled to source; SW101 pulls the gate low (ON)
@@ -95,12 +117,13 @@ def power():
     # switched 5 V: bulk cap, LED, output header
     w(Q1['3'], (70, 14))
     s.label('+5V', (53.5, 14))
-    C3 = V(s, CP, 'C3', '100u 16V', (57, 16), 'Capacitor_SMD:CP_Elec_6.3x7.7')
-    w((57, 14), (57, 16))
-    s.gnd(C3['2'])
-    R5 = V(s, R, 'R5', '1k', (62, 16), F_R)
-    w((62, 14), (62, 16))
-    D2 = s.sym('Device:LED', 'D2', 'GREEN', rot=90, pin=('2', R5['2']), fp='LED_SMD:LED_0603_1608Metric',
+    for ref, x in (('C3', 55), ('C4', 60)):
+        c = V(s, C, ref, '47u 10V', (x, 16), F_C12)
+        w((x, 14), (x, 16))
+        s.gnd(c['2'])
+    R5 = V(s, R, 'R5', '1k', (65, 16), F_R)
+    w((65, 14), (65, 16))
+    D2 = s.sym('Device:LED', 'D2', 'GREEN', rot=90, pin=('2', R5['2']), fp='LED_SMD:LED_0805_2012Metric',
                rp=(2.4, -0.55), vp=(2.6, 0.55))
     s.gnd(D2['1'])
     J2 = s.sym(CONN3, 'J2', '5V,GND,5V', at=(76, 24), fp=F_H3, rp=(0.5, -2.8), vp=(1.8, 2.8))
@@ -147,7 +170,7 @@ def channel(s, n):
     w(U['1'], P(67, 7))
     s.pwr('+5V', P(67, 7), '+5V_M')
     w(P(67, 8), P(74, 8))
-    c = V(s, C, Cn(0), '10u 25V', P(74, 8), F_C12)
+    c = V(s, C, Cn(0), '10u 50V', P(74, 8), F_C12)
     s.gnd(c['2'])
     # VCC = 3.3 V
     w(U['8'], P(66, 9), P(62, 9))
@@ -163,9 +186,9 @@ def channel(s, n):
     w(J['3'], P(81, 17), P(81, 0), P(10, 0), P(10, 14))
 
     # ---- limiter: peak detector -> comparator B -> RUN
-    D = s.sym('Diode:BAT54J', 'D%d' % k, 'BAT54J', rot=180, pin=('2', P(16, 5)), fp='Diode_SMD:D_SOD-323F')
+    D = s.sym('Diode:1N5819WS', 'D%d' % k, '1N5819WS', rot=180, pin=('2', P(16, 5)), fp='Diode_SMD:D_SOD-323')
     w(P(16, 0), D['2'])
-    CB_ = s.sym('Comparator:MCP6562', 'U%d' % (k + 1), 'MCP6562', at=P(47, 6), mirror='x', unit=2, fp=F_SO8,
+    CB_ = s.sym('Comparator:LM393', 'U%d' % (k + 1), 'LM393', at=P(47, 6), mirror='x', unit=2, fp=F_SO8,
                 rp=(1.5, -2.6), vp=(2.6, 2.6))
     w(D['1'], P(26, 5))
     c = V(s, C, Cn(5), '1n', P(22, 5), F_C)
@@ -178,9 +201,9 @@ def channel(s, n):
     s.pwr('+3V3', r['1'], '+3V3_M')
     w(P(38, 5), P(38, ROW['adc']), P(0, ROW['adc']))                      # ADC = peak / 2
     w(CB_['5'], P(40, 7), P(40, ROW['vlim']), P(0, ROW['vlim']))            # VLIM (shared)
-    r = H(s, R, Rn(9), '2.2k', P(52, 6), F_R)
-    w(CB_['7'], r['1'])
-    w(r['2'], P(55, 16), U['5'])                                            # RUN -> EN
+    w(CB_['7'], P(55, 6), P(55, 16), U['5'])                                # RUN -> EN (open collector)
+    r = s.sym(R, Rn(9), '2.2k', rot=180, pin=('1', P(55, 6)), fp=F_R)
+    s.pwr('+3V3', r['2'], '+3V3_M')
     w(P(55, ROW['run']), P(0, ROW['run']))
 
     # ---- feedback: SENSE -> 1.65 V bias -> comparator A -> PH
@@ -188,12 +211,14 @@ def channel(s, n):
     w(P(10, 14), r['1'])
     c = H(s, C, Cn(3), '10n', P(17, 14), F_C)
     w(r['2'], c['1'])
-    CA_ = s.sym('Comparator:MCP6562', 'U%d' % (k + 1), 'MCP6562', at=P(47, 15), unit=1, fp=F_SO8,
+    CA_ = s.sym('Comparator:LM393', 'U%d' % (k + 1), 'LM393', at=P(47, 15), unit=1, fp=F_SO8,
                 rp=(1.5, -2.6), vp=(2.6, 2.6))
     w(c['2'], CA_['3'])
     r = V(s, R, Rn(1), '2.2k', P(23, 14), F_R)
     s.pwr('+3V3', r['2'], 'VMID_M', rot=180)
     w(CA_['1'], U['6'])
+    r = s.sym(R, 'R4%d' % n, '2.2k', rot=180, pin=('1', P(58, 15)), fp=F_R)   # pull-up, LM393 is open collector
+    s.pwr('+3V3', r['2'], '+3V3_M')
     w(P(52, 15), P(52, ROW['q']), P(0, ROW['q']))                           # Q -> Pico
     w(P(21, 14), P(21, ROW['sout']), P(0, ROW['sout']))                     # S -> next channel
 
@@ -214,16 +239,16 @@ def channel(s, n):
     w(r['2'], P(48, 22), P(48, ROW['rev']), P(0, ROW['rev']))               # Pico re-sends the next channel's Q
 
     # ---- comparator supply
-    CP_ = s.sym('Comparator:MCP6562', 'U%d' % (k + 1), 'MCP6562', at=P(8, 30), unit=3, fp=F_SO8,
+    CP_ = s.sym('Comparator:LM393', 'U%d' % (k + 1), 'LM393', at=P(8, 30), unit=3, fp=F_SO8,
                 rp=(2.2, -1.2), vp=(3.2, 1.2))
-    s.pwr('+3V3', CP_['8'], '+3V3_M')
+    s.pwr('+5V', CP_['8'], '+5V_M')                                        # 5 V: input range reaches 3 V
     s.gnd(CP_['4'])
     w(CP_['8'], P(13, 27))
     c = V(s, C, Cn(2), '100n', P(13, 27), F_C)
     s.gnd(c['2'])
 
     s.text('CH%d  (共振回路 %s へ)' % (n, 'ABC'[n - 1]), P(60, 3), 1.8)
-    s.text('リミッタ: SENSE のピーク/2 が VLIM を超えたら EN を落とす', P(38, 1.6), 1.3)
+    s.text('リミッタ: ピーク/2 > VLIM で EN を落とす', P(39, 1.6), 1.3)
     s.text('自励: SENSE の向きで PH を切り替える', P(25, 15.8), 1.3)
     s.text('結合: 前のチャンネルを反転して\n約 0.5 倍で混ぜる', P(2, 21.2), 1.3)
 
@@ -242,12 +267,13 @@ def control():
     w(J1['3'], (12, 21), (12, 19))
     w(J1['2'], (10, 20))
     s.gnd((10, 20), rot=90)
-    c = V(s, CP, 'C1', '100u 16V', (16, 14), 'Capacitor_SMD:CP_Elec_6.3x7.7')
-    s.gnd(c['2'])
-    s.pwr('+5V', (19, 14), '+5V_M')
+    for ref, x in (('C1', 14), ('C7', 18.5)):
+        c = V(s, C, ref, '47u 10V', (x, 14), F_C12)
+        s.gnd(c['2'])
+    s.pwr('+5V', (21, 14), '+5V_M')
     s.pwr('PWR_FLAG', (24, 14))
     w((22, 14), (22, 40), (25, 40))
-    U2 = s.sym('Regulator_Linear:MCP1700x-330xxTT', 'U2', 'MCP1700-3302E/TT', at=(30, 28),
+    U2 = s.sym('Regulator_Linear:XC6206PxxxMR', 'U2', 'XC6206P332MR', at=(30, 28),
                fp='Package_TO_SOT_SMD:SOT-23', rp=(0, -3.2), vp=(0, -2.2))
     w((22, 28), U2['3'])
     c = V(s, C, 'C2', '1u', (25, 28), F_C)
@@ -265,7 +291,7 @@ def control():
     w((28, 40), (36, 40))
     s.label('VSYS', (28.5, 40))
     s.pwr('PWR_FLAG', (32, 40))
-    c = V(s, C, 'C4', '10u 25V', (36, 40), F_C12)
+    c = V(s, C, 'C4', '10u 50V', (36, 40), F_C12)
     s.gnd(c['2'])
     s.gnd(U1['3'])
     r = V(s, R, 'R5', '0R', U1['33'], F_R)
@@ -279,7 +305,7 @@ def control():
     w(r['2'], r2['1'])
     s.gnd(r2['2'])
     w((14, 30), (20, 30))
-    c = V(s, C, 'C5', '10u 25V', (18, 30), F_C12)
+    c = V(s, C, 'C5', '10u 50V', (18, 30), F_C12)
     s.gnd(c['2'])
     s.pwr('+3V3', (16, 30), 'VMID_M')
     s.pwr('PWR_FLAG', (20, 30))
@@ -353,18 +379,18 @@ def resonant():
         'HV 側は基板端。沿面距離を確保すること'))
     w = s.wire
     J1 = s.sym(CONN5, 'J1', 'A,GND,SENSE,GND,B', at=(20, 30), mirror='y', fp=F_H5, rp=(-1, -3.8), vp=(-1, 3.8))
-    C1 = H(s, C, 'C1', '10u 25V X7R', (28, 28), F_C12)
+    C1 = H(s, C, 'C1', '10u 50V', (28, 28), F_C12)
     w(J1['1'], C1['1'])
     s.label('AC_A', (24.5, 28))
     L1 = H(s, L, 'L1', '10u 3A', (36, 28), 'Inductor_SMD:L_Bourns_SRP5030T')
     w(C1['2'], L1['1'])
-    T1 = s.sym('board:FL2810-1L', 'T1', 'FL2810-1L 1:100', at=(50, 30), fp='board:Coilcraft_FL2810',
+    T1 = s.sym('board:XRSUTFEE16-H1', 'T1', 'XRSUTFEE16-H1', at=(50, 30), fp='board:XR_XRSUTFEE16-H1',
                rp=(0, -3.2), vp=(0, 3.4))
-    w(L1['2'], T1['2'])
+    w(L1['2'], T1['4'])
     s.label('PRI_A', (42, 28))
-    w(J1['5'], T1['4'])
+    w(J1['5'], T1['1'])
     s.label('AC_B', (30, 32))
-    s.nc(T1['3'])
+    s.nc(T1['6'])
     # ground
     w(J1['2'], (24, 29), (24, 31), (24, 44))
     w(J1['4'], (24, 31))
@@ -373,26 +399,26 @@ def resonant():
     # high voltage output
     J2 = s.sym('Connector_Generic:Conn_01x01', 'J2', 'HV 出力', at=(66, 28),
                fp='Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm', rp=(0.5, -1.5), vp=(4.6, 0), bom=False)
-    w(T1['7'], (58, 28), J2['1'])
+    w(T1['11'], (58, 28), J2['1'])
     s.label('HV', (54, 28))
     C2 = V(s, C, 'C2', '22p 3kV C0G', (58, 29), 'Capacitor_SMD:C_1808_4520Metric', dnp=True)
     w((58, 28), C2['1'])
     # secondary low end: current sense
-    w(T1['6'], C2['2'], (62, 32), (68, 32), (74, 32), (74, 22), (26, 22), (26, 30), J1['3'])
+    w(T1['8'], C2['2'], (62, 32), (68, 32), (74, 32), (74, 22), (26, 22), (26, 30), J1['3'])
     s.label('SENSE', (40, 22))
-    R1 = V(s, R, 'R1', '220', (62, 34), 'Resistor_SMD:R_0805_2012Metric')
+    R1 = V(s, R, 'R1', '330', (62, 34), 'Resistor_SMD:R_0805_2012Metric')
     w((62, 32), R1['1'])
     w(R1['2'], (62, 44))
-    D1 = s.sym('Diode:SMAJ5.0CA', 'D1', 'SMAJ5.0CA', rot=270, pin=('1', (68, 34)), fp='Diode_SMD:D_SMA',
+    D1 = s.sym('Device:D_TVS', 'D1', 'P6SMB6.8CA', rot=270, pin=('1', (68, 34)), fp='Diode_SMD:D_SMB',
                rp=(2.2, -0.55), vp=(3.2, 0.55))
     w((68, 32), D1['1'])
     w(D1['2'], (68, 44))
 
-    s.text('一次: 5V フルブリッジ矩形波。C1 で直流分を除き、L1 で共振を約 135kHz に下げる', (26, 37), 1.5)
+    s.text('一次: 5V フルブリッジ矩形波。C1 で直流分を除き、L1 で共振を約 115kHz に下げる', (26, 37), 1.5)
     s.text('高電圧 約 1.5kVrms\n電極 (ガラス外面) へ', (64, 24.5), 1.5)
     s.text('二次の低圧端で電流を測る\nR1: 電流→電圧 (SENSE), D1: 過電圧保護', (64, 46.5), 1.5)
     s.text('C2 は未実装 (共振点を下げて他の 2 枚と合わせるときに実装)\n共振は 漏れインダクタンス + L1 と、電極・巻線の容量で決まる', (26, 49), 1.5)
-    s.text('T1: 2-4 が一次 (35uH, 3 は中点で未使用), 6-7 が二次。7 が高圧端', (26, 54), 1.5)
+    s.text('T1: 4-1 が一次 (12T, 28-45uH。残り半分の 4-6 は未使用), 8-11 が二次 (1350T)。11 を高圧端にする\n巻き始めは 1 と 8。この向きで帰還が正になる (逆だと低い周波数で大電流が流れる)', (26, 54), 1.5)
     return s
 
 
@@ -412,7 +438,7 @@ def root(sheets):
     for page, (name, file, suid) in enumerate(sheets, 2):
         at, size = boxes[name]
         s.add_sheet(name, file, suid, at, size, str(page), s.uuid)
-    s.text('制御回路 M\n\nRaspberry Pi Pico (無くても動く)\nH ブリッジ DRV8838 x3\n比較器 MCP6562 x3\n\n自励: 二次電流の向きで駆動を切替\n結合: 前のチャンネルを 0.5 倍で混ぜる\nリミッタ: 電流ピークで駆動を止める', (15, 22), 1.5)
+    s.text('制御回路 M\n\nRaspberry Pi Pico (無くても動く)\nH ブリッジ DRV8838 x3\n比較器 LM393 x3\n\n自励: 二次電流の向きで駆動を切替\n結合: 前のチャンネルを 0.5 倍で混ぜる\nリミッタ: 電流ピークで駆動を止める', (15, 22), 1.5)
     for n, y in (('A', 14), ('B', 27), ('C', 40)):
         s.text('共振回路 %s\n5V 矩形波 → 約 1.5kVrms' % n, (57, y + 3.5), 1.5)
         s.line((40, y + 5), (56, y + 5))
@@ -431,6 +457,8 @@ def root(sheets):
 
 def main():
     P, M, RS = power(), control(), resonant()
+    for sh in (P, M, RS):
+        assign_lcsc(sh)
     insts = [('P_power', P, 1), ('M_control', M, 2),
              ('A_resonant', RS, 3), ('B_resonant', RS, 4), ('C_resonant', RS, 5)]
     sheets = [(name, sh.file, uid('sheetinst', name)) for name, sh, _ in insts]

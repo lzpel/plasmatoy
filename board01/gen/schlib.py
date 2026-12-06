@@ -10,7 +10,7 @@ from symlib import load, pins as lib_pins
 U = 2.54
 PROJECT = 'board'
 NS = _uuid.UUID('6f1f2a52-7d0e-4c55-9d5c-20261206bb01')
-DATE, REV = '2026-12-06', '1.0'
+DATE, REV = '2026-12-07', '1.1'
 EXTRA_LIBS = {}
 
 
@@ -51,6 +51,7 @@ class Part:
         self.x, self.y, self.rot, self.mirror = x, y, rot, mirror
         self.fp, self.dnp, self.rp, self.vp, self.bom = fp, dnp, rp, vp, bom
         self.unit = unit
+        self.lcsc = ''
         allp = lib_pins(sheet.libsym(libid))
         multi = len({v[6] for v in allp.values() if v[6]}) > 1
         self.lp = {n: v for n, v in allp.items() if not multi or v[6] in (0, unit)}
@@ -255,6 +256,8 @@ class Sheet:
         s.append(self._prop('Footprint', part.fp, part.x, part.y, 0, hide=True))
         s.append(self._prop('Datasheet', '', part.x, part.y, 0, hide=True))
         s.append(self._prop('Description', '', part.x, part.y, 0, hide=True))
+        if part.lcsc:
+            s.append(self._prop('LCSC', part.lcsc, part.x, part.y, 0, hide=True))
         for num in part.lp:
             s.append(S('pin', num, S('uuid', uid(self.file, 'pin', part.ref, num))))
         inst = S('project', PROJECT)
