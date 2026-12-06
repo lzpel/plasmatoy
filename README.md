@@ -29,7 +29,7 @@
 - 回路C
 	- 市販版C0：CCFLインバーター
 	- 自作版C1：555 + MOSFET + フライバックトランス
-	- 量産版C2：PCBサービスで作る → [board00](board00/README.md)
+	- 量産版C2：PCBサービスで作る → [board01](board01/README.md)（前作 [board00](board00/README.md)）
 - ソフトウェアS
 	- 自作版S0：何V・何Torrで光り始めるか
 
@@ -39,13 +39,29 @@
 make run   # = uv run main.py → out/figure_*.svg を出力
 ```
 
-### 回路図（自作版C1: 555 + MOSFET + フライバックトランス）
+### 回路図
 
-![回路図](https://lzpel.github.io/plasmatoy/figure_circuit.svg)
+最新は [board01](board01/README.md)。USB の 5V から約 1.5 kVrms を 3 系統つくる。発振器を持たず、共振回路の電流で自分を駆動する（自励）。3 系統は弱く結合してあり、同じ周波数で位相が等分される。
 
-- ブレッドボードに載せるのは 12V 側（U1, R1〜R4, C1〜C4）だけ。Q1 は放熱器付きで、T1 の二次側（数kV）は空中配線にする
-- T1 は **整流ダイオードが入っていない AC 出力のフライバック**を使う（最近のブラウン管用は内部で整流された DC 出力が多い）
-- R2 で発振周波数を 20〜40 kHz に合わせる
+基板（102×92 mm。左が制御 M、右が上から共振 A・B・C と給電 P。ミシン目で割って使う）
+
+![board01 基板](board01/board_top.png)
+
+制御回路 M（右に 3 チャンネル、左に Raspberry Pi Pico と電源。Pico は無くても動く）
+
+![board01 制御回路](board01/sch_control.png)
+
+共振回路 A・B・C（5V 矩形波 → 約 1.5 kVrms）
+
+![board01 共振回路](board01/sch_resonant.png)
+
+給電回路 P（USB-C の 5V をスイッチで入切）
+
+![board01 給電回路](board01/sch_power.png)
+
+- 回路図の PDF は [board01/schematic.pdf](board01/schematic.pdf)
+- 設計の解説（PDF）は [technical_report_board01.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board01.pdf)（[リリース text-20261206](https://github.com/lzpel/plasmatoy/releases/tag/text-20261206)）
+- 実機は未製作。動作は ngspice のシミュレーションで確かめた範囲（詳細と未確認事項は [board01/README.md](board01/README.md)）
 
 ### パッシェン曲線（ソフトウェアS0: 何V・何Torrで光り始めるか）
 
