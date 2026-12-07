@@ -29,7 +29,7 @@
 - 回路C
 	- 市販版C0：CCFLインバーター
 	- 自作版C1：555 + MOSFET + フライバックトランス
-	- 量産版C2：PCBサービスで作る → [board01](board01/README.md)（前作 [board00](board00/README.md)）
+	- 量産版C2：PCBサービスで作る → [board02](board02/README.md)（トランジスタ 1 個の簡単な版）、[board01](board01/README.md)（力の強い版）、前作 [board00](board00/README.md)
 - ソフトウェアS
 	- 自作版S0：何V・何Torrで光り始めるか
 
@@ -41,7 +41,36 @@ make run   # = uv run main.py → out/figure_*.svg を出力
 
 ### 回路図
 
-最新は [board01](board01/README.md)。USB の 5V から約 1.5 kVrms を 3 系統つくる。発振器を持たず、共振回路の電流で自分を駆動する（自励）。3 系統は弱く結合してあり、同じ周波数で位相が等分される。
+どちらも USB の 5V で動き、共振回路の電流で自分を駆動する（自励）。3 系統は弱く結合してあり、位相が約 120° ずつに分かれる。
+
+| | [board01](board01/README.md) | [board02](board02/README.md) |
+|---|---|---|
+| 駆動 | 比較器 + H ブリッジ、リミッタ、Pico（任意） | NPN トランジスタ 1 個 |
+| JLCPCB で載せる部品 | 113 点 | 48 点 |
+| 電圧（3 系統、各 1 W / 3 W 相当の負荷） | 約 1540 / 1240 Vrms | 約 1280 / 840 Vrms |
+
+実機はどちらも未製作で、数値はシミュレーション。
+
+#### board02
+
+基板（96×70 mm。左が給電 P、右が上から共振 A・B・C。ミシン目で割って使う）
+
+![board02 基板](board02/board_top.png)
+
+共振回路 A・B・C（トランジスタ 1 個で 5V → 約 1.3 kVrms）
+
+![board02 共振回路](board02/sch_resonant.png)
+
+給電回路 P（USB-C の 5V を 3 枚へ配る。リング結合の配線もここ）
+
+![board02 給電回路](board02/sch_power.png)
+
+- 回路図の PDF は [board02/schematic.pdf](board02/schematic.pdf)
+- 設計方針の解説（PDF。式の導出、board01 との比較）は [technical_report_board02.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board02.pdf)
+
+#### board01
+
+USB の 5V から約 1.5 kVrms を 3 系統つくる。発振器を持たず、共振回路の電流で自分を駆動する（自励）。3 系統は弱く結合してあり、同じ周波数で位相が等分される。
 
 基板（102×92 mm。左が制御 M、右が上から共振 A・B・C と給電 P。ミシン目で割って使う）
 
