@@ -1,0 +1,243 @@
+"""board02 (NPN 1 石の自励共振) を ngspice で確かめる。
+
+使い方:
+    python board02/sim/board.py            回路図どおりの値で全ケース
+    python board02/sim/board.py wave       設計解説の図に使う波形を out/wave_*.dat に出す
+
+1 チャンネルの回路:
+    5V -- L1 -- T1 一次 (12 回) -- コレクタ Q1 (D882) エミッタ -- GND
+    T1 二次 (1350 回) の低圧端 -- ベース。RB で常に少し流しておく。D1 はベースの負側の逃げ道
+    D2 (TVS) はコレクタの跳ね上がりを止める = 高圧の上限も決める
+    リング結合: コレクタ -- R2 -- OUT ピン。IN ピン -- C2 -- ベース。給電基板が A の OUT を B の IN へ、と輪につなぐ
+
+仮定の値 (仕様書に無い): 結合係数、巻線容量、電極容量、放電の負荷 (抵抗)。board01/sim と同じにしてある。
+Q1 は D882 の仕様書の値 (hFE 160-320 @ 1 A, fT 50 MHz) に合わせた近似。蓄積時間は仕様書に無いので TR で振る。
+"""
+import math
+import os
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, 'out')
+NGSPICE = os.environ.get('NGSPICE', os.path.expanduser('~/bin/out/ngspice-46_64/Spice64/bin/ngspice_con.exe'))
+
+P0 = dict(
+    VCC=5.0, TRAMP=0.3e-3,
+    LX=33e-6, RLX=0.14,                    # L1 と直流抵抗
+    LP=36e-6, RP=0.2, N=1350 / 12, RS=505.0, K=0.95,      # T1
+    CW=8e-12, CE=5e-12, LOAD=1.0,          # LOAD: 1500 Vrms で消費する電力 [W]
+    HFE=240, TR=150e-9,                    # HFE: 1 A, 2 V での値
+    RB=3300.0, VZ=23.3, CZ=1.5e-9,         # VZ: TVS (SMBJ20A, 22.2-24.5 V) が導通し始める電圧
+    RK=10e3, CK=1e-9,                      # リング結合
+    TSTOP=4e-3, TSTEP=50e-9, POL=1)
+
+
+def bf(hfe, ic=1.0, ikf=3.0):
+    """1 A での hFE から SPICE の BF を求める (大電流での低下ぶんを戻す)。"""
+    return hfe * (1 + math.sqrt(1 + 4 * ic / ikf)) / 2
+
+
+def channel(p, x):
+    ls = p['LP'] * p['N'] ** 2
+    rl = 1500.0 ** 2 / p['LOAD'] if p['LOAD'] else 1e12
+    top, bot = ('s', 'hi') if p['POL'] > 0 else ('hi', 's')
+    s = f"""
+* ---- channel {x}
+.model QN{x} NPN(IS=2e-13 BF={bf(p['HFE']):.1f} IKF=3 VAF=80 BR=20 RB=1 RC=0.08 RE=0.02 CJE=200p CJC=110p TF=3n TR={p['TR']})
+LX{x} vcc xa{x} {p['LX']}
+RLX{x} xa{x} xb{x} {p['RLX'] + p['RP']}
+LP{x} xb{x} c{x} {p['LP']}
+LS{x} {top}{x} {bot}{x} {ls}
+KT{x} LP{x} LS{x} {p['K']}
+RS{x} hi{x} h{x} {p['RS']}
+CW{x} h{x} s{x} {p['CW']}
+CE{x} h{x} 0 {p['CE']}
+RL{x} h{x} 0 {rl}
+VQ{x} c{x} cq{x} 0
+Q{x} cq{x} s{x} 0 QN{x}
+RB{x} vcc s{x} {p['RB']}
+D1{x} 0 s{x} DSCH
+VZ{x} c{x} cz{x} 0
+D2{x} 0 cz{x} DTVS
+RK{x} c{x} out{x} {p['RK']}
+CK{x} in{x} s{x} {p['CK']}
+ROX{x} out{x} 0 1G
+RIX{x} in{x} 0 1G
+"""
+    return s
+
+
+def netlist(p, chans, name, per=None, link=True, rev=''):
+    """per: {チャンネル: 上書きする値}, rev: ケーブルを逆挿ししたチャンネル (IN と OUT が入れ替わる)"""
+    per = per or {}
+    body = ''
+    for x in chans:
+        body += channel(dict(p, **per.get(x, {})), x)
+        prev = 'ABC'['ABC'.index(x) - 1]             # 配線は A->B->C->A で固定。抜けたチャンネルからは何も来ない
+        if link and prev in chans and prev != x:
+            body += 'RW%s %s%s %s%s 0.1\n' % (x, 'in' if prev in rev else 'out', prev, 'out' if x in rev else 'in', x)
+    vec = ' '.join(f'v(h{x}) v(c{x}) i(LP{x}) v(s{x}) i(VQ{x}) i(VZ{x})' for x in chans) + ' i(VCC)'
+    return f"""* {name}
+VCC vcc 0 PWL(0 0 {p['TRAMP']} {p['VCC']})
+.model DSCH D(IS=2u N=1.05 RS=0.5 CJO=100p)
+.model DTVS D(IS=1n RS=0.3 BV={p['VZ']} IBV=1m CJO={p['CZ']} M=0.4)
+{body}
+.options method=gear reltol=2e-3
+.control
+set wr_singlescale
+set wr_vecnames
+tran {p['TSTEP']} {p['TSTOP']} 0 {p['TSTEP']}
+linearize {vec}
+wrdata {name}.dat {vec}
+.endc
+.end
+"""
+
+
+def run(text, name):
+    os.makedirs(OUT, exist_ok=True)
+    dat = os.path.join(OUT, name + '.dat')
+    if os.path.exists(dat):
+        os.remove(dat)
+    with open(os.path.join(OUT, name + '.cir'), 'w', encoding='utf-8', newline='\n') as fh:
+        fh.write(text)
+    r = subprocess.run([NGSPICE, '-b', name + '.cir'], cwd=OUT, capture_output=True, text=True, errors='replace')
+    if not os.path.exists(dat):
+        raise RuntimeError(name + ': ngspice failed\n' + r.stdout[-1500:] + r.stderr[-1500:])
+    with open(dat) as fh:
+        head = fh.readline().lower().split()
+        d = dict(zip(head, map(list, zip(*([float(v) for v in l.split()] for l in fh)))))
+    return d
+
+
+def mean(x):
+    return sum(x) / len(x)
+
+
+def rms(x):
+    return math.sqrt(mean([v * v for v in x]))
+
+
+def crossings(t, x):
+    return [t[i - 1] + (t[i] - t[i - 1]) * -x[i - 1] / (x[i] - x[i - 1]) for i in range(1, len(x)) if x[i - 1] < 0 <= x[i]]
+
+
+def phasor(t, x, f):
+    w = 2 * math.pi * f
+    return complex(sum(v * math.cos(w * a) for a, v in zip(t, x)), -sum(v * math.sin(w * a) for a, v in zip(t, x)))
+
+
+def measure(d, chans, p, per=None):
+    """最後の 1/4 を 2 つに分けて測る。位相が動いていれば同期していない。"""
+    t, n, win = d['time'], len(d['time']), []
+    if t[-1] < 0.98 * p['TSTOP']:
+        raise RuntimeError('途中で止まった (%.2f ms)' % (t[-1] * 1e3))
+    for a, b in ((0.75, 0.875), (0.875, 1.0)):
+        i0, i1 = int(n * a), int(n * b) - 1
+        ref = chans[0].lower()
+        zc = crossings(t[i0:i1], d['v(h%s)' % ref][i0:i1])
+        if len(zc) < 4 or rms(d['v(h%s)' % ref][i0:i1]) < 20:
+            return None
+        f = (len(zc) - 1) / (zc[-1] - zc[0])
+        j0 = next(i for i in range(i0, n) if t[i] >= zc[0])
+        j1 = next(i for i in range(j0, n) if t[i] >= zc[-1])
+        g = lambda k: d[k][j0:j1]
+        ts = t[j0:j1]
+        href = phasor(ts, g('v(h%s)' % ref), f)
+        rows = []
+        for x in chans:
+            k = x.lower()
+            q = dict(p, **(per or {}).get(x, {}))
+            hv, vc, ip, vs, iq, iz = (g(s % k) for s in ('v(h%s)', 'v(c%s)', 'i(lp%s)', 'v(s%s)', 'i(vq%s)', 'i(vz%s)'))
+            z = phasor(ts, hv, f) / href
+            v = rms(hv)
+            w = 2 * math.pi * f
+            rl = 1500.0 ** 2 / q['LOAD'] if q['LOAD'] else 1e12
+            rows.append(dict(v=v, pk=max(map(abs, hv)), vc=max(vc), ipk=max(map(abs, ip)), irms=rms(ip), iq=max(iq),
+                             isec=math.hypot(w * (q['CW'] + q['CE']) * v, v / rl), pout=v * v / rl,
+                             pq=mean([a * b for a, b in zip(vc, iq)]), pz=mean([a * b for a, b in zip(vc, iz)]),
+                             ph=math.degrees(math.atan2(z.imag, z.real)) % 360))
+        win.append(dict(f=f, pin=-p['VCC'] * mean(g('i(vcc)')), ch=rows))
+    drift = max(abs((a['ph'] - b['ph'] + 180) % 360 - 180) for a, b in zip(win[0]['ch'], win[1]['ch']))
+    return dict(win[1], drift=drift)
+
+
+def case(label, chans='A', per=None, link=True, rev='', name=None, **kw):
+    p = dict(P0, **kw)
+    name = name or 'b%08x' % (hash((label, chans, str(per), link, rev, str(sorted(kw.items())))) & 0xffffffff)
+    try:
+        d = run(netlist(p, chans, name, per, link, rev), name)
+        m = measure(d, chans, p, per)
+    except RuntimeError as e:
+        return label, None, str(e)
+    for ext in ('.dat', '.cir'):
+        os.remove(os.path.join(OUT, name + ext))
+    if m is None:
+        k = chans[0].lower()
+        return label, None, '発振せず (電源 %.2f A, Q1 の発熱 %.2f W)' % (
+            -mean(d['i(vcc)'][-2000:]), mean([a * b for a, b in zip(d['v(c%s)' % k][-2000:], d['i(vq%s)' % k][-2000:])]))
+    return label, m, ''
+
+
+def fmt(label, m, err):
+    if m is None:
+        return '%-40s %s' % (label, err)
+    s = '%-40s f=%6.1f kHz  入力 %.2f W  負荷 %.2f W  効率 %2.0f%%%s' % (
+        label, m['f'] / 1e3, m['pin'], sum(r['pout'] for r in m['ch']), 100 * sum(r['pout'] for r in m['ch']) / m['pin'],
+        '' if m['drift'] < 2 or len(m['ch']) == 1 else '  位相が流れる %.0f 度' % m['drift'])
+    for r in m['ch']:
+        s += '\n      HV %4.0f Vrms (peak %4.0f)  位相 %5.1f  Vc %4.1f V  一次 peak %.2f A  二次 %4.1f mA  Q1 %.2f W  TVS %.2f W' % (
+            r['v'], r['pk'], r['ph'], r['vc'], r['ipk'], r['isec'] * 1e3, r['pq'], r['pz'])
+    return s
+
+
+def many(cases):
+    with ThreadPoolExecutor(int(os.environ.get('JOBS', '6'))) as ex:
+        res = list(ex.map(lambda c: case(*c[:1], **c[1]), cases))
+    for r in res:
+        print(fmt(*r), flush=True)
+    return res
+
+
+def cases():
+    c = []
+    for w in (0, 1, 3):
+        c.append(('1ch 負荷 %d W' % w, dict(LOAD=w)))
+    for h in (160, 320):
+        for w in (0, 1, 3):
+            c.append(('1ch 負荷 %d W, hFE %d' % (w, h), dict(LOAD=w, HFE=h)))
+    for w in (0, 1, 3):
+        c.append(('3ch 負荷 各 %d W' % w, dict(chans='ABC', LOAD=w, per=dict(B=dict(CE=5.01e-12), C=dict(CE=4.99e-12)))))
+    c += [
+        ('3ch 電極容量 B +2% C -2%', dict(chans='ABC', per=dict(B=dict(CE=5.1e-12), C=dict(CE=4.9e-12)))),
+        ('3ch 電極容量 B +10% C -10%', dict(chans='ABC', per=dict(B=dict(CE=5.5e-12), C=dict(CE=4.5e-12)))),
+        ('3ch hFE 160/240/320', dict(chans='ABC', per=dict(A=dict(HFE=160), C=dict(HFE=320)))),
+        ('2ch (A, B)', dict(chans='AB', per=dict(B=dict(CE=5.01e-12)))),
+        ('2ch (A, C)', dict(chans='AC', per=dict(C=dict(CE=5.01e-12)))),
+        ('3ch B のケーブルを逆挿し', dict(chans='ABC', rev='B', per=dict(B=dict(CE=5.01e-12), C=dict(CE=4.99e-12)))),
+        ('3ch 結合なし', dict(chans='ABC', link=False, per=dict(B=dict(CE=5.1e-12), C=dict(CE=4.9e-12)))),
+        ('1ch 電極容量 2.5 pF', dict(CE=2.5e-12)), ('1ch 電極容量 10 pF', dict(CE=10e-12)),
+        ('1ch 巻線容量 15 pF', dict(CW=15e-12)), ('1ch k 0.90', dict(K=0.90)), ('1ch k 0.98', dict(K=0.98)),
+        ('1ch 一次 28 uH', dict(LP=28e-6)), ('1ch 一次 45 uH', dict(LP=45e-6)),
+        ('1ch 電源 4.5 V', dict(VCC=4.5)), ('1ch 電源 5.25 V 無負荷 hFE 320', dict(VCC=5.25, LOAD=0, HFE=320)),
+        ('1ch 蓄積時間 長め', dict(TR=500e-9)), ('1ch 蓄積時間 短め', dict(TR=30e-9)),
+        ('1ch 電源がゆっくり立ち上がる (2 ms)', dict(TRAMP=2e-3, TSTOP=6e-3)),
+        ('1ch 二次の極性が逆', dict(POL=-1)), ('1ch 二次の極性が逆, hFE 320', dict(POL=-1, HFE=320)),
+        ('1ch 負荷 10 W 相当', dict(LOAD=10)), ('1ch 負荷 30 W 相当 (ほぼ短絡)', dict(LOAD=30)),
+        ('1ch RB 2.2k', dict(RB=2200)), ('1ch RB 2.7k', dict(RB=2700)), ('1ch RB 4.7k', dict(RB=4700)), ('1ch RB 10k', dict(RB=10e3)),
+        ('1ch L1 22 uH', dict(LX=22e-6, RLX=0.12)), ('1ch TVS 下限 22.2 V 無負荷', dict(VZ=22.2, LOAD=0)), ('1ch TVS 上限 24.5 V 無負荷', dict(VZ=24.5, LOAD=0)),
+    ]
+    return c
+
+
+def wave():
+    p = dict(P0)
+    for name, chans, per in (('wave_1', 'A', None), ('wave_3', 'ABC', dict(B=dict(CE=5.01e-12), C=dict(CE=4.99e-12)))):
+        run(netlist(p, chans, name, per), name)
+        print('out/%s.dat' % name)
+
+
+if __name__ == '__main__':
+    wave() if sys.argv[1:] == ['wave'] else many(cases())
