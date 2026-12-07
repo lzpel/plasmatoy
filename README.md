@@ -29,7 +29,7 @@
 - 回路C
 	- 市販版C0：CCFLインバーター
 	- 自作版C1：555 + MOSFET + フライバックトランス
-	- 量産版C2：PCBサービスで作る → [board01](board01/README.md)（前作 [board00](board00/README.md)）
+	- 量産版C2：PCBサービスで作る → [board02](board02/README.md)（前作 [board01](board01/README.md)、[board00](board00/README.md)）
 - ソフトウェアS
 	- 自作版S0：何V・何Torrで光り始めるか
 
@@ -41,27 +41,28 @@ make run   # = uv run main.py → out/figure_*.svg を出力
 
 ### 回路図
 
-最新は [board01](board01/README.md)。USB の 5V から約 1.5 kVrms を 3 系統つくる。発振器を持たず、共振回路の電流で自分を駆動する（自励）。3 系統は弱く結合してあり、同じ周波数で位相が等分される。
+最新は [board02](board02/README.md)。USB-C（PD の 9V、だめなら 5V）から約 1.5 kVrms を 3 系統つくる。共振基板は NPN トランジスタ 1 個で自励し、1 枚だけでも動く。制御基板のジャンパ線で 3 枚を輪につなぐと、位相が 120° ずつに分かれる。
 
-基板（102×92 mm。左が制御 M、右が上から共振 A・B・C と給電 P。ミシン目で割って使う）
+基板（78×98 mm。左が制御 C、右が上から共振 1・2・3 と給電 P。ミシン目で割り、5 ピンのケーブルでつなぐ）
 
-![board01 基板](board01/board_top.png)
+![board02 基板](board02/board_top.png)
 
-制御回路 M（右に 3 チャンネル、左に Raspberry Pi Pico と電源。Pico は無くても動く）
+給電回路 P（PD で 9V を要求。切 / 入 / 入 + 5V 降圧）
 
-![board01 制御回路](board01/sch_control.png)
+![board02 給電回路](board02/sch_power.png)
 
-共振回路 A・B・C（5V 矩形波 → 約 1.5 kVrms）
+制御回路 C（V+ を配り、IN/OUT の結線をジャンパ線で選ぶ。マイコンはまだ載せない）
 
-![board01 共振回路](board01/sch_resonant.png)
+![board02 制御回路](board02/sch_control.png)
 
-給電回路 P（USB-C の 5V をスイッチで入切）
+共振回路 1・2・3（5V → 約 1.5 kVrms）
 
-![board01 給電回路](board01/sch_power.png)
+![board02 共振回路](board02/sch_resonant.png)
 
-- 回路図の PDF は [board01/schematic.pdf](board01/schematic.pdf)
-- 設計の解説（PDF。トランスと部品を変更する前の版）は [technical_report_board01.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board01.pdf)（[リリース text-20261206](https://github.com/lzpel/plasmatoy/releases/tag/text-20261206)）
-- 実機は未製作。動作は ngspice のシミュレーションで確かめた範囲（詳細と未確認事項は [board01/README.md](board01/README.md)）
+- 回路図の PDF は [board02/schematic.pdf](board02/schematic.pdf)
+- 原理、式の導出、board01 との比較は [technical_report_board02.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board02.pdf)（[リリース text-20261206](https://github.com/lzpel/plasmatoy/releases/tag/text-20261206)）
+- 実機は未製作。動作は ngspice のシミュレーションで確かめた範囲（詳細と未確認事項は [board02/README.md](board02/README.md)）
+- 前作 [board01](board01/README.md) は比較器と H ブリッジで駆動する。重い負荷でも電圧が下がりにくい
 
 ### パッシェン曲線（ソフトウェアS0: 何V・何Torrで光り始めるか）
 
