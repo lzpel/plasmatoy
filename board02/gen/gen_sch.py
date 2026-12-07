@@ -30,6 +30,7 @@ R, C, L = 'Device:R', 'Device:C', 'Device:L'
 F_R, F_C = 'Resistor_SMD:R_0603_1608Metric', 'Capacitor_SMD:C_0603_1608Metric'
 F_C08, F_C12 = 'Capacitor_SMD:C_0805_2012Metric', 'Capacitor_SMD:C_1206_3216Metric'
 F_L = 'Inductor_SMD:L_Sunlord_MWSA0605S'
+F_C18 = 'Capacitor_SMD:C_1808_4520Metric'
 F_LED, F_SOD = 'LED_SMD:LED_0805_2012Metric', 'Diode_SMD:D_SOD-123'
 CONN5, F_H5 = 'Connector_Generic:Conn_01x05', 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical'
 SOCK5, F_S5 = 'Connector:Conn_01x05_Socket', 'Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical'      # control board side
@@ -49,6 +50,7 @@ LCSC = {
     'D882H': 'C41375123', 'SMBJ33A': 'C19077586', 'SMBJ12A': 'C19077565', 'BZT52C5V1': 'C19077401', 'BZT52C10': 'C19077408',
     'TPS54331DR': 'C9865',
     # Extended (no Basic or Preferred part does the job)
+    '10p 3kV': 'C47345148',                                                            # 1808 C0G; second source C915821
     'CH224A': 'C42459160', 'USB-C': 'C165948', 'POWER': 'C431540', '9V/5V': 'C431540', '2A hold 30V': 'C960026',
     '33u 3A': 'C408470', 'V+,IN,GND,OUT,V+': 'C492404', 'V+,-,GND,-,V+': 'C492404',
     'V+,IN,GND,OUT,V+ (F)': 'C50950', 'V+,-,GND,-,V+ (F)': 'C50950', 'V+': 'C492401', 'OUT / IN (F)': 'C2897404',
@@ -365,7 +367,7 @@ def control():
 # --------------------------------------------------------------------------- resonant
 def resonant():
     s = Sheet('resonant', 'resonant.kicad_sch', 'A4', 'plasmatoy board02 1/2/3: 自励共振回路 (resonant board)', (
-        '同じ回路を 3 枚。NPN トランジスタ 1 個で 5V → 約 1.5kVrms (9V も可)',
+        '同じ回路を 3 枚。NPN トランジスタ 1 個で 5V → 約 1.5kVrms (9V はトランスが飽和するおそれ)',
         'J1: V+, IN, GND, OUT, V+。逆挿しでは IN と OUT が入れ替わるだけ (壊れない)',
         'HV 側は基板端。沿面距離を確保すること'))
     w = s.wire
@@ -416,16 +418,28 @@ def resonant():
     J2 = s.sym('Connector_Generic:Conn_01x01', 'J2', 'HV', at=(76, 18), fp=F_HV, rp=(0.5, -1.5), vp=(2.0, 0), bom=False)
     w(T1['11'], J2['1'])
     s.label('HV', (60, 18))
+    # 6.7 pF across the output (3 in series x 2): keeps the base current up while the tube is still dark
+    for x, refs in ((64.5, ('C3', 'C5', 'C7')), (69, ('C4', 'C6', 'C8'))):
+        y = 18
+        for r in refs:
+            c = V(s, C, r, '10p 3kV', (x, y + 1.5), F_C18)
+            w((x, y), c['1'])
+            y = c['2'][1] + 0.5
+            w(c['2'], (x, y))
+        w((x, y), (x, gy))
+    w((64.5, 23), (69, 23))
+    w((64.5, 28), (69, 28))
     J3 = s.sym('Connector_Generic:Conn_01x01', 'J3', 'HV GND', at=(76, 24), fp=F_HV, rp=(0.5, -1.5), vp=(3.2, 0), bom=False)
     w(J3['1'], (72, 24), (72, gy))
 
-    s.text('高圧出力 (2 本)\n約 1.5kVrms', (72, 13), 1.5)
+    s.text('高圧出力 (2 本)\n約 1.5kVrms (点灯前はピーク 4kV)', (72, 13), 1.5)
     s.text('二次の低圧端の電流がそのままベース電流になる\n(電極へ流れる電流の向きで Q01 が入切する = 自励)', (62.5, 49), 1.3)
     s.text('部品番号は下 2 桁で示す (R01 = R301, R401, R501)\n'
-           'R01: ベースに少しだけ流して起動させる。大きくすると電圧も発熱も下がる (4.7k で約 1250Vrms)\n'
+           'R01: ベースに少しだけ流して起動させる。大きくすると電圧も発熱も下がる (4.7k で約 1480Vrms)\n'
            'D01: 二次電流が負の半周期の逃げ道    D02: コレクタの跳ね上がりを約 38V で止める (Q01 は 70V 品)\n'
            'R02: コレクタの波形を取り出す (OUT)。コレクタはベースと逆に動くので、OUT は 180 度反転済み\n'
            'R03, C02: IN を弱く混ぜる。開放なら何も起きず、単独で自励する\n'
+           'C03-C08: 点灯前の電極は 1-3pF しかなく、そのままでは発振しない。6.7pF を足してベース電流を確保する (10pF 3kV の 3 直列 x 2)\n'
            'C01: 1uF に抑える。大きくすると V+ を切ってもすぐ止まらず、バーストできない\n'
            'T01: 1-4 が一次 (12T, 28-45uH。残り半分の 4-6 は未使用), 8-11 が二次 (1350T)。11 を高圧端にする\n'
            '巻き始めは 1 と 8。1 を V+ 側、8 をベースにすると帰還が正になる (逆だと発振せず Q01 が発熱する)', (12, 54), 1.3)

@@ -410,11 +410,35 @@
       },
       {
         "netclass": "HV",
+        "pattern": "Net-(C303-Pad2)"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "Net-(C305-Pad2)"
+      },
+      {
+        "netclass": "HV",
         "pattern": "/R2/HV"
       },
       {
         "netclass": "HV",
+        "pattern": "Net-(C403-Pad2)"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "Net-(C405-Pad2)"
+      },
+      {
+        "netclass": "HV",
         "pattern": "/R3/HV"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "Net-(C503-Pad2)"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "Net-(C505-Pad2)"
       }
     ]
   },

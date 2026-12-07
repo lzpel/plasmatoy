@@ -5,7 +5,7 @@ Run with KiCad's own Python (it has pcbnew):
       place:  footprints, nets, outline, mouse bites, silkscreen (always starts from an empty board)
       finish: route, copy the routing of resonant board 1 to 2 and 3, pour GND and collector zones
 
-Panel (mm):   C 20x98 | 1, 2, 3 56x22 each and P 56x26, stacked.  2 mm routed gaps, mouse-bite tabs.
+Panel (mm):   C 20x98 | 1, 2, 3 60x22 each and P 60x26, stacked.  2 mm routed gaps, mouse-bite tabs.
 The helpers (netlist, outline, zones, router) come from board01/gen; only their module settings change here.
 """
 import importlib.util
@@ -26,7 +26,7 @@ spec.loader.exec_module(base)
 from router import G, Router  # noqa: E402  (board01/gen is on sys.path now)
 
 GAP = 2.0
-CW, RW, RH, PH = 20.0, 56.0, 22.0, 26.0
+CW, RW, RH, PH = 20.0, 60.0, 22.0, 26.0
 RX = CW + GAP
 RY = [0.0, RH + GAP, 2 * (RH + GAP)]
 PY = 3 * (RH + GAP)
@@ -40,7 +40,7 @@ base.TABS_H = [(RX + x, y - GAP / 2) for y in RY[1:] + [PY] for x in (14, 40)]
 # net classes (by pin, so renamed nets follow): 0.8 mm tracks / 2.5 mm clearance
 base.POWER_PINS = ['J101.A4', 'F101.2', 'Q102.3', 'U102.8', 'J201.1', 'J210.2', 'J220.2', 'J230.2'] + [
     p % i for i in (3, 4, 5) for p in ('J%d01.1', 'L%d01.2', 'Q%d01.2')]
-base.HV_PINS = ['T301.11', 'T401.11', 'T501.11']
+base.HV_PINS = [p % i for i in (3, 4, 5) for p in ('T%d01.11', 'C%d03.2', 'C%d05.2')]      # output and the taps of the capacitor string
 LIGHT_PINS = ['R102.1', 'R104.1', 'C103.1', 'C102.1', 'SW101.2', 'U101.1', 'U101.8', 'R109.1', 'R111.1', 'C106.2', 'R301.1', 'R302.2']   # mA loads
 USB_FIRST = [('Net-(U101-DP)', 'J101.A6', 'J101.B6'), ('Net-(U101-DM)', 'J101.A7', 'J101.B7')]     # joined at the connector before anything else
 # room kept for the USB signals before the wide tracks go in: (net, layer, points: x from the left edge of P, y on the panel, mm).  D+ joins below the pads, D- above them
@@ -75,7 +75,9 @@ for n, y in zip((1, 2, 3), RY):             # channel n of the control board
 R_PARTS = {       # template refs (3xx); 4xx/5xx reuse the same positions
     'J301': (3.0, 6.0, 0), 'C301': (13.5, 3.0, 180), 'L301': (21.5, 4.9, 0), 'T301': (36.8, 11.0, 0),
     'Q301': (23.5, 12.2, 0), 'D302': (22.8, 18.2, 180), 'R301': (15.0, 8.2, 0), 'D301': (15.0, 10.6, 180),
-    'C302': (15.2, 14.6, 0), 'R303': (11.2, 14.6, 0), 'R302': (13.5, 18.5, 0), 'J302': (52.8, 5.0, 0), 'J303': (52.8, 18.6, 0),
+    'C302': (15.2, 14.6, 0), 'R303': (11.2, 14.6, 0), 'R302': (13.5, 18.5, 0), 'J302': (57.0, 2.25, 0), 'J303': (57.0, 19.75, 0),
+    'C303': (48.0, 4.4, 270), 'C305': (48.0, 11.0, 270), 'C307': (48.0, 17.6, 270),        # 10 pF 3 kV, three in series, two strings
+    'C304': (51.6, 4.4, 270), 'C306': (51.6, 11.0, 270), 'C308': (51.6, 17.6, 270),
 }
 R_GND_X = 27.6                              # GND pour only left of the transformer
 COL = (24.2, 9.0, 31.9, 20.5)               # collector copper: heat sink of Q301 and D302
@@ -99,10 +101,10 @@ def silk(board):
         text(board, 'OSC %s' % n, 8.4, y0 + 14.0, 1.0)
         text(board, n, RX + 3, y0 + 20.0, 1.5)
         text(board, 'V+ OUT G IN V+', RX + 5.9, y0 + 11, 0.8, rot=90)
-        text(board, 'HV', RX + 49.3, y0 + 5.0, 1.2)
-        text(board, 'GND', RX + 49.3, y0 + 18.6, 1.0)
-        text(board, 'DANGER', RX + 50.4, y0 + 11.0, 1.0)
-        text(board, '1.5kV', RX + 50.4, y0 + 13.0, 1.0)
+        text(board, 'HV', RX + 57.0, y0 + 5.2, 1.2)
+        text(board, 'GND', RX + 57.0, y0 + 17.2, 1.0)
+        text(board, 'DANGER', RX + 56.6, y0 + 9.6, 0.9)
+        text(board, 'HV 4kV', RX + 56.6, y0 + 11.6, 0.9)
     text(board, 'P  POWER', RX + 14, PY + 24, 1.2)
     text(board, 'V+ - G - V+', RX + 5.4, PY + 13, 0.8, rot=90)
     text(board, '9V OK', RX + 47.6, PY + 4.2, 0.9)
@@ -154,6 +156,8 @@ def place():
             fp.Reference().SetTextAngleDegrees(0)
         if ref.startswith('SW'):
             fp.Reference().SetPosition(P(x, y))
+        if re.match(r'[CJ][345]0[2-8]$', ref) and ref[2:] != '02' or re.match(r'J[345]02$', ref):      # HV corner: text is in the silkscreen
+            fp.Reference().SetVisible(False)
         if ref in ('D102', 'D105', 'R104', 'D212', 'D222', 'D232'):            # their label is the silkscreen text
             fp.Reference().SetVisible(False)
         for pad in fp.Pads():
