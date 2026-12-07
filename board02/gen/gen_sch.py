@@ -131,7 +131,7 @@ def power():
     s.pwr('PWR_FLAG', (17, 40))
     s.nc(J1['A8'], J1['B8'])
 
-    # VBUS: fuse, TVS, input cap
+    # VBUS: fuse, TVS (the only bulk cap is C4 at the buck: a USB sink may show about 10 uF before the PD contract)
     w(J1['A4'], (20, 24), (20, bus), (22, bus))
     F1 = H(s, 'Device:Polyfuse', 'F1', '2A hold 30V', (22, bus), 'Fuse:Fuse_1812_4532Metric')
     w(F1['2'], (76, bus))
@@ -140,9 +140,6 @@ def power():
     D1 = dio(s, 'Device:D_Zener', 'D1', 'SMBJ12A', (33, 16), 'Diode_SMD:D_SMB')
     w((33, bus), (33, 16))
     s.gnd(D1['2'])
-    C1 = V(s, C, 'C1', '10u 50V', (40, 16), F_C12)
-    w((40, bus), (40, 16))
-    s.gnd(C1['2'])
 
     # PD sink controller
     U1 = s.sym('board:CH224A', 'U1', 'CH224A', at=(36, 30), fp='Package_SO:SSOP-10-1EP_3.9x4.9mm_P1mm_EP2.1x3.3mm', rp=(0, 6.2), vp=(0, 7.2))
