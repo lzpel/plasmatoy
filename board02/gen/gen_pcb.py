@@ -67,8 +67,7 @@ P_PARTS = {
     'R111': (11.6, 2.0, 180), 'D105': (7.4, 2.0, 0), 'J102': (3.0, 8.0, 0),
 }
 CX = CW - 3.0                               # 5-pin sockets along the right edge of C
-C_PARTS = {'J202': (5.0, RY[1] + 18.0, 90), 'J201': (CX, PY + 8.0, 0),
-           'C201': (6.0, PY + 4.0, 0), 'C202': (6.0, PY + 7.5, 0), 'C203': (6.0, PY + 11.0, 0)}
+C_PARTS = {'J202': (5.0, RY[1] + 18.0, 90), 'J201': (CX, PY + 8.0, 0)}
 for n, y in zip((1, 2, 3), RY):             # channel n of the control board
     C_PARTS.update({k % n: (x, y + v, r) for k, (x, v, r) in {
         'J2%d1': (CX, 6.0, 0), 'J2%d0': (7.5, 3.0, 90), 'D2%d0': (9.3, 7.2, 0), 'R2%d0': (3.4, 7.2, 0), 'C2%d0': (3.4, 9.2, 180),
