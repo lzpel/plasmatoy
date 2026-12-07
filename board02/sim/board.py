@@ -2,15 +2,21 @@
 
 使い方:
     python board02/sim/board.py            回路図どおりの値で全ケース (数分)
+    python board02/sim/board.py tube       ガラス越しの放電管をつないだ場合 (点灯前と点灯後)
     python board02/sim/board.py ring       3 枚の輪が正しい向き (1→2→3) に回るか、ばらつきを振って数える (数分)
 
 1 チャンネルの回路 (部品番号は下 2 桁):
     V+ -- L01 -- T01 一次 (12 回) -- コレクタ Q01 (D882H) エミッタ -- GND
     T01 二次 (1350 回) の低圧端 -- ベース。R01 で常に少し流しておく。D01 はベースの負側の逃げ道
     D02 (TVS) はコレクタの跳ね上がりを止める
+    C03-C08 (CHV) は高圧と GND の間。点灯前の電極の容量が小さくても発振させる
     コレクタ -- R02 -- OUT ピン。IN ピン -- R03 -- C02 -- ベース
 制御基板 C: どの OUT をどの IN へつなぐか (links) と、OUT の山が約 13 V を超えると点く発振表示 LED (D, C, R, ツェナー)
 給電: V+ は C から 5 ピンのケーブル (LCAB, RCAB) で来る。共振基板の電源コンデンサ C01 は 1 uF だけ (バーストのため)
+
+放電管 (TUBE): 高圧 -- ガラスの容量 CGL -- 一定の電圧 VB で導通する双方向の素子 -- GND。LOAD は使わない。
+磁束は EE16 の一般的な断面積 19.2 mm2 で計算する (仕様書に断面積は無い)。PC40 の飽和は 25 度で約 0.5 T、100 度で約 0.39 T。
+シミュレーションは飽和を含まないので、約 0.4 T を超えた結果は信用できない。
 
 仮定の値 (仕様書に無い): 結合係数、巻線容量、電極容量、放電の負荷 (抵抗)、ケーブル。前の 4 つは board01/sim と同じ。
 Q01 は D882H の仕様書の値 (hFE 160-320 @ 1 A, fT 50 MHz) に合わせた近似。蓄積時間は仕様書に無いので TR で振る。
@@ -29,6 +35,7 @@ P0 = dict(
     VCC=5.0, TRAMP=0.3e-3,
     LX=33e-6, RLX=0.19,                    # L01 (MWSA0605S-330) と直流抵抗
     LP=36e-6, RP=0.2, N=1350 / 12, RS=505.0, K=0.95,      # T1
+    CHV=10e-12 * 2 / 3,                    # C03-C08: 10 pF の 3 直列 x 2 並列
     CW=8e-12, CE=5e-12, LOAD=1.0,          # LOAD: 1500 Vrms で消費する電力 [W]
     HFE=240, TR=150e-9,                    # HFE: 1 A, 2 V での値
     RB=2200.0, VZ=38.6, CZ=1.0e-9,         # VZ: TVS (SMBJ33A, 36.7-40.6 V) が導通し始める電圧
@@ -61,7 +68,7 @@ LS{x} {top}{x} {bot}{x} {ls}
 KT{x} LP{x} LS{x} {p['K']}
 RS{x} hi{x} h{x} {p['RS']}
 CW{x} h{x} s{x} {p['CW']}
-CE{x} h{x} 0 {p['CE']}
+CE{x} h{x} 0 {p['CE'] + p['CHV']}
 RL{x} h{x} 0 {rl}
 VQ{x} c{x} cq{x} 0
 Q{x} cq{x} s{x} 0 QN{x}
@@ -171,8 +178,8 @@ def measure(d, chans, p, per=None):
             v = rms(hv)
             w = 2 * math.pi * f
             rl = 1500.0 ** 2 / q['LOAD'] if q['LOAD'] else 1e12
-            rows.append(dict(v=v, pk=max(map(abs, hv)), vc=max(vc), ipk=max(map(abs, ip)), irms=rms(ip), iq=max(iq),
-                             isec=math.hypot(w * (q['CW'] + q['CE']) * v, v / rl), pout=v * v / rl,
+            rows.append(dict(flux=max(map(abs, hv)) / (w * 1350 * 19.2e-6), v=v, pk=max(map(abs, hv)), vc=max(vc), ipk=max(map(abs, ip)), irms=rms(ip), iq=max(iq),
+                             isec=math.hypot(w * (q['CW'] + q['CE'] + q['CHV'] + q.get('CGL', 0)) * v, v / rl), pout=v * v / rl,
                              pq=mean([a * b for a, b in zip(vc, iq)]), pz=mean([a * b for a, b in zip(vc, iz)]),
                              vm=mean(g('v(m%s)' % k)), il=(mean(g('v(m%s)' % k)) - q['VL']) / q['RD'], ph=math.degrees(math.atan2(z.imag, z.real)) % 360))
         win.append(dict(f=f, pin=-p['VCC'] * mean(g('i(vcc)')), ch=rows))
@@ -204,8 +211,8 @@ def fmt(label, m, err):
         label, m['f'] / 1e3, m['pin'], sum(r['pout'] for r in m['ch']), 100 * sum(r['pout'] for r in m['ch']) / m['pin'],
         '' if m['drift'] < 2 or len(m['ch']) == 1 else '  位相が流れる %.0f 度' % m['drift'])
     for r in m['ch']:
-        s += '\n      HV %4.0f Vrms (peak %4.0f)  位相 %5.1f  Vc %4.1f V  一次 peak %.2f A  二次 %4.1f mA  Q1 %.2f W  TVS %.2f W  LED %.1f mA' % (
-            r['v'], r['pk'], r['ph'], r['vc'], r['ipk'], r['isec'] * 1e3, r['pq'], r['pz'], max(0, r['il'] * 1e3))
+        s += '\n      HV %4.0f Vrms (peak %4.0f)  位相 %5.1f  Vc %4.1f V  一次 peak %.2f A  二次 %4.1f mA  Q1 %.2f W  TVS %.2f W  LED %.1f mA  磁束 %.2f T' % (
+            r['v'], r['pk'], r['ph'], r['vc'], r['ipk'], r['isec'] * 1e3, r['pq'], r['pz'], max(0, r['il'] * 1e3), r['flux'])
     return s
 
 
@@ -250,6 +257,42 @@ def cases():
     return c
 
 
+def tube():
+    """点灯前: 電極の容量だけ。点灯後: ガラスの容量 CGL と、一定の電圧 VB の放電。"""
+    def one(j):
+        v, ch, ce, cd, vb, hfe = j
+        p = dict(P0, VCC=v, LOAD=0, CE=ce * 1e-12, CGL=cd * 1e-12, HFE=hfe)
+        per = dict(B=dict(CE=ce * 1.002e-12), C=dict(CE=ce * 0.998e-12)) if len(ch) > 1 else None
+        name = 'tube_' + '_'.join(map(str, j)).replace('.', 'p')
+        s = netlist(p, ch, name, per)
+        if cd:
+            s = s.replace('.options', ''.join(f'CD{x} h{x} pz{x} {cd}p\nVT{x} pz{x} py{x} 0\nDT1{x} py{x} px{x} DTB\nDT2{x} 0 px{x} DTB\nCG{x} pz{x} 0 0.5p\n' for x in ch)
+                          + f'.model DTB D(IS=1p RS=400 BV={vb - 0.7} IBV=10u)\n.options', 1)
+            s = s.replace(' i(VCC)', ' i(VCC) ' + ' '.join(f'v(py{x}) i(VT{x})' for x in ch))
+        try:
+            d = run(s, name)
+            m = measure(d, ch, p, per)
+        except RuntimeError as e:
+            return j, None, str(e)
+        for ext in ('.dat', '.cir'):
+            os.remove(os.path.join(OUT, name + ext))
+        k = slice(int(len(d['time']) * 0.8), None)
+        w = sum(mean([a * b for a, b in zip(d['v(py%s)' % x][k], d['i(vt%s)' % x][k])]) for x in ch.lower()) if cd else 0
+        return j, m, (w, rms(d['i(vt%s)' % ch[0].lower()][k]) * 1e3 if cd else 0)
+    jobs = [(v, 'A', ce, 0, 0, h) for v in (5, 9) for h in (160, 320) for ce in (0.5, 1, 3)]
+    jobs += [(v, ch, 1, cd, vb, 240) for v in (5, 6, 9) for ch in ('A', 'ABC') for vb in (200, 400) for cd in (10, 20, 40)]
+    with ThreadPoolExecutor(int(os.environ.get('JOBS', '6'))) as ex:
+        for (v, ch, ce, cd, vb, h), m, e in ex.map(one, jobs):
+            s = '%d V %dch 電極 %.1f pF ガラス %2d pF 放電 %3d V hFE %d: ' % (v, len(ch), ce, cd, vb, h)
+            if not m:
+                print(s + ('発振せず' if not isinstance(e, str) else e), flush=True)
+                continue
+            r = m['ch']
+            print(s + '%.1f kHz %4.0f Vrms (peak %4.0f)  管 %.2f W %4.1f mA  入力 %.2f W  Q1 %.2f W  一次 %.1f A  二次 %2.0f mA  磁束 %.2f T' % (
+                m['f'] / 1e3, r[0]['v'], r[0]['pk'], e[0], e[1], m['pin'], max(a['pq'] for a in r), max(a['ipk'] for a in r),
+                max(a['isec'] for a in r) * 1e3, max(a['flux'] for a in r)), flush=True)
+
+
 def ring():
     """電極容量の組 x 負荷 x 電源 x (増幅率、結合係数、一次、電源の立ち上がり) で回る向きを数える。"""
     trims = [(5.01, 4.99), (4.99, 5.01), (5.1, 4.9), (4.9, 5.1), (5.1, 5.05), (4.95, 5.1), (4.9, 4.95), (5.0, 5.001)]
@@ -275,4 +318,4 @@ def ring():
 
 
 if __name__ == '__main__':
-    ring() if sys.argv[1:] == ['ring'] else many(cases())
+    {'ring': ring, 'tube': tube}.get(''.join(sys.argv[1:]), lambda: many(cases()))()
