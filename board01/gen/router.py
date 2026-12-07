@@ -99,6 +99,8 @@ class Router:
             local = ToMM(local) if local else None
             for p in fp.Pads():
                 layers = [l for l, kl in ((0, pcbnew.F_Cu), (1, pcbnew.B_Cu)) if p.IsOnLayer(kl)]
+                if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:      # some footprints list only the mask layers for a hole
+                    layers = [0, 1]
                 if not layers:
                     continue
                 bb = p.GetBoundingBox()
