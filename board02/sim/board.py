@@ -2,6 +2,7 @@
 
 使い方:
     python board02/sim/board.py            回路図どおりの値で全ケース (数分)
+    python board02/sim/board.py ring       3 枚の輪が正しい向き (1→2→3) に回るか、ばらつきを振って数える (数分)
 
 1 チャンネルの回路 (部品番号は下 2 桁):
     V+ -- L01 -- T01 一次 (12 回) -- コレクタ Q01 (D882H) エミッタ -- GND
@@ -249,5 +250,29 @@ def cases():
     return c
 
 
+def ring():
+    """電極容量の組 x 負荷 x 電源 x (増幅率、結合係数、一次、電源の立ち上がり) で回る向きを数える。"""
+    trims = [(5.01, 4.99), (4.99, 5.01), (5.1, 4.9), (4.9, 5.1), (5.1, 5.05), (4.95, 5.1), (4.9, 4.95), (5.0, 5.001)]
+    sets = [('標準 5 V', {}, trims), ('標準 9 V', dict(VCC=9), trims)]
+    sets += [(n, k, trims[:4]) for n, k in (('hFE 160', dict(HFE=160)), ('hFE 320', dict(HFE=320)), ('k 0.90', dict(K=0.9)), ('k 0.98', dict(K=0.98)),
+                                          ('一次 28 uH', dict(LP=28e-6)), ('一次 45 uH', dict(LP=45e-6)), ('立ち上がり 50 us', dict(TRAMP=50e-6)),
+                                          ('立ち上がり 3 ms', dict(TRAMP=3e-3, TSTOP=7e-3)), ('巻線容量 15 pF', dict(CW=15e-12)))]
+    jobs = [(n, k, w, t) for n, k, ts in sets for w in (1, 2, 3, 5) for t in ts]
+
+    def one(j):
+        n, k, w, (cb, cc) = j
+        return case('ring %s %s' % (n, j[2:]), chans='ABC', LOAD=w, per=dict(B=dict(CE=cb * 1e-12), C=dict(CE=cc * 1e-12)), **k)[1]
+    with ThreadPoolExecutor(int(os.environ.get('JOBS', '6'))) as ex:
+        res = list(ex.map(one, jobs))
+    for n, _, _ in sets:
+        line = ''
+        for w in (1, 2, 3, 5):
+            r = [m for j, m in zip(jobs, res) if j[0] == n and j[2] == w]
+            ok = [m for m in r if m and m['ch'][1]['ph'] % 360 < m['ch'][2]['ph'] % 360]
+            v = sum(c['v'] for m in ok for c in m['ch']) / max(1, 3 * len(ok))
+            line += '  %d W: %d/%d (%4.0f V)' % (w, len(ok), len(r), v)
+        print('%-18s 正しい向き%s' % (n, line), flush=True)
+
+
 if __name__ == '__main__':
-    many(cases())
+    ring() if sys.argv[1:] == ['ring'] else many(cases())
