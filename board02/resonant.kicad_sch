@@ -3759,7 +3759,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm"
+		(property "Footprint" "board:ScrewTerminal_M3_Pad6.0"
 			(at 193.04 45.72 0)
 			(effects
 				(font
@@ -4335,7 +4335,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm"
+		(property "Footprint" "board:ScrewTerminal_M3_Pad6.0"
 			(at 193.04 60.96 0)
 			(effects
 				(font
