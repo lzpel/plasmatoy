@@ -75,9 +75,9 @@ for n, y in zip((1, 2, 3), RY):             # channel n of the control board
 R_PARTS = {       # template refs (3xx); 4xx/5xx reuse the same positions
     'J301': (3.0, 6.0, 0), 'C301': (13.5, 3.0, 180), 'L301': (21.5, 4.9, 0), 'T301': (36.8, 11.0, 0),
     'Q301': (23.5, 12.2, 0), 'D302': (22.8, 18.2, 180), 'R301': (15.0, 8.2, 0), 'D301': (15.0, 10.6, 180),
-    'C302': (15.2, 14.6, 0), 'R303': (11.2, 14.6, 0), 'R302': (13.5, 18.5, 0), 'J302': (57.0, 2.25, 0), 'J303': (57.0, 19.75, 0),
-    'C303': (48.0, 4.4, 270), 'C305': (48.0, 11.0, 270), 'C307': (48.0, 17.6, 270),        # 10 pF 3 kV, three in series, two strings
-    'C304': (51.6, 4.4, 270), 'C306': (51.6, 11.0, 270), 'C308': (51.6, 17.6, 270),
+    'C302': (15.2, 14.6, 0), 'R303': (11.2, 14.6, 0), 'R302': (13.5, 18.5, 0), 'J302': (56.65, 3.5, 0), 'J303': (56.65, 18.5, 0),
+    'C303': (47.7, 4.4, 270), 'C305': (47.7, 11.0, 270), 'C307': (47.7, 17.6, 270),        # 10 pF 3 kV, three in series, two strings
+    'C304': (50.5, 4.4, 270), 'C306': (50.5, 11.0, 270), 'C308': (50.5, 17.6, 270),        # 2.5 mm from the M3 pads
 }
 R_GND_X = 27.6                              # GND pour only left of the transformer
 COL = (24.2, 9.0, 31.9, 20.5)               # collector copper: heat sink of Q301 and D302
@@ -101,10 +101,10 @@ def silk(board):
         text(board, 'OSC %s' % n, 8.4, y0 + 14.0, 1.0)
         text(board, n, RX + 3, y0 + 20.0, 1.5)
         text(board, 'V+ OUT G IN V+', RX + 5.9, y0 + 11, 0.8, rot=90)
-        text(board, 'HV', RX + 57.0, y0 + 5.2, 1.2)
-        text(board, 'GND', RX + 57.0, y0 + 17.2, 1.0)
-        text(board, 'DANGER', RX + 56.6, y0 + 9.6, 0.9)
-        text(board, 'HV 4kV', RX + 56.6, y0 + 11.6, 0.9)
+        text(board, 'HV', RX + 56.65, y0 + 7.7, 1.2)
+        text(board, 'GND', RX + 56.65, y0 + 14.3, 1.0)
+        text(board, 'DANGER', RX + 56.65, y0 + 10.1, 0.9)
+        text(board, 'HV 4kV', RX + 56.65, y0 + 12.0, 0.9)
     text(board, 'P  POWER', RX + 14, PY + 24, 1.2)
     text(board, 'V+ - G - V+', RX + 5.4, PY + 13, 0.8, rot=90)
     text(board, '9V OK', RX + 47.6, PY + 4.2, 0.9)

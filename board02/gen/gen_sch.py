@@ -36,7 +36,7 @@ CONN5, F_H5 = 'Connector_Generic:Conn_01x05', 'Connector_PinHeader_2.54mm:PinHea
 SOCK5, F_S5 = 'Connector:Conn_01x05_Socket', 'Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical'      # control board side
 F_S6 = 'Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical'
 CONN2, F_H2 = 'Connector_Generic:Conn_01x02', 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
-F_HV = 'Connector_Wire:SolderWire-0.5sqmm_1x01_D0.9mm_OD2.1mm'
+F_HV = 'board:ScrewTerminal_M3_Pad6.0'
 
 # JLCPCB/LCSC part numbers, keyed by value (0603 R/C unless noted).  Basic first, then Preferred, then Extended.
 LCSC = {
@@ -56,7 +56,7 @@ LCSC = {
     'V+,IN,GND,OUT,V+ (F)': 'C50950', 'V+,-,GND,-,V+ (F)': 'C50950', 'V+': 'C492401', 'OUT / IN (F)': 'C2897404',
     'XRSUTFEE16-H1': 'C49451311',
 }
-NO_LCSC = ('HV', 'HV GND')     # wire holes
+NO_LCSC = ('HV', 'HV GND')     # M3 screw terminals (bare pads)
 
 
 # --------------------------------------------------------------------------- project library
@@ -414,7 +414,7 @@ def resonant():
     s.label('BASE', (47, 43))
     w(J1['3'], (21, 30), (21, gy), (72, gy))
     s.label('GND', (26, gy))
-    # high voltage output, two wires
+    # high voltage output, two M3 screw terminals
     J2 = s.sym('Connector_Generic:Conn_01x01', 'J2', 'HV', at=(76, 18), fp=F_HV, rp=(0.5, -1.5), vp=(2.0, 0), bom=False)
     w(T1['11'], J2['1'])
     s.label('HV', (60, 18))
