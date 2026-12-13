@@ -5,6 +5,7 @@
 - 12V usbまたはシガーソケットから電源を取る
 - シリンダー表面を雷が走っているように見えることが要件
 
+![img](https://github.com/user-attachments/assets/b98fe722-a336-48fa-abb9-a1a11057c506)
 ![img](https://github.com/user-attachments/assets/fb40cf00-6960-478c-9c27-7100a594e514)
 
 ## 購入
