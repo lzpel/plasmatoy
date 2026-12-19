@@ -19,12 +19,13 @@ ngspice_con.exe の場所は環境変数 NGSPICE で変えられる。
 """
 import math
 import os
+import shutil
 import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
-NGSPICE = os.environ.get('NGSPICE', os.path.expanduser('~/bin/out/ngspice-46_64/Spice64/bin/ngspice_con.exe'))
+NGSPICE = os.environ.get('NGSPICE') or shutil.which('ngspice-con') or 'ngspice-con'       # PATH 上のものを使う
 
 BASE = dict(
     VCC=5.0,        # 電源 [V]

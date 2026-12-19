@@ -23,13 +23,14 @@ Q01 は D882H の仕様書の値 (hFE 160-320 @ 1 A, fT 50 MHz) に合わせた�
 """
 import math
 import os
+import shutil
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out')
-NGSPICE = os.environ.get('NGSPICE', os.path.expanduser('~/bin/out/ngspice-46_64/Spice64/bin/ngspice_con.exe'))
+NGSPICE = os.environ.get('NGSPICE') or shutil.which('ngspice-con') or 'ngspice-con'       # PATH 上のものを使う
 
 P0 = dict(
     VCC=5.0, TRAMP=0.3e-3,
