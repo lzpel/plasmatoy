@@ -1,0 +1,18 @@
+[project]
+name = "board03"
+version = "0.1.0"
+description = "plasmatoy board03: circuit candidates and their spec tests"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.5.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["spec"]
+pythonpath = [".", "spec"]
+addopts = "--tb=short"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
