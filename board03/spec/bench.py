@@ -12,11 +12,7 @@ class SimulationError(RuntimeError):
 
 
 def supply_voltage() -> float:
-	return 9.0  # USB PD 9 V。給電の出力の要件であり、共振のベンチの電源でもある
-
-
-def supply_current() -> float:
-	return 3.0  # 9 V で取れる上限
+	return 20.0  # 給電基板が 20 V にそろえる前提
 
 
 def name(ckt: ModuleType) -> str:
@@ -46,8 +42,8 @@ def run(text: str, run_name: str, keys: list[str]) -> dict[str, np.ndarray]:
 	dat.unlink(missing_ok=True)  # 前回の結果を読まないため
 	cir.write_text(text, encoding='utf-8', newline='\n')
 	r = subprocess.run([ngspice, '-b', cir.name], cwd=out, capture_output=True, text=True, errors='replace')
-	if not dat.exists():
-		raise SimulationError(f'{run_name}: ngspice が結果を出さなかった ({cir})\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
+	if not dat.exists() or 'aborted' in r.stdout + r.stderr:  # 途中で止まっても linearize が 0 で埋めた結果を書くので、ログでも確かめる
+		raise SimulationError(f'{run_name}: ngspice が最後まで解析できなかった ({cir})\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
 	return dict(zip(['time'] + keys, np.loadtxt(dat, skiprows=1).T))
 
 
