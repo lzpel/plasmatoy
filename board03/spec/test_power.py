@@ -14,7 +14,7 @@ def test_ports(ckt: ModuleType) -> None:  # 端子の名前と並びが約束ど
 @pytest.mark.parametrize('vin', [5, 9, 15, 20])
 def test_output_20v(ckt: ModuleType, vin: int) -> None:  # 充電器がどの電圧を出しても、入力電圧に比例した負荷 (20 V 入力で 20 W) をつないだまま出力を 19-21 V に保てること。入力電流は見ていない
 	low, high = 19.0, 21.0
-	watts = 20.0 * vin / bench.supply_voltage()  # 20 V 入力で 20 W (20 Ohm)。電圧の低い充電器ほど出せる電力が小さいので入力電圧に比例させる。入力電流では約 1 A ぶん
+	watts = bench.light_power() * vin / bench.supply_voltage()  # 20 V 入力で 20 W (20 Ohm)。電圧の低い充電器ほど出せる電力が小さいので入力電圧に比例させる。入力電流では約 1 A ぶん
 	m = bench.measure_power(ckt, vin, watts)
 	assert low <= m['vout'] <= high, (
 		f"{bench.name(ckt)}: 入力 {vin} V、負荷 {watts:.1f} W で V+ は {m['vout']:.2f} V、要件は {low:.0f}-{high:.0f} V (入力 {m['iin']:.2f} A)"
