@@ -9,11 +9,7 @@ from types import ModuleType
 import numpy as np
 
 
-class SimulationError(RuntimeError):  # 解析そのものの失敗を、要件を満たさない失敗 (AssertionError) と見分ける。送出元: run、windows
-	pass
-
-
-def name(ckt: ModuleType) -> str:  # 候補のモジュールから .subckt の名前を得る。呼び出し元: conftest.pytest_generate_tests、test_*.py の全テスト、build_power_bench、build_resonance_bench、measure_power、measure_resonance
+def name(ckt: ModuleType) -> str:  # 候補のモジュールから .subckt の名前を得る。.subckt は SPICE の命令で、端子に名前を付けた回路のかたまりを定義する。候補の build() が返すのはこれ 1 個。呼び出し元: conftest.pytest_generate_tests、test_*.py の全テスト、build_power_bench、build_resonance_bench、measure_power、measure_resonance
 	return ckt.__name__.rpartition('.')[2]  # .subckt の名前はファイル名と同じにする約束
 
 
@@ -21,11 +17,11 @@ def subckt_line(builded: str) -> str:  # 候補が返した回路から .subckt 
 	return next((l.strip() for l in builded.splitlines() if l.lower().startswith('.subckt')), '')
 
 
-def supply_voltage() -> float:  # 給電の出力電圧の目標 [V]。共振の電源電圧でもある。呼び出し元: build_power_bench、measure_resonance
+def supply_voltage() -> float:  # 給電の出力電圧の目標 [V]。共振の電源電圧でもある。呼び出し元: test_power.test_output_20v、build_power_bench、measure_resonance
 	return 20.0  # 給電基板が 20 V にそろえる前提
 
 
-def control(run_name: str, tstep: float, tstop: float, vectors: list[str]) -> str:  # ngspice に過渡解析をさせ、vectors を等間隔にそろえて <run_name>.dat へ書かせる命令をつくる。呼び出し元: build_power_bench、build_resonance_bench
+def transient(run_name: str, tstep: float, tstop: float, vectors: list[str]) -> str:  # ngspice に過渡解析をさせ、vectors を等間隔にそろえて <run_name>.dat へ書かせる命令をつくる。呼び出し元: build_power_bench、build_resonance_bench
 	v = ' '.join(vectors)
 	return f""".control
 set wr_singlescale
@@ -45,41 +41,25 @@ def run(text: str, run_name: str, keys: list[str]) -> dict[str, np.ndarray]:  # 
 	cir.write_text(text, encoding='utf-8', newline='\n')
 	r = subprocess.run([ngspice, '-b', cir.name], cwd=out, capture_output=True, text=True, errors='replace')
 	if not dat.exists() or 'aborted' in r.stdout + r.stderr:  # 途中で止まっても linearize が 0 で埋めた結果を書くので、ログでも確かめる
-		raise SimulationError(f'{run_name}: ngspice が最後まで解析できなかった ({cir})\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
+		raise RuntimeError(f'{run_name}: ngspice が最後まで解析できなかった ({cir})\n{r.stdout[-1500:]}{r.stderr[-1500:]}')
 	return dict(zip(['time'] + keys, np.loadtxt(dat, skiprows=1).T))
 
 
 def windows(d: dict[str, np.ndarray], tstop: float, start: float = 0.75, parts: int = 2) -> list[slice]:  # 起動が落ち着いたあとだけを測るため、波形の終わり (既定は最後の 1/4) を parts 個に分けた範囲を返す。呼び出し元: measure_power、measure_resonance
-	t = d['time']
-	if t[-1] < 0.98 * tstop:
-		raise SimulationError(f'解析が途中で止まった ({t[-1] * 1e3:.2f} / {tstop * 1e3:.2f} ms)')
-	edges = np.linspace(int(len(t) * start), len(t), parts + 1).astype(int)
+	time = d['time']
+	if time[-1] < 0.98 * tstop:
+		raise RuntimeError(f'解析が途中で止まった ({time[-1] * 1e3:.2f} / {tstop * 1e3:.2f} ms)')
+	edges = np.linspace(int(len(time) * start), len(time), parts + 1).astype(int)
 	return [slice(int(a), int(b)) for a, b in zip(edges[:-1], edges[1:])]
 
 
-def ac_rms(x: np.ndarray) -> float:  # 波形の実効値を求める。呼び出し元: measure_resonance
-	return float(np.std(x))  # 直流ぶんを除いた実効値
-
-
-def frequency(t: np.ndarray, x: np.ndarray) -> float:  # 上向きのゼロ交差の間隔から周波数を求める。呼び出し元: measure_resonance
+def frequency(time: np.ndarray, x: np.ndarray) -> float:  # 上向きのゼロ交差の間隔から周波数を求める。呼び出し元: measure_resonance
 	x = x - np.mean(x)
 	i = np.nonzero((x[:-1] < 0) & (x[1:] >= 0))[0]
 	if len(i) < 3:
 		return 0.0  # 発振していない
-	zc = t[i] - x[i] * (t[i + 1] - t[i]) / (x[i + 1] - x[i])
+	zc = time[i] - x[i] * (time[i + 1] - time[i]) / (x[i + 1] - x[i])
 	return float((len(zc) - 1) / (zc[-1] - zc[0]))
-
-
-def contract_current() -> float:  # 充電器から取る電流の想定 [A]。呼び出し元: budget_load
-	return 2.0  # 受電 IC に 2 A 以上の契約だけを選ばせる前提。調べた充電器は 5 V 3 A、9 V 2.22 A、15 V 2 A、20 V 3.25 A のどれかを出せる
-
-
-def full_load() -> float:  # 共振が給電に求める最大の電力 [W]。呼び出し元: budget_load
-	return 28.0  # 共振側が 20 V で求める電力 [W]。負荷 20 W を効率 約 70% で出す場合
-
-
-def budget_load(vin: float) -> float:  # 入力 vin [V] の充電器につないだとき、給電が出せなければならない電力 [W]。呼び出し元: test_power.test_output_20v
-	return min(full_load(), 0.7 * vin * contract_current())  # 契約電力の 70% は 20 V で渡せること
 
 
 def build_power_bench(
@@ -101,7 +81,7 @@ LUSB n1 vbus 500n
 X1 vbus 0 vout {name(ckt)}
 RL vout 0 {supply_voltage() ** 2 / watts}
 .options method=gear reltol=2e-3
-{control(run_name, tstep, tstop, ['v(vbus)', 'v(vout)', 'i(VUSB)'])}
+{transient(run_name, tstep, tstop, ['v(vbus)', 'v(vout)', 'i(VUSB)'])}
 .end
 """
 
@@ -145,7 +125,7 @@ CE hv 0 {ce}
 RL hv 0 {rload}
 RM mon 0 {rmeter}
 .options method=gear reltol=2e-3
-{control(run_name, tstep, tstop, ['v(hv)', 'v(mon)', 'i(VIN)'])}
+{transient(run_name, tstep, tstop, ['v(hv)', 'v(mon)', 'i(VIN)'])}
 .end
 """
 
@@ -160,7 +140,7 @@ def measure_resonance(ckt: ModuleType, rload: float, ce: float = 3e-12, tstop: f
 	for w in windows(d, tstop):
 		hv = d['hv'][w]
 		rows.append(dict(
-			v=ac_rms(hv),
+			v=float(np.std(hv)),  # 直流ぶんを除いた実効値
 			peak=float(np.max(hv)),
 			mon=float(np.mean(d['mon'][w])),
 			pout=float(np.mean(hv ** 2)) / rload,
