@@ -5,4 +5,4 @@
 	- If main function exists, it must be the first function.
 - pytest
 	- Every test must be in a test_*.py file.
-	- A test_*.py file must contain only test functions (def test_*). No helpers, fixtures-like setup, and spec values and soon.
+	- A test_*.py file must contain only test functions (def test_*). No helpers, fixtures-like setup, and spec values on top level.
