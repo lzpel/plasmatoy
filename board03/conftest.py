@@ -5,7 +5,7 @@ from types import ModuleType
 
 import pytest  # このファイルは実行するものではない。pytest がテストを集める前に自動で読み込む
 
-import bench  # spec/bench.py。pyproject.toml の pythonpath で読める
+import bench  # test/bench.py。pyproject.toml の pythonpath で読める
 
 
 def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:  # pytest がテスト関数 1 つごとに呼ぶ。名前は pytest の決まり

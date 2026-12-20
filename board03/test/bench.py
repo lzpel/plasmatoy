@@ -36,7 +36,7 @@ wrdata {run_name}.dat {v}
 .endc"""
 
 
-def run(text: str, run_name: str, keys: list[str]) -> dict[str, np.ndarray]:  # 回路を spec/out/ に書いて ngspice で解析し、波形を time と keys の名前で返す。呼び出し元: measure_power、measure_resonance
+def run(text: str, run_name: str, keys: list[str]) -> dict[str, np.ndarray]:  # 回路を test/out/ に書いて ngspice で解析し、波形を time と keys の名前で返す。呼び出し元: measure_power、measure_resonance
 	ngspice = os.environ.get('NGSPICE') or shutil.which('ngspice-con') or shutil.which('ngspice') or 'ngspice'
 	out = Path(__file__).parent / 'out'
 	out.mkdir(exist_ok=True)
