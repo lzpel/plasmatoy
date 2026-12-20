@@ -19,3 +19,12 @@ def test_output_20v(ckt: ModuleType, vin: int) -> None:  # 充電器がどの電
 	assert low <= m['vout'] <= high, (
 		f"{bench.name(ckt)}: 入力 {vin} V、負荷 {watts:.1f} W で V+ は {m['vout']:.2f} V、要件は {low:.0f}-{high:.0f} V (入力 {m['iin']:.2f} A)"
 	)
+
+
+@pytest.mark.parametrize('vin', [5, 9, 15, 20])
+def test_input_3a(ckt: ModuleType, vin: int) -> None:  # 共振が全力 (20 V で 20 W) を求めても、充電器から 3 A を超えて引かないこと。出力電圧が下がるのは構わない。挿した瞬間のピークと短絡は見ていない
+	limit = 3.0
+	m = bench.measure_power(ckt, vin, bench.light_power())
+	assert m['iin'] <= limit, (
+		f"{bench.name(ckt)}: 入力 {vin} V、負荷 {bench.light_power():.0f} W で入力は {m['iin']:.2f} A、要件は {limit:.0f} A 以下 (V+ は {m['vout']:.2f} V)"
+	)

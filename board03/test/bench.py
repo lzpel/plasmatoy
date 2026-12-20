@@ -21,7 +21,7 @@ def supply_voltage() -> float:  # 給電の出力電圧の目標 [V]。共振の
 	return 20.0  # 給電基板が 20 V にそろえる前提
 
 
-def light_power() -> float:  # 点灯中の管に渡す電力の要件 [W]。給電のテストの負荷にも同じ値を使う。呼び出し元: test_power.test_output_20v、test_resonance.test_light_20w、load_resistance
+def light_power() -> float:  # 点灯中の管に渡す電力の要件 [W]。給電のテストの負荷にも同じ値を使う。呼び出し元: test_power.test_output_20v、test_power.test_input_3a、test_resonance.test_light_20w、load_resistance
 	return 20.0
 
 
@@ -91,7 +91,7 @@ RL vout 0 {supply_voltage() ** 2 / watts}
 
 
 @functools.cache  # 同じ条件を複数のテストが使っても解析は 1 回にする
-def measure_power(ckt: ModuleType, vin: float, watts: float, tstop: float = 9e-3) -> dict[str, float]:  # 給電の候補を解析し、落ち着いたあとの出力電圧 vout と入力電流 iin の平均を返す。呼び出し元: test_power.test_output_20v
+def measure_power(ckt: ModuleType, vin: float, watts: float, tstop: float = 9e-3) -> dict[str, float]:  # 給電の候補を解析し、落ち着いたあとの出力電圧 vout と入力電流 iin の平均を返す。呼び出し元: test_power.test_output_20v、test_power.test_input_3a
 	run_name = f'{name(ckt)}_v{vin:g}_w{watts:g}'.replace('.', 'p')
 	text = build_power_bench(ckt, run_name, vin=vin, watts=watts, tstop=tstop)
 	d = run(text, run_name, ['vbus', 'vout', 'iusb'])
