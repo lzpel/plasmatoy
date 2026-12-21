@@ -1,4 +1,8 @@
-- No module-level docstring, no top-level constants and codes, no shebang, no space indents
-- All arguments and returns of all function must have typing annotation
-- Only inline comments(code() # why), remove comments that the code already say
-- If main function exists, it must be the first function.
+- python
+	- No module-level docstring, no top-level constants and codes, no shebang, no space indents
+	- All arguments and returns of all function must have typing annotation
+	- Only inline comments(code() # why), remove comments that the code already say
+	- If main function exists, it must be the first function.
+- pytest
+	- Every test must be in a test_*.py file.
+	- A test_*.py file must contain only test functions (def test_*). No helpers, fixtures-like setup, and spec values on top level.
