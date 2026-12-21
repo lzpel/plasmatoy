@@ -40,3 +40,7 @@ D1 com s DSCH
 D2 com c DTVS
 .ends
 """
+
+
+def units() -> int:  # 基板に並べる個数。テストは 1 個ぶんを解析し、この個数を掛けた合計で 20 W を求める
+	return 1
