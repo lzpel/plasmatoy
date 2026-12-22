@@ -21,7 +21,7 @@ def supply_voltage() -> float:  # 給電の出力電圧の目標 [V]。共振の
 	return 20.0  # 給電基板が 20 V にそろえる前提
 
 
-def light_power() -> float:  # 点灯中の管に渡す電力の要件 [W]。給電のテストの負荷にも同じ値を使う。呼び出し元: test_power.test_output_20v、test_power.test_input_3a、test_resonance.test_light_20w、load_resistance
+def light_power() -> float:  # 点灯中の管に渡す電力の要件 [W]。並べた共振の合計。給電のテストの負荷にも同じ値を使う。呼び出し元: test_power.test_output_20v、test_power.test_input_3a、test_resonance.test_light_20w、load_resistance
 	return 20.0
 
 
@@ -99,8 +99,8 @@ def measure_power(ckt: ModuleType, vin: float, watts: float, tstop: float = 9e-3
 	return dict(vout=float(np.mean(d['vout'][w])), iin=-float(np.mean(d['iusb'][w])))
 
 
-def load_resistance(has_load: bool) -> float:  # 管の代わりにつなぐ抵抗 [Ohm]。has_load は点灯中なら True、点灯前 (電流が流れない) なら False。呼び出し元: test_resonance.test_startup_2000v、test_resonance.test_light_20w、test_resonance.test_monitor_dc_1_1000
-	return 1000.0 ** 2 / light_power() if has_load else 1e12  # 点灯中は 1000 Vrms で 20 W になる抵抗。点灯前は同じ回路のまま、抵抗の値だけで無負荷にする
+def load_resistance(has_load: bool, units: int = 1) -> float:  # 管の代わりに 1 個の共振へつなぐ抵抗 [Ohm]。has_load は点灯中なら True、点灯前 (電流が流れない) なら False。units は並べる個数で、電力を等分する。呼び出し元: test_resonance.test_startup_2000v、test_resonance.test_light_20w、test_resonance.test_monitor_dc_1_1000
+	return 1000.0 ** 2 / (light_power() / units) if has_load else 1e12  # 点灯中は 1000 Vrms で 20 W / 個数 になる抵抗。点灯前は同じ回路のまま、抵抗の値だけで無負荷にする
 
 
 def build_resonance_bench(
