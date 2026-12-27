@@ -1,6 +1,7 @@
 # board03: 案 2 (XRSUTFURS18.5-H1 + HUSB238 + LM5155) 20 W 級プラズマ電源基板
 
 USB-C (PD 最大 20 V、低電圧入力時は LM5155 で 19.2 V へ昇圧) から 3 系統合計 20 W 超の高圧交流（無負荷 2.5–2.9 kVrms / 点灯時 1.3 kVrms）を生成する 5 枚面付け基板。設計方針は [方針.md](方針.md)、2 案の比較検討は [notes/20261227-board03-20W共振回路の2案とシミュレーション結果.md](../notes/20261227-board03-20W共振回路の2案とシミュレーション結果.md) にある。
+給電・共振の動作原理、電力効率と熱損失の内訳、board02 との比較、自動テストの充足根拠は [technical_report_board03.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board03.pdf) にまとめた。
 
 **数値は ngspice シミュレーションによる検証値**であり、実機評価前に後述の「注意・未確認」を必ず確認すること。
 
