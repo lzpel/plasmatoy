@@ -1,0 +1,493 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "4f70f24a-18ff-5193-91cc-c0b989fe2cba")
+	(paper "A4")
+	(title_block
+		(title "plasmatoy board04 全体図 (案A2: 発振ICなし自励共振)")
+		(date "2026-12-28")
+		(rev "4.0")
+		(comment 1 "100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)")
+		(comment 2 "P: 給電 (HUSB238 + LM5155 20V昇圧, 1xx) / C: 制御 (2xx) / 1,2,3: 案A2 自励共振 (3xx,4xx,5xx)")
+		(comment 3 "方針: board04/方針.md、シミュレーション検証: board04/design/power40.py, resonance42.py")
+	)
+	(lib_symbols)
+	(polyline
+		(pts
+			(xy 162.56 48.26)
+			(xy 198.12 48.26)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "363858db-2be1-54d2-8e58-fde5057ce1a5")
+	)
+	(polyline
+		(pts
+			(xy 254 48.26)
+			(xy 264.16 48.26)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c0bf9e2c-d5f8-544c-88d6-72fb7a1c0d72")
+	)
+	(polyline
+		(pts
+			(xy 162.56 90.17)
+			(xy 198.12 90.17)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "932b8321-554f-58e8-926e-3b9dbab56be5")
+	)
+	(polyline
+		(pts
+			(xy 254 90.17)
+			(xy 264.16 90.17)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3018bfc2-f410-574f-a48c-27741e2e4f01")
+	)
+	(polyline
+		(pts
+			(xy 162.56 132.08)
+			(xy 198.12 132.08)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a8962381-10f0-5ef1-988d-c66b9fae634e")
+	)
+	(polyline
+		(pts
+			(xy 254 132.08)
+			(xy 264.16 132.08)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "eca3ad2c-582d-57c5-b2d1-2c11959a2c2d")
+	)
+	(polyline
+		(pts
+			(xy 81.28 86.36)
+			(xy 111.76 86.36)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "32f36c32-dfd2-5bea-8f73-2f06ab9f44b9")
+	)
+	(polyline
+		(pts
+			(xy 15.24 86.36)
+			(xy 30.48 86.36)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "22776760-1680-5be0-b847-69caf8d04475")
+	)
+	(text "給電回路 P\n\nUSB-C (右端)\nHUSB238 最大20V交渉\nLM5155 19.2V昇圧\nPGOOD 出力"
+		(exclude_from_sim no)
+		(at 33.02 76.2 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "e988e58a-c5ca-56ea-b1fa-e02eda6f5645")
+	)
+	(text "制御回路 C\n(マイコン未搭載)\n\nV+ 3系統分配\nV+ ジャンパ x3\nPG / EN ヘッダ\n(PGOOD連動/バースト)"
+		(exclude_from_sim no)
+		(at 114.3 73.66 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "63a13f85-6341-5ae8-8405-ba75bd8e0750")
+	)
+	(text "自励共振 1 (案A2)\nLM393 + IR2104 + AO3400A x2\nXRSUTFURS18.5-H1\n20V -> 1.6kV / 18W (自動追従)"
+		(exclude_from_sim no)
+		(at 200.66 44.45 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left)
+		)
+		(uuid "f110536c-e491-5e4b-9718-227a6ad9769d")
+	)
+	(text "J211 - J301\nV+, EN, GND, EN, V+"
+		(exclude_from_sim no)
+		(at 163.83 54.61 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "e8fe2ed2-0127-59f7-9982-4a66c1ecf774")
+	)
+	(text "HV 1\n+ MON"
+		(exclude_from_sim no)
+		(at 256.54 53.34 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "96aa33e9-177d-5ffb-b815-c334ad386de3")
+	)
+	(text "自励共振 2 (案A2)\nLM393 + IR2104 + AO3400A x2\nXRSUTFURS18.5-H1\n20V -> 1.6kV / 18W (自動追従)"
+		(exclude_from_sim no)
+		(at 200.66 86.36 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left)
+		)
+		(uuid "f1c12e72-fe00-5125-8408-c06fa70d1076")
+	)
+	(text "J221 - J401\nV+, EN, GND, EN, V+"
+		(exclude_from_sim no)
+		(at 163.83 96.52 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "4787579e-3473-56d0-8b59-592c0d6d1dcc")
+	)
+	(text "HV 2\n+ MON"
+		(exclude_from_sim no)
+		(at 256.54 95.25 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "bd8556ef-3e5f-5d90-8bf3-ac4030e1a080")
+	)
+	(text "自励共振 3 (案A2)\nLM393 + IR2104 + AO3400A x2\nXRSUTFURS18.5-H1\n20V -> 1.6kV / 18W (自動追従)"
+		(exclude_from_sim no)
+		(at 200.66 128.27 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left)
+		)
+		(uuid "79df57f7-3eb5-5be0-b88d-34ef3425939e")
+	)
+	(text "J231 - J501\nV+, EN, GND, EN, V+"
+		(exclude_from_sim no)
+		(at 163.83 138.43 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "0a99df98-789f-5453-8904-7a76296fecf4")
+	)
+	(text "HV 3\n+ MON"
+		(exclude_from_sim no)
+		(at 256.54 137.16 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "ced3cfb0-efcc-5021-8e23-1af13d879952")
+	)
+	(text "J102 - J201\nV+, EN, GND, EN, V+"
+		(exclude_from_sim no)
+		(at 82.55 92.71 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "22470f80-23f1-5f38-b7f1-b0cd37d89f69")
+	)
+	(text "USB-C"
+		(exclude_from_sim no)
+		(at 15.24 83.82 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "4af57f2d-140a-5f8c-a6c6-6e15f2b7c697")
+	)
+	(text "面付け (board.kicad_pcb, 100.0 x 100.0 mm フォーク形状):\n  C 1 1 1\n  C 2 2 2\n  C 3 3 3\n  C P P P\n※ 5 ピンは完全対称 (V+, EN, GND, EN, V+) のため逆挿しでも動作"
+		(exclude_from_sim no)
+		(at 30.48 167.64 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "52a29dd2-fbdc-5260-9c0e-53c5aa925f0b")
+	)
+	(sheet
+		(at 30.48 66.04)
+		(size 50.8 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "d2dd838c-cd75-5f64-aace-0c38980ff690")
+		(property "Sheetname" "P_power"
+			(at 30.48 65.278 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30.48 107.442 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4f70f24a-18ff-5193-91cc-c0b989fe2cba"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 35.56)
+		(size 50.8 111.76)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "357c99b5-1743-5b09-85f6-a43e7a167bf6")
+		(property "Sheetname" "C_control"
+			(at 111.76 34.798 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "control.kicad_sch"
+			(at 111.76 148.082 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4f70f24a-18ff-5193-91cc-c0b989fe2cba"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 198.12 35.56)
+		(size 55.88 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "af6189fb-aa86-5668-a664-21e48a137c37")
+		(property "Sheetname" "R1"
+			(at 198.12 34.798 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 198.12 64.262 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4f70f24a-18ff-5193-91cc-c0b989fe2cba"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 198.12 77.47)
+		(size 55.88 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "db62b261-b033-5d2c-acef-b40d564987a5")
+		(property "Sheetname" "R2"
+			(at 198.12 76.708 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 198.12 106.172 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4f70f24a-18ff-5193-91cc-c0b989fe2cba"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 198.12 119.38)
+		(size 55.88 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "4b03ff5e-4617-57a0-8ef5-e3a56932ed20")
+		(property "Sheetname" "R3"
+			(at 198.12 118.618 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 198.12 148.082 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4f70f24a-18ff-5193-91cc-c0b989fe2cba"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
