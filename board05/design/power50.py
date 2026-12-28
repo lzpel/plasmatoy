@@ -8,8 +8,9 @@ def build(
 	ron: float = 0.03,
 	rf: float = 0.05,
 	cin: float = 22e-6 * 0.7,
-	cout: float = 3 * 22e-6 * 0.45,
-	esr: float = 0.005,
+	cout: float = 22e-6 * 0.45,  # C109 (22 uF 35 V MLCC) の 20 V バイアス実効容量
+	cresv: float = 220e-6,  # C113 (220 uF 25 V SMD 電解): PGOOD 一括遮断時のエネルギー貯め込み容量
+	resr_resv: float = 0.15,
 	rtop: float = 182e3,  # 目標 19.2 V < 20 V 素通し (約 19.4 V) で 20 V 入力時は昇圧停止
 	rbot: float = 10e3,
 	gm: float = 200e-6,
@@ -24,16 +25,18 @@ def build(
 .model DSK D(IS=1e-5 N=1.1 RS=0.03 CJO=300p)
 RF vbus vin {rf}
 CIN vin xi {cin}
-RCIN xi com {esr}
+RCIN xi com 0.005
 L1 vin la {l}
 RL1 la sw {dcr}
 BSW sw cs I = v(sw,cs) * ({1 / ron} * 0.5 * (1 + tanh(20 * (v(q,com) - 0.5))) + 1u)
 CSW sw com 200p
 RS cs com {rs}
-D1 sw vout DSK
-COUT vout xo {cout}
-RCOUT xo com {esr}
-RT vout fb {rtop}
+D1 sw vb DSK
+COUT vb xo {cout}
+RCOUT xo com 0.005
+CRESV vb xr {cresv}
+RRESV xr com {resr_resv}
+RT vb fb {rtop}
 RB fb com {rbot}
 VSS ss com PWL(0 0 {tss} 1)
 BEA com comp I = max(min({gm}*(v(ss,com)-v(fb,com)), 100u), -100u)
@@ -49,5 +52,15 @@ BSET sg com V = v(set,com) * 0.5 * (1 + tanh((v(comp,com) - 0.03) / 5m))
 BQ com q I = 1m * (v(sg,com) * (1 - v(q,com)) - (1 - v(sg,com)) * v(rst,com) * v(q,com)) + 0.2m * (0.5 * (1 + tanh(20 * (v(q,com) - 0.5))) - v(q,com))
 CQ q com 10p
 RQ q com 1G
+RFBF fb fb_f 25k
+CFBF fb_f com 1n
+BPG_S pg_s com V = 0.5 * (1 + tanh((v(fb_f,com) - 0.95) / 0.005))
+BPG_R pg_r com V = 0.5 * (1 + tanh((0.90 - v(fb_f,com)) / 0.005))
+BPG_L com pg_q I = 1m * (v(pg_s,com) * (1 - v(pg_q,com)) - (1 - v(pg_s,com)) * v(pg_r,com) * v(pg_q,com)) + 0.2m * (0.5 * (1 + tanh(20 * (v(pg_q,com) - 0.5))) - v(pg_q,com))
+CPG pg_q com 50p
+RPG pg_q com 1G
+RQ4G pg_q q4_on 5k
+CQ4G q4_on com 10n
+BQ104 vb vout I = v(vb,vout) * (71.4 * 0.5 * (1 + tanh(15 * (v(q4_on,com) - 0.5))) + 1u)
 .ends
 """

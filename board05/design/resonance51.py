@@ -24,7 +24,7 @@ def build(
 .model PMOS VDMOS(pchan VTO=-1.05 KP=14 RD=0.032 RS=0.015 CJO=150p CGDMAX=180p CGDMIN=20p CGS=550p IS=1e-10 RB=0.5 BV=30)
 .model DS D(IS=5n N=1.8 RS=1 CJO=2p BV=100)
 .model DZ10 D(IS=1n RS=5 BV=10.0 IBV=5m CJO=30p)
-CIN vp xi 10u
+CIN vp xi 5u
 RCIN xi com 0.01
 RB1 vp gn 47k
 D1 gn gm1 DS
