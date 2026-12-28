@@ -124,6 +124,7 @@ def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float
 	cx = cw - 3.0
 	c_parts: dict[str, tuple[float, float, float]] = {
 		'J201': (cx, py + 1.42, 0),
+		'J202': (6.5, 53.0, 90),  # board02 互換 120 度位相リングパッチソケット (上段 OUT1-3, 下段 IN1-3)
 	}
 	for n, y in zip((1, 2, 3), ry):
 		c_parts['J2%d1' % n] = (cx, y + 8.6, 0)
@@ -135,8 +136,11 @@ def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float
 		'C303': (3.2, 25.2, 0),
 		'R301': (7.2, 2.6, 0),
 		'C302': (7.2, 5.2, 0),
-		'Q301': (7.4, 14.5, 0),  # 2次 RC 廃止により中央へ整理した N-MOS (AO3400A)
-		'Q302': (7.4, 21.5, 0),  # 下側 P-MOS (AO3401A)
+		'R306': (7.2, 7.8, 0),  # 120 度リング入力抵抗 2.2k (IN -> C309)
+		'C309': (7.2, 10.4, 0),  # 120 度リング AC 結合 100n (R306 -> P4)
+		'R305': (7.2, 13.0, 0),  # 120 度リング出力保護抵抗 1k (SW -> OUT)
+		'Q301': (7.4, 17.0, 0),  # 上側 N-MOS (AO3400A)
+		'Q302': (7.4, 23.0, 0),  # 下側 P-MOS (AO3401A)
 		'D301': (10.6, 3.4, 90),
 		'D302': (13.4, 3.4, 90),
 		'D303': (10.6, 8.8, 90),
@@ -161,20 +165,25 @@ def silk(base: Any, cfg: dict[str, Any], board: Any, c_parts: dict[str, tuple[fl
 	cw, rx, ry, py = cfg['cw'], cfg['rx'], cfg['ry'], cfg['py']
 	cx = cw - 3.0
 	text = base.text
-	for dy, label, z in ((18.0, 'C DIST', 1.1), (20.5, 'plasmatoy b06', 0.85)):
+	for dy, label, z in ((14.5, 'C DIST', 1.1), (16.8, 'plasmatoy b06', 0.85), (19.0, 'RING:', 0.75), (20.8, 'O1-I2 O2-I3 O3-I1', 0.65)):
 		text(board, label, 6.5, py - 24.0 + dy, z)
+	x0, y0, _ = c_parts['J202']
+	for i in range(3):
+		text(board, '123'[i], x0 + 2.54 * i, y0 - 2.4, 0.9)
+	text(board, 'OUT', x0 - 3.0, y0, 0.8)
+	text(board, 'IN', x0 - 2.8, y0 + 2.54, 0.8)
 	for i, n in enumerate('123'):
 		y = ry[i]
-		text(board, 'V+ V+ G V+ V+', cx - 2.8, y + 13.7, 0.75, rot=90)
+		text(board, 'V+ OUT G IN V+', cx - 2.8, y + 13.7, 0.68, rot=90)
 		text(board, 'V+', 2.5, y + 12.0, 0.9)
-		text(board, 'V+ V+ G V+ V+', rx + 5.2, y + 13.7, 0.6, rot=90)
+		text(board, 'V+ OUT G IN V+', rx + 5.2, y + 13.7, 0.55, rot=90)
 		text(board, 'GND', rx + 73.8, y + 7.6, 0.9)
 		text(board, 'HV', rx + 73.8, y + 19.2, 0.9)
 	text(board, 'P 20V', rx + 66.8, py + 11.4, 0.9)
 	text(board, 'V+ OK', rx + 55.8, py + 5.2, 0.65)
 	text(board, 'ON OFF', rx + 55.2, py + 0.9, 0.75)
-	text(board, 'V+ V+ G V+ V+', cx - 2.8, py + 6.5, 0.75, rot=90)
-	text(board, 'V+ V+ G V+ V+', rx + 4.7, py + 6.5, 0.55, rot=90)
+	text(board, 'V+ - G - V+', cx - 2.8, py + 6.5, 0.75, rot=90)
+	text(board, 'V+ - G - V+', rx + 4.7, py + 6.5, 0.55, rot=90)
 
 
 def place() -> None:
@@ -223,7 +232,7 @@ def place() -> None:
 			fp.GetField('LCSC').SetVisible(False)
 		fp.Reference().SetTextSize(VECTOR2I(FromMM(0.75), FromMM(0.75)))
 		fp.Reference().SetTextThickness(FromMM(0.12))
-		if ref in ('J302', 'J303', 'J402', 'J403', 'J502', 'J503', 'D104', 'SW101'):
+		if ref in ('J202', 'J302', 'J303', 'J402', 'J403', 'J502', 'J503', 'D104', 'SW101'):
 			fp.Reference().SetVisible(False)
 		for pad in fp.Pads():
 			name = pin2net.get((ref, pad.GetNumber()))

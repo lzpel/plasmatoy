@@ -12,7 +12,7 @@ def main() -> None:
 	import schlib  # board01 の共有回路図ライターを使う
 	schlib.EXTRA_LIBS['board'] = os.path.join(out, 'board.kicad_sym')
 	schlib.NS = uuid.UUID('6f1f2a52-7d0e-4c55-9d5c-20261228bb06')
-	schlib.DATE, schlib.REV = '2026-12-28', '6.0'
+	schlib.DATE, schlib.REV = '2026-12-28', '6.1'
 	library(out)
 	p, ct, rs = power(schlib), control(schlib), resonant(schlib)
 	for sh in (p, ct, rs):
@@ -25,12 +25,14 @@ def main() -> None:
 	schlib.write(os.path.join(out, 'power.kicad_sch'), p.build([('/%s/%s' % (ru, sheets[0][2]), 1)], ru))
 	schlib.write(os.path.join(out, 'control.kicad_sch'), ct.build([('/%s/%s' % (ru, sheets[1][2]), 2)], ru))
 	schlib.write(os.path.join(out, 'resonant.kicad_sch'), rs.build([('/%s/%s' % (ru, sheets[i][2]), i + 1) for i in (2, 3, 4)], ru))
-	print('generated board06 v6.0 schematics and libraries in', out)
+	print('generated board06 v6.1 schematics and libraries in', out)
 
 
 def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basic -> Preferred -> Extended)
 	return {
 		'10': 'C22859',
+		'1k': 'C21190',
+		'2.2k': 'C4190',
 		'4.7k': 'C23162',
 		'10k': 'C25804',
 		'22k': 'C31850',
@@ -68,8 +70,11 @@ def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basi
 		'USB-C': 'C165948',
 		'POWER': 'C431540',
 		'2A hold 30V': 'C960026',
-		'V+,V+,GND,V+,V+': 'C492404',
-		'V+,V+,GND,V+,V+ (F)': 'C50950',
+		'V+,-,GND,-,V+': 'C492404',
+		'V+,-,GND,-,V+ (F)': 'C50950',
+		'V+,IN,GND,OUT,V+': 'C492404',
+		'V+,IN,GND,OUT,V+ (F)': 'C50950',
+		'OUT / IN (F)': 'C2897404',
 		'V+': 'C492401',
 	}
 
@@ -251,7 +256,7 @@ def power(schlib: Any) -> Any:
 	s = schlib.Sheet('P_power', 'power.kicad_sch', 'A3', 'plasmatoy board06 P: 給電回路 (HUSB238 PD + LM5155 昇圧 + PGOOD 出力遮断)', (
 		'HUSB238 で最大 20V を交渉し、LM5155 で 19.2V へ昇圧・2.13A ピーク制限 (20V 入力時は SS54 経由で自動素通し)',
 		'PGOOD 連動出力ロードスイッチ Q104 (AO4407A) + C113 (220uF) により、弱い充電器でも 17.3V 遮断/18.2V 再投入で 3 枚同時点灯',
-		'J102 は V+, V+, GND, V+, V+ の完全対称 5 ピン。逆挿ししても壊れず通電容量も 2 倍'))
+		'J102 は V+, -, GND, -, V+ の対称 5 ピン (board02 互換: 逆挿し安全・C なし 1 枚直結試験も安全)'))
 	s.gnd_name = 'GND_P'
 	w = s.wire
 	bus = 14
@@ -416,10 +421,11 @@ def power(schlib: Any) -> Any:
 	for pnum in ('6', '7', '8'):
 		w(q4[pnum], (ox, q4[pnum][1]), (ox, q4['5'][1]))
 	s.label('V+', (ox + 1, bus))
-	j2 = s.sym('Connector_Generic:Conn_01x05', 'J2', 'V+,V+,GND,V+,V+', at=(ox + 8, 24), fp=f_h5, rp=(0.5, -3.8), vp=(0, 3.8))
+	j2 = s.sym('Connector_Generic:Conn_01x05', 'J2', 'V+,-,GND,-,V+', at=(ox + 8, 24), fp=f_h5, rp=(0.5, -3.8), vp=(0, 3.8))
 	w((ox + 2, bus), (ox + 2, 26))
-	for pin in ('1', '2', '4', '5'):
+	for pin in ('1', '5'):
 		w((ox + 2, j2[pin][1]), j2[pin])
+	s.nc(j2['2'], j2['4'])
 	w(j2['3'], (ox + 4, 24), (ox + 4, 29))
 	s.gnd((ox + 4, 29))
 
@@ -433,16 +439,18 @@ def power(schlib: Any) -> Any:
 
 def control(schlib: Any) -> Any:
 	f_s5 = 'Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical'
+	f_s6 = 'Connector_PinSocket_2.54mm:PinSocket_2x03_P2.54mm_Vertical'
 	f_h2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
-	s = schlib.Sheet('C_control', 'control.kicad_sch', 'A4', 'plasmatoy board06 C: 分配基板 (V+/GND 3系統 + V+ジャンパ)', (
+	s = schlib.Sheet('C_control', 'control.kicad_sch', 'A4', 'plasmatoy board06 C: 分配・120度位相リング結線基板 (V+ジャンパ + J202)', (
 		'P から受けた V+/GND を 3 枚の共振基板へ分配 (各系統に V+ ジャンパ J210/J220/J230)',
-		'電力不足時の出力遮断は給電基板 P の Q104 (PGOOD 連動) へ集約済み',
-		'5 ピンは V+, V+, GND, V+, V+ の完全対称配置 (逆挿し安全・通電容量 2 倍)'))
+		'board02 互換の J202 (OUT1-3 / IN1-3) パッチソケットで 120 度 3 相リング同期 / 180 度 / 独立自励を切替',
+		'5 ピンは V+, IN, GND, OUT, V+ の対称電源配置 (逆挿し安全・P-R 直結試験にも対応)'))
 	s.gnd_name = 'GND_C'
 	w = s.wire
-	j1 = s.sym('Connector:Conn_01x05_Socket', 'J1', 'V+,V+,GND,V+,V+ (F)', at=(12, 16), mirror='y', fp=f_s5, rp=(-1, -3.8), vp=(-2, 7))
-	for pin in ('1', '2', '4', '5'):
+	j1 = s.sym('Connector:Conn_01x05_Socket', 'J1', 'V+,-,GND,-,V+ (F)', at=(12, 16), mirror='y', fp=f_s5, rp=(-1, -3.8), vp=(-2, 7))
+	for pin in ('1', '5'):
 		w(j1[pin], (22, j1[pin][1]))
+	s.nc(j1['2'], j1['4'])
 	w((22, j1['1'][1]), (22, j1['5'][1]))
 	w(j1['3'], (16, j1['3'][1]), (16, 26))
 	s.gnd((16, 26))
@@ -454,17 +462,29 @@ def control(schlib: Any) -> Any:
 	for n, y in enumerate((16, 33, 50), 1):
 		jp = s.sym('Connector_Generic:Conn_01x02', 'J%d0' % n, 'V+', at=(38, y - 2), fp=f_h2, rp=(1.6, -0.2), vp=(1.6, 1.0))
 		w((32, jp['1'][1]), jp['1'])
-		j = s.sym('Connector:Conn_01x05_Socket', 'J%d1' % n, 'V+,V+,GND,V+,V+ (F)', at=(64, y), fp=f_s5, rp=(0.5, -3.8), vp=(0, 3.8))
-		w(jp['2'], (35, jp['2'][1]), (35, y + 1), (44, y + 1), (44, j['1'][1]), (56, j['1'][1]), (56, j['5'][1]))
-		for pin in ('1', '2', '4', '5'):
-			w((56, j[pin][1]), j[pin])
+		j = s.sym('Connector:Conn_01x05_Socket', 'J%d1' % n, 'V+,IN,GND,OUT,V+ (F)', at=(64, y), fp=f_s5, rp=(0.5, -3.8), vp=(0, 3.8))
+		w(jp['2'], (35, jp['2'][1]), (35, y + 1), (44, y + 1), (44, j['1'][1]), (54, j['1'][1]), (54, j['5'][1]))
+		for pin in ('1', '5'):
+			w((54, j[pin][1]), j[pin])
 		s.label('V%d' % n, (46, j['1'][1]))
-		w(j['3'], (60, y))
-		s.gnd((60, y), rot=270)
-		s.text('二次 CT 自励共振基板 %d へ (V+, GND のみ)' % n, (67, y), 1.4)
+		w(j['3'], (59, y))
+		s.gnd((59, y), rot=270)
+		w(j['2'], (58, j['2'][1]))
+		s.label('IN%d' % n, (58, j['2'][1]))
+		w(j['4'], (58, j['4'][1]))
+		s.label('OUT%d' % n, (58, j['4'][1]))
+		s.text('二次 CT 自励共振基板 %d へ' % n, (67, y), 1.4)
 
-	s.text('J210 / J220 / J230 (V+ ジャンパ):\n・1 枚ごとの電源入切 (初回火入れ用)\n・電流計や外部バーストスイッチの差し込み口\n・PGOOD 出力遮断は給電基板 P (Q104) へ集約済み', (8, 38), 1.3)
-	s.shift(6, 4)
+	j2 = s.sym('Connector_Generic:Conn_02x03_Odd_Even', 'J2', 'OUT / IN (F)', pin=('1', (86, 28)), fp=f_s6, rp=(1.5, -2.0), vp=(1.5, 2.2))
+	for n in (1, 2, 3):
+		p_out, p_in = j2[str(2 * n - 1)], j2[str(2 * n)]
+		w(p_out, (p_out[0] - 4, p_out[1]))
+		s.label('OUT%d' % n, (p_out[0] - 4, p_out[1]))
+		w(p_in, (p_in[0] + 4, p_in[1]))
+		s.label('IN%d' % n, (p_in[0] + 4, p_in[1]))
+
+	s.text('J202 (オス-オス ジャンパ線):\n・無結線 = 3 枚独立自励\n・輪 (120度 3相) = OUT1-IN2, OUT2-IN3, OUT3-IN1\n・2枚 (180度) = OUT1-IN2, OUT2-IN1', (8, 36), 1.25)
+	s.shift(4, 4)
 	return s
 
 
@@ -476,16 +496,16 @@ def resonant(schlib: Any) -> Any:
 	f_sod = 'Diode_SMD:D_SOD-123'
 	f_h5 = 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical'
 	f_hv = 'board:ScrewTerminal_M3_Pad6.0'
-	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board06 1/2/3: 二次 Pin 4 直列 CT 自励共振 (22点/枚・IC 0個・高圧C 0個)', (
+	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board06 1/2/3: 二次 Pin 4 直列 CT 自励共振 + 120度リング同期 (25点/枚)', (
 		'board05 の高圧コンデンサ 3 個 + 2 次 RC を廃止し、二次 GND 側 (Pin 4) 直列 CM0403CG (4.7mH 1:1) で高速帰還',
 		'BZT52C5V1 x2 でコア V*us 余裕と |Vgs|<8V を両立。高容量負荷 Ce=40pF 効率 66.5% -> 75.9% (+9.4pt)',
-		'無負荷時は意図的な高圧ブーストで 0.4ms 以内に着火し、放電管導通後に 24-26kHz 定常点灯へ自動復帰 (放電管常時接続前提)'))
+		'SW -> R5(1k) -> OUT、IN -> R6(2.2k) + C9(100n) -> P4 (180度反転) の 3 点追加で 120度 3 相リング同期を復活'))
 	w = s.wire
 	vy = 14
 	gy = 68
 
-	j1 = s.sym('Connector_Generic:Conn_01x05', 'J1', 'V+,V+,GND,V+,V+', at=(14, 30), mirror='y', fp=f_h5, rp=(-1, -3.8), vp=(1, 3.8))
-	for pin in ('1', '2', '4', '5'):
+	j1 = s.sym('Connector_Generic:Conn_01x05', 'J1', 'V+,IN,GND,OUT,V+', at=(14, 30), mirror='y', fp=f_h5, rp=(-1, -3.8), vp=(1, 3.8))
+	for pin in ('1', '5'):
 		w(j1[pin], (22, j1[pin][1]))
 	w((22, j1['5'][1]), (22, vy))
 	s.label('V+', (24, vy))
@@ -493,6 +513,18 @@ def resonant(schlib: Any) -> Any:
 	w(j1['3'], (19, 30), (19, gy), (128, gy))
 	s.label('GND', (23, gy))
 	s.pwr('PWR_FLAG', (21, gy))
+	w(j1['2'], (21, j1['2'][1]), (21, 48), (24, 48))
+	s.label('IN', (22, 48))
+	r6 = horiz(s, 'Device:R', 'R6', '2.2k', (24, 48), f_r)  # 120 度リング入力 (IN -> R6 -> C9 -> P4 180度反転注入)
+	c9 = horiz(s, 'Device:C', 'C9', '100n', (30, 48), f_c)
+	w(r6['2'], c9['1'])
+	w(c9['2'], (36, 48))
+	s.label('P4', (36, 48))
+	w(j1['4'], (20, j1['4'][1]), (20, 56), (24, 56))
+	s.label('OUT', (22, 56))
+	r5 = horiz(s, 'Device:R', 'R5', '1k', (24, 56), f_r)  # 120 度リング出力 (SW -> R5 -> OUT 保護抵抗)
+	w(r5['2'], (32, 56))
+	s.label('SW', (32, 56))
 
 	c1 = vert(s, 'Device:C', 'C1', '10u 50V', (28, 16), f_c08)  # 給電 P (C113=220uF) 再投入時のチャージシェアを抑える 10uF 50V Basic
 	w((28, vy), c1['1'])
@@ -587,24 +619,24 @@ def resonant(schlib: Any) -> Any:
 
 
 def root(schlib: Any, sheets: list[tuple[str, str, str]]) -> Any:
-	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board06 全体図 (二次直列 CT 自励共振・110点)', (
+	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board06 全体図 (二次直列 CT 自励共振 + 120度リング同期・120点)', (
 		'100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)',
-		'P: 給電+Q104 (37点) / C: 3系統分配+ジャンパ (7点) / R1-3: IC 0個・高圧C 0個 (22点x3)',
+		'P: 給電+Q104 (37点) / C: 分配+J202 120度パッチ (8点) / R1-3: IC 0個・高圧C 0個 (25点x3)',
 		'方針: board06/方針.md、検証: board06/design/power50.py, resonance54.py'))
 	boxes = {'P_power': ((12, 26), (20, 16)), 'C_control': ((44, 14), (20, 44)), 'R1': ((78, 14), (22, 11)), 'R2': ((78, 30.5), (22, 11)), 'R3': ((78, 47), (22, 11))}
 	for page, (name, file, suid) in enumerate(sheets, 2):
 		at, size = boxes[name]
 		s.add_sheet(name, file, suid, at, size, str(page), s.uuid)
 	s.text('給電回路 P\n\nUSB-C (右端)\nHUSB238 最大20V交渉\nLM5155 19.2V昇圧\nPGOOD 出力遮断 Q104\n+ 220uF 貯め込み', (13, 28.5), 1.3)
-	s.text('分配基板 C\n(7 点構成)\n\nV+ / GND 3 系統分配\nV+ ジャンパ x3\n(J210/J220/J230)\n対称 5 ピン接続', (45, 28), 1.35)
+	s.text('分配基板 C\n(8 点構成)\n\nV+ / GND 3 系統分配\nV+ ジャンパ x3\nJ202 (OUT/IN パッチ)\n120度 3相リング同期', (45, 28), 1.3)
 	for i, y in enumerate((14, 30.5, 47)):
-		s.text('二次 CT 自励共振 %d (22点)\nAO3400A+AO3401A + CM0403CG\nXRSUTFURS18.5-H1 (高圧C 0個)\n20V -> 1.62kV / 17.5W (86.3%%)' % (i + 1), (79, y + 3.5), 1.2)
+		s.text('二次 CT 自励共振 %d (25点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + 120度リング端子\n20V -> 1.62kV / 17.5W (86.3%%)' % (i + 1), (79, y + 3.5), 1.2)
 		s.line((64, y + 5), (78, y + 5))
-		s.text('J2%d1 - J%d01\nV+, V+, GND, V+, V+' % (i + 1, i + 3), (64.5, y + 7.5), 1.2)
+		s.text('J2%d1 - J%d01\nV+, IN, GND, OUT, V+' % (i + 1, i + 3), (64.5, y + 7.5), 1.15)
 		s.line((100, y + 5), (104, y + 5))
 		s.text('HV %d' % (i + 1), (101, y + 7), 1.2)
 	s.line((32, 34), (44, 34))
-	s.text('J102 - J201\nV+, V+, GND, V+, V+', (32.5, 36.5), 1.2)
+	s.text('J102 - J201\nV+, -, GND, -, V+', (32.5, 36.5), 1.2)
 	s.line((6, 34), (12, 34))
 	s.text('USB-C', (6, 33), 1.4)
 	s.text('面付け (board.kicad_pcb, 100.0 x 100.0 mm フォーク形状):\n  C 1 1 1\n  C 2 2 2\n  C 3 3 3\n  C P P P\n※ 5 ピンは完全対称 (V+, V+, GND, V+, V+) のため逆挿しでも動作', (12, 66), 1.4)

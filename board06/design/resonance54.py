@@ -62,5 +62,18 @@ RG ct2r vg {rg}
 """
 
 
+def build_ring(
+	*,
+	name: str = 'resonance54_ring',
+	ro: float = 1e3,  # Basic 0603 1 kOhm (C21190): SW -> OUT (0 deg)
+	rk: float = 2.2e3,  # Basic 0603 2.2 kOhm (C4190): IN -> CK -> P4 (180 deg inverted)
+	ck: float = 100e-9,  # Basic 0603 100 nF (C14663): AC 結合で 120 度 3 相リング同期
+	lp: float = 125e-6,
+	lct: float = 4.7e-3,
+) -> str:
+	sub = build(lp=lp, lct1=lct, lct2=lct).replace('.subckt resonance54 vp com hv', f'.subckt {name} vp com hv inp outp')
+	return sub.replace('.ends', f'RO sw outp {ro}\nRK inp rk1 {rk}\nCK rk1 p4 {ck}\n.ends')
+
+
 def units() -> int:
 	return 3
