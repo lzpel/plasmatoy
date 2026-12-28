@@ -12,7 +12,7 @@ def main() -> None:
 	import schlib  # board01 の共有回路図ライターを使う
 	schlib.EXTRA_LIBS['board'] = os.path.join(out, 'board.kicad_sym')
 	schlib.NS = uuid.UUID('6f1f2a52-7d0e-4c55-9d5c-20261228bb06')
-	schlib.DATE, schlib.REV = '2026-12-28', '6.2'
+	schlib.DATE, schlib.REV = '2026-12-28', '6.3'
 	library(out)
 	p, ct, rs = power(schlib), control(schlib), resonant(schlib)
 	for sh in (p, ct, rs):
@@ -25,12 +25,11 @@ def main() -> None:
 	schlib.write(os.path.join(out, 'power.kicad_sch'), p.build([('/%s/%s' % (ru, sheets[0][2]), 1)], ru))
 	schlib.write(os.path.join(out, 'control.kicad_sch'), ct.build([('/%s/%s' % (ru, sheets[1][2]), 2)], ru))
 	schlib.write(os.path.join(out, 'resonant.kicad_sch'), rs.build([('/%s/%s' % (ru, sheets[i][2]), i + 1) for i in (2, 3, 4)], ru))
-	print('generated board06 v6.2 schematics and libraries in', out)
+	print('generated board06 v6.3 schematics and libraries in', out)
 
 
-def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basic -> Preferred -> Extended, 全 28 種)
+def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basic -> Preferred -> Extended, 全 27 種)
 	return {
-		'10': 'C22859',
 		'1k': 'C21190',
 		'2.2k': 'C4190',
 		'4.7k': 'C23162',
@@ -428,10 +427,10 @@ def resonant(schlib: Any) -> Any:
 	f_sod = 'Diode_SMD:D_SOD-123'
 	f_h5 = 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical'
 	f_hv = 'board:ScrewTerminal_M3_Pad6.0'
-	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board06 1/2/3: 二次 Pin 4 直列 CT 自励共振 + 120度リング同期 (25点/枚)', (
+	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board06 1/2/3: 二次 Pin 4 直列 CT 自励共振 + 120度リング同期 (23点/枚)', (
 		'board05 の高圧コンデンサ 3 個 + 2 次 RC を廃止し、二次 GND 側 (Pin 4) 直列 CM0403CG (4.7mH 1:1) で高速帰還',
-		'BZT52C5V1 x2 でコア V*us 余裕と |Vgs|<8V を両立。高容量負荷 Ce=40pF 効率 66.5% -> 75.9% (+9.4pt)',
-		'C1 を 1u 50V (C6/C7 と共用) へ統一。SW->R5->OUT, IN->R6+C9->P4 で 120度 3 相リング同期を復活'))
+		'CT 出力を C10=100nF で AC 結合 + 1N4148W x2 化し、Vth 個体差 (最小-最大) 100% 起動と停止時貫通ゼロを両立',
+		'C1 を 1u 50V (C6/C7 と共用) へ統一。高容量負荷 Ce=40pF 効率 77.3%、120度 3 相リング同期対応'))
 	w = s.wire
 	vy = 14
 	gy = 68
@@ -462,23 +461,19 @@ def resonant(schlib: Any) -> Any:
 	w((28, vy), c1['1'])
 	w(c1['2'], (28, gy))
 
-	bx = 44  # AB 級自己起動バイアス (47k + 1N4148W x4 + 100n AC バイパス x2)
+	bx = 44  # 低バイアス自己起動回路 (47k + 1N4148W x2 + 100n AC バイパス x2: 停止時貫通 0.06W 以下)
 	r1 = vert(s, 'Device:R', 'R1', '47k', (bx, 16), f_r)
 	w((bx, vy), r1['1'])
 	gn_y = 22
 	w(r1['2'], (bx, gn_y))
-	d1 = dio(schlib, s, 'Diode:1N4148W', 'D1', '1N4148W', (bx, gn_y + 1), f_sod, up=False)
-	w((bx, gn_y), d1['2'])
-	d2 = dio(schlib, s, 'Diode:1N4148W', 'D2', '1N4148W', (bx, d1['1'][1] + 1), f_sod, up=False)
-	w(d1['1'], d2['2'])
-	vg_y = d2['1'][1] + 1
-	d3 = dio(schlib, s, 'Diode:1N4148W', 'D3', '1N4148W', (bx, vg_y + 1), f_sod, up=False)
+	d2 = dio(schlib, s, 'Diode:1N4148W', 'D2', '1N4148W', (bx, gn_y + 2), f_sod, up=False)
+	w((bx, gn_y), d2['2'])
+	vg_y = d2['1'][1] + 2
+	d3 = dio(schlib, s, 'Diode:1N4148W', 'D3', '1N4148W', (bx, vg_y + 2), f_sod, up=False)
 	w(d2['1'], (bx, vg_y), d3['2'])
-	d4 = dio(schlib, s, 'Diode:1N4148W', 'D4', '1N4148W', (bx, d3['1'][1] + 1), f_sod, up=False)
-	w(d3['1'], d4['2'])
-	gp_y = d4['1'][1] + 1
+	gp_y = d3['1'][1] + 2
 	r2 = vert(s, 'Device:R', 'R2', '47k', (bx, gp_y + 2), f_r)
-	w(d4['1'], (bx, gp_y), r2['1'])
+	w(d3['1'], (bx, gp_y), r2['1'])
 	w(r2['2'], (bx, gy))
 	c2 = vert(s, 'Device:C', 'C2', '100n', (bx - 4, gn_y + 2), f_c)  # GN-VG を交流短絡
 	w((bx, gn_y), (bx - 4, gn_y), c2['1'])
@@ -533,8 +528,8 @@ def resonant(schlib: Any) -> Any:
 	r3 = vert(s, 'Device:R', 'R3', '4.7k', (119, t2['2'][1] + 0.5), f_r)
 	w((119, t2['2'][1]), r3['1'])
 	w(r3['2'], (119, t2['3'][1]))
-	r4 = horiz(s, 'Device:R', 'R4', '10', (120, t2['3'][1]), f_r)
-	w(r4['2'], (126, t2['3'][1]))
+	c10 = horiz(s, 'Device:C', 'C10', '100n', (120, t2['3'][1]), f_c)  # CT ゲート AC 結合 (DC 短絡を絶ち Vth 最大でも起動)
+	w(c10['2'], (126, t2['3'][1]))
 	s.label('VG', (126, t2['3'][1]))
 
 	j2 = s.sym('Connector_Generic:Conn_01x01', 'J2', 'HV', at=(122, 28), fp=f_hv, rp=(0.5, -1.5), vp=(2.0, 0), bom=False)
@@ -543,17 +538,17 @@ def resonant(schlib: Any) -> Any:
 	j3 = s.sym('Connector_Generic:Conn_01x01', 'J3', 'HV GND', at=(122, 34), fp=f_hv, rp=(0.5, -1.5), vp=(3.2, 0), bom=False)
 	w(j3['1'], (128, 34), (128, gy))
 
-	s.text('AB 級バイアス + ソース共通 N/P-MOS\n(IC 0 個・貫通ゼロ・BZT52C5V1 ±5.8V 保護)', (36, 11), 1.3)
-	s.text('二次 GND 側直列 CT 磁気帰還 (CM0403CG 4.7mH 1:1)\n高圧コンデンサ 0 個・Pin4 電位 ±6.5V 固定\nCCT=6.8nF / RBUR=4.7k / RG=10R', (96, 61), 1.25)
-	s.text('高圧出力 (M3・裏面 B.Cu 直結)\n点灯 1.62kV / Ce=40pF 75.9%', (106, 22), 1.3)
+	s.text('低バイアス 1N4148W x2 + ソース共通 N/P-MOS\n(IC 0 個・停止時貫通ゼロ・BZT52C5V1 ±5.8V 保護)', (36, 11), 1.3)
+	s.text('二次 GND 側直列 CT 磁気帰還 (CM0403CG 4.7mH 1:1)\n高圧コンデンサ 0 個・Pin4 電位 ±6.5V 固定\nCCT=6.8nF / RBUR=4.7k / CGAC=100nF (Vth 全幅起動)', (94, 61), 1.25)
+	s.text('高圧出力 (M3・裏面 B.Cu 直結)\n点灯 1.62kV / Ce=40pF 77.3%', (106, 22), 1.3)
 	s.shift(-2, 2)
 	return s
 
 
 def root(schlib: Any, sheets: list[tuple[str, str, str]]) -> Any:
-	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board06 全体図 (XL6008E1 最小給電 + 二次 CT + 120度リング・101点)', (
+	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board06 全体図 (XL6008E1 最小給電 + 二次 CT + 120度リング・95点)', (
 		'100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)',
-		'P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: IC 0個・高圧C 0個 (25点x3)',
+		'P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: IC 0個・高圧C 0個 (23点x3)',
 		'方針: board06/方針.md、検証: board06/design/power60.py, resonance54.py'))
 	boxes = {'P_power': ((12, 26), (20, 16)), 'C_control': ((44, 14), (20, 44)), 'R1': ((78, 14), (22, 11)), 'R2': ((78, 30.5), (22, 11)), 'R3': ((78, 47), (22, 11))}
 	for page, (name, file, suid) in enumerate(sheets, 2):
@@ -562,7 +557,7 @@ def root(schlib: Any, sheets: list[tuple[str, str, str]]) -> Any:
 	s.text('最小給電回路 P (18点)\n\nUSB-C (右端)\nHUSB238 最大20V交渉\nSW101 + AO3401A x2\nXL6008E1 19.34V昇圧\n20V時 SS54 自動素通し', (13, 28.5), 1.25)
 	s.text('分配基板 C\n(8 点構成)\n\nV+ / GND 3 系統分配\nV+ ジャンパ x3\nJ202 (OUT/IN パッチ)\n120度 3相リング同期', (45, 28), 1.3)
 	for i, y in enumerate((14, 30.5, 47)):
-		s.text('二次 CT 自励共振 %d (25点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + 120度リング端子\n20V -> 1.62kV / 17.5W (86.3%%)' % (i + 1), (79, y + 3.5), 1.2)
+		s.text('二次 CT 自励共振 %d (23点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + C10 AC結合 (Vth全幅)\n20V -> 1.62kV / 17.4W (85.7%%)' % (i + 1), (79, y + 3.5), 1.2)
 		s.line((64, y + 5), (78, y + 5))
 		s.text('J2%d1 - J%d01\nV+, IN, GND, OUT, V+' % (i + 1, i + 3), (64.5, y + 7.5), 1.15)
 		s.line((100, y + 5), (104, y + 5))

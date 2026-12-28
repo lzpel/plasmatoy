@@ -12,10 +12,12 @@ def test_ports(ckt: ModuleType) -> None:  # 端子の名前と並びが約束ど
 
 
 @pytest.mark.parametrize('ce_pf', [1, 3])  # board02 の電極の見積もりは 1-3 pF
-def test_startup_2000v(ckt: ModuleType, ce_pf: int) -> None:  # 点灯前 (負荷なし) に、管を点火できる 2000 Vrms 以上が出ること
+@pytest.mark.parametrize('variance', [1, 0, -1])  # しきい値個体差: +1=最大 / 0=公称 / -1=最小
+def test_startup_2000v(ckt: ModuleType, ce_pf: int, variance: int) -> None:  # 点灯前 (負荷なし) に、しきい値個体差 (+1/0/-1) を含めて管を点火できる 2000 Vrms 以上が出ること
 	need = 2000.0
-	m = bench.measure_resonance(ckt, bench.load_resistance(False), ce_pf * 1e-12)
-	assert m['v'] >= need, f"{bench.name(ckt)}: 無負荷 (電極 {ce_pf} pF) の HV は {m['v']:.0f} Vrms、要件は {need:.0f} Vrms 以上 ({bench.note_resonance(m)})"
+	label = {1: '最大', 0: '公称', -1: '最小'}[variance]
+	m = bench.measure_resonance(ckt, bench.load_resistance(False), ce_pf * 1e-12, variance=variance)
+	assert m['v'] >= need, f"{bench.name(ckt)}: 無負荷 (電極 {ce_pf} pF、しきい値 {label}[{variance:+d}]) の HV は {m['v']:.0f} Vrms、要件は {need:.0f} Vrms 以上 ({bench.note_resonance(m)})"
 
 
 def test_light_20w(ckt: ModuleType) -> None:  # 点灯中 (負荷あり) に 1000 Vrms 以上を保ち、並べた全部の合計で管へ 20 W 超を渡せること。1 個で 20 W でも、3 個で 6.7 W ずつでもよい。解析は 1 個ぶんで、個数を掛ける。並べたときの引っぱり合いは見ていない

@@ -7,7 +7,7 @@
 	(title_block
 		(title "plasmatoy board06 C: 分配・120度位相リング結線基板 (V+ジャンパ + J202)")
 		(date "2026-12-28")
-		(rev "6.2")
+		(rev "6.3")
 		(comment 1 "P から受けた V+/GND を 3 枚の共振基板へ分配 (各系統に V+ ジャンパ J210/J220/J230)")
 		(comment 2 "board02 互換の J202 (OUT1-3 / IN1-3) パッチソケットで 120 度 3 相リング同期 / 180 度 / 独立自励を切替")
 		(comment 3 "5 ピンは V+, IN, GND, OUT, V+ の対称電源配置 (逆挿し安全・P-R 直結試験にも対応)")

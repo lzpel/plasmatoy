@@ -5,11 +5,11 @@
 	(uuid "1835a4d8-4760-5e99-956c-e3234b32742f")
 	(paper "A4")
 	(title_block
-		(title "plasmatoy board06 全体図 (XL6008E1 最小給電 + 二次 CT + 120度リング・101点)")
+		(title "plasmatoy board06 全体図 (XL6008E1 最小給電 + 二次 CT + 120度リング・95点)")
 		(date "2026-12-28")
-		(rev "6.2")
+		(rev "6.3")
 		(comment 1 "100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)")
-		(comment 2 "P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: IC 0個・高圧C 0個 (25点x3)")
+		(comment 2 "P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: IC 0個・高圧C 0個 (23点x3)")
 		(comment 3 "方針: board06/方針.md、検証: board06/design/power60.py, resonance54.py")
 	)
 	(lib_symbols)
@@ -147,7 +147,7 @@
 		)
 		(uuid "e0e2373e-c4c6-5378-b247-77d1d95add01")
 	)
-	(text "二次 CT 自励共振 1 (25点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + 120度リング端子\n20V -> 1.62kV / 17.5W (86.3%)"
+	(text "二次 CT 自励共振 1 (23点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + C10 AC結合 (Vth全幅)\n20V -> 1.62kV / 17.4W (85.7%)"
 		(exclude_from_sim no)
 		(at 200.66 44.45 0)
 		(effects
@@ -156,7 +156,7 @@
 			)
 			(justify left)
 		)
-		(uuid "109ad352-cbd4-5707-8b09-ba182201dac0")
+		(uuid "d79aa17e-1b2c-5b47-a610-640f8d2806a0")
 	)
 	(text "J211 - J301\nV+, IN, GND, OUT, V+"
 		(exclude_from_sim no)
@@ -180,7 +180,7 @@
 		)
 		(uuid "a18c6708-b7c8-5d71-b521-5fa249c69fd9")
 	)
-	(text "二次 CT 自励共振 2 (25点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + 120度リング端子\n20V -> 1.62kV / 17.5W (86.3%)"
+	(text "二次 CT 自励共振 2 (23点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + C10 AC結合 (Vth全幅)\n20V -> 1.62kV / 17.4W (85.7%)"
 		(exclude_from_sim no)
 		(at 200.66 86.36 0)
 		(effects
@@ -189,7 +189,7 @@
 			)
 			(justify left)
 		)
-		(uuid "3604bae2-b2cf-51b4-9df1-f92d9b0a8c39")
+		(uuid "b9121f66-aeba-57c3-9461-9b3d9083bec4")
 	)
 	(text "J221 - J401\nV+, IN, GND, OUT, V+"
 		(exclude_from_sim no)
@@ -213,7 +213,7 @@
 		)
 		(uuid "53c9ce70-eeba-5853-aea0-45ce503bbda2")
 	)
-	(text "二次 CT 自励共振 3 (25点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + 120度リング端子\n20V -> 1.62kV / 17.5W (86.3%)"
+	(text "二次 CT 自励共振 3 (23点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + C10 AC結合 (Vth全幅)\n20V -> 1.62kV / 17.4W (85.7%)"
 		(exclude_from_sim no)
 		(at 200.66 128.27 0)
 		(effects
@@ -222,7 +222,7 @@
 			)
 			(justify left)
 		)
-		(uuid "156cff2e-ad74-5806-894a-e33e63f12032")
+		(uuid "e4959893-3f98-59d1-b484-b09f462ba7d1")
 	)
 	(text "J231 - J501\nV+, IN, GND, OUT, V+"
 		(exclude_from_sim no)

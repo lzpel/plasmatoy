@@ -7,7 +7,7 @@
 	(title_block
 		(title "plasmatoy board06 P: HUSB238 PD + XL6008E1 昇圧 (18点)")
 		(date "2026-12-28")
-		(rev "6.2")
+		(rev "6.3")
 		(comment 1 "HUSB238 20V 交渉 + SW101 & AO3401A x2 並列 (Basic 共用) 主電源入切")
 		(comment 2 "XL6008E1 (400kHz・3A NMOS) 5-15V->19.34V 昇圧 / 20V 時は自動素通し")
 		(comment 3 "J102: V+, -, GND, -, V+ 対称 5 ピン (逆挿し安全・P-R 直結可)")
