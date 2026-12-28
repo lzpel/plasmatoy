@@ -7,10 +7,10 @@
 	(title_block
 		(title "plasmatoy board06 P: 給電回路 (HUSB238 PD + LM5155 昇圧 + PGOOD 出力遮断)")
 		(date "2026-12-28")
-		(rev "6.0")
+		(rev "6.1")
 		(comment 1 "HUSB238 で最大 20V を交渉し、LM5155 で 19.2V へ昇圧・2.13A ピーク制限 (20V 入力時は SS54 経由で自動素通し)")
 		(comment 2 "PGOOD 連動出力ロードスイッチ Q104 (AO4407A) + C113 (220uF) により、弱い充電器でも 17.3V 遮断/18.2V 再投入で 3 枚同時点灯")
-		(comment 3 "J102 は V+, V+, GND, V+, V+ の完全対称 5 ピン。逆挿ししても壊れず通電容量も 2 倍")
+		(comment 3 "J102 は V+, -, GND, -, V+ の対称 5 ピン (board02 互換: 逆挿し安全・C なし 1 枚直結試験も安全)")
 	)
 	(lib_symbols
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
@@ -4348,18 +4348,6 @@
 		(color 0 0 0 0)
 		(uuid "daf0b610-8f75-514c-954a-81a44f67f42f")
 	)
-	(junction
-		(at 396.24 73.66)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "83384fd4-d9ec-5d02-8f13-2998284165c3")
-	)
-	(junction
-		(at 396.24 78.74)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0faa5220-b17f-540e-8675-5f48de2b89d2")
-	)
 	(no_connect
 		(at 50.8 104.14)
 		(uuid "843cc0cc-8819-507a-9e2f-8eaebdbd37f0")
@@ -4383,6 +4371,14 @@
 	(no_connect
 		(at 134.62 85.09)
 		(uuid "376709d5-2b1d-55f7-9b3a-37d03509f733")
+	)
+	(no_connect
+		(at 406.4 73.66)
+		(uuid "b680d438-ccd9-5195-82c5-ce3d73f75b75")
+	)
+	(no_connect
+		(at 406.4 78.74)
+		(uuid "0da6708b-19b2-5c62-b8e6-4486897fd519")
 	)
 	(wire
 		(pts
@@ -6070,13 +6066,13 @@
 	(wire
 		(pts
 			(xy 396.24 71.12)
-			(xy 396.24 73.66)
+			(xy 396.24 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "87428939-cd90-5703-aa2f-dcc5351476ab")
+		(uuid "6eb79772-a874-5aac-92f3-41bc3913deb0")
 	)
 	(wire
 		(pts
@@ -6088,50 +6084,6 @@
 			(type default)
 		)
 		(uuid "92b811b2-2173-5e8e-979a-68aed1c3b4c4")
-	)
-	(wire
-		(pts
-			(xy 396.24 73.66)
-			(xy 396.24 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f06cb47f-ac0c-508f-a466-0500279defd1")
-	)
-	(wire
-		(pts
-			(xy 396.24 73.66)
-			(xy 406.4 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "47bc2e17-0595-5d68-b73a-d0c776afc528")
-	)
-	(wire
-		(pts
-			(xy 396.24 78.74)
-			(xy 396.24 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7a1b2dab-afc3-531c-8f10-358b5c1584ea")
-	)
-	(wire
-		(pts
-			(xy 396.24 78.74)
-			(xy 406.4 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6ddfb24-31e7-50b4-ac62-1704cc9a6a4b")
 	)
 	(wire
 		(pts
@@ -9203,7 +9155,7 @@
 				)
 			)
 		)
-		(property "Value" "V+,V+,GND,V+,V+"
+		(property "Value" "V+,-,GND,-,V+"
 			(at 411.48 85.852 0)
 			(effects
 				(font
