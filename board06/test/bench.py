@@ -113,9 +113,10 @@ def build_resonance_bench(
 	vcc: float,
 	tramp: float = 0.3e-3,
 	tstep: float = 50e-9,
+	variance: int = 0,  # しきい値個体差 (+1: 最大 / 0: 公称 / -1: 最小)
 ) -> str:  # 共振の候補に電源、電極の容量、負荷の抵抗をつないだ回路をつくる。呼び出し元: measure_resonance
 	return f"""* tb resonance {run_name}
-{ckt.build()}
+{ckt.build(variance=variance)}
 VIN vin 0 PWL(0 0 {tramp} {vcc})
 RCAB vin n1 0.05
 LCAB n1 vp 200n
@@ -129,10 +130,11 @@ RL hv 0 {rload}
 
 
 @functools.cache  # 同じ条件を複数のテストが使っても解析は 1 回にする
-def measure_resonance(ckt: ModuleType, rload: float, ce: float = 3e-12, tstop: float = 4e-3) -> dict[str, float]:  # 共振の候補を解析し、高圧の実効値 v と正のピーク peak、負荷の電力 pout、入力の電力 pin、周波数 f を返す。呼び出し元: test_resonance.test_startup_2000v、test_resonance.test_light_20w
-	run_name = f'{name(ckt)}_r{rload:.0f}_c{ce * 1e12:g}p'.replace('.', 'p')
+def measure_resonance(ckt: ModuleType, rload: float, ce: float = 3e-12, tstop: float = 4e-3, variance: int = 0) -> dict[str, float]:  # 共振の候補を解析し、高圧の実効値 v と正のピーク peak、負荷の電力 pout、入力の電力 pin、周波数 f を返す。呼び出し元: test_resonance.test_startup_2000v、test_resonance.test_light_20w
+	vtag = '' if variance == 0 else f'_v{variance:+d}'.replace('+', 'p').replace('-', 'm')
+	run_name = f'{name(ckt)}_r{rload:.0f}_c{ce * 1e12:g}p{vtag}'.replace('.', 'p')
 	vcc = supply_voltage()
-	text = build_resonance_bench(ckt, run_name, rload=rload, ce=ce, tstop=tstop, vcc=vcc)
+	text = build_resonance_bench(ckt, run_name, rload=rload, ce=ce, tstop=tstop, vcc=vcc, variance=variance)
 	d = run(text, run_name, ['hv', 'iin'])
 	rows = []
 	for w in windows(d, tstop):
