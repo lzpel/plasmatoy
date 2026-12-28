@@ -5,12 +5,12 @@
 	(uuid "6c00dbab-7161-5a1d-a876-bca35c1baeb7")
 	(paper "A4")
 	(title_block
-		(title "plasmatoy board05 全体図 (IC なし P/N-MOS 自励共振・最小構成)")
+		(title "plasmatoy board05 全体図 (IC なし自励共振・119点)")
 		(date "2026-12-28")
-		(rev "5.1")
+		(rev "5.2")
 		(comment 1 "100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)")
-		(comment 2 "P: 給電 + PGOOD 出力遮断 Q104 (1xx) / C: 3系統分配 (2xx, 4点のみ) / 1,2,3: IC 0 個 自励共振 (3xx-5xx, 35点/枚)")
-		(comment 3 "方針: board05/方針.md、シミュレーション検証: board05/design/power50.py, resonance51.py")
+		(comment 2 "P: 給電+Q104 (37点) / C: 3系統分配+ジャンパ (7点) / R1-3: IC 0個 (25点x3)")
+		(comment 3 "方針: board05/方針.md、検証: board05/design/power50.py, resonance51.py")
 	)
 	(lib_symbols)
 	(polyline
@@ -136,18 +136,18 @@
 		)
 		(uuid "df6d8140-0a92-53d0-bcc9-7cdf7b19f58a")
 	)
-	(text "分配基板 C\n(4 点構成)\n\nV+ / GND 3 系統分配\n対称 5 ピン接続\n(V+, V+, G, V+, V+)"
+	(text "分配基板 C\n(7 点構成)\n\nV+ / GND 3 系統分配\nV+ ジャンパ x3\n(J210/J220/J230)\n対称 5 ピン接続"
 		(exclude_from_sim no)
-		(at 114.3 73.66 0)
+		(at 114.3 71.12 0)
 		(effects
 			(font
 				(size 1.35 1.35)
 			)
 			(justify left)
 		)
-		(uuid "7f84a10c-3bb0-514b-9b1d-825303a3b295")
+		(uuid "b9e95310-cf0f-5e11-8bc3-906ddbe492cd")
 	)
-	(text "ICなし自励共振 1 (35点)\nAO3400A + AO3401A (IC 0個)\nXRSUTFURS18.5-H1\n20V -> 1.66kV / 18W (84.8%)"
+	(text "ICなし自励共振 1 (25点)\nAO3400A + AO3401A (IC 0個)\nXRSUTFURS18.5-H1\n20V -> 1.65kV / 18W (86.6%)"
 		(exclude_from_sim no)
 		(at 200.66 44.45 0)
 		(effects
@@ -156,7 +156,7 @@
 			)
 			(justify left)
 		)
-		(uuid "879d5e46-fd1b-5c62-b7dc-e35dff9cd93e")
+		(uuid "2640fd41-f61a-5a04-85b0-d1200148aeba")
 	)
 	(text "J211 - J301\nV+, V+, GND, V+, V+"
 		(exclude_from_sim no)
@@ -169,7 +169,7 @@
 		)
 		(uuid "c3f5033d-9d7f-5262-98c5-855660df7e07")
 	)
-	(text "HV 1\n+ MON"
+	(text "HV 1"
 		(exclude_from_sim no)
 		(at 256.54 53.34 0)
 		(effects
@@ -178,9 +178,9 @@
 			)
 			(justify left)
 		)
-		(uuid "eb010683-f87e-5587-b34c-63c62608c8c7")
+		(uuid "ce3ae098-4ca1-5d24-826c-bbaa5a585bd6")
 	)
-	(text "ICなし自励共振 2 (35点)\nAO3400A + AO3401A (IC 0個)\nXRSUTFURS18.5-H1\n20V -> 1.66kV / 18W (84.8%)"
+	(text "ICなし自励共振 2 (25点)\nAO3400A + AO3401A (IC 0個)\nXRSUTFURS18.5-H1\n20V -> 1.65kV / 18W (86.6%)"
 		(exclude_from_sim no)
 		(at 200.66 86.36 0)
 		(effects
@@ -189,7 +189,7 @@
 			)
 			(justify left)
 		)
-		(uuid "a7016b74-aeb0-568a-91c0-4623b14e1cdf")
+		(uuid "17df0611-21de-57f2-8f64-50999dfe260a")
 	)
 	(text "J221 - J401\nV+, V+, GND, V+, V+"
 		(exclude_from_sim no)
@@ -202,7 +202,7 @@
 		)
 		(uuid "d8ea7fa8-3a88-5e9a-baf4-150296a49671")
 	)
-	(text "HV 2\n+ MON"
+	(text "HV 2"
 		(exclude_from_sim no)
 		(at 256.54 95.25 0)
 		(effects
@@ -211,9 +211,9 @@
 			)
 			(justify left)
 		)
-		(uuid "6fdfc0ff-5191-5fd5-b34a-5e1dc742aeea")
+		(uuid "013df256-43e5-5815-8c1e-caa981dbd645")
 	)
-	(text "ICなし自励共振 3 (35点)\nAO3400A + AO3401A (IC 0個)\nXRSUTFURS18.5-H1\n20V -> 1.66kV / 18W (84.8%)"
+	(text "ICなし自励共振 3 (25点)\nAO3400A + AO3401A (IC 0個)\nXRSUTFURS18.5-H1\n20V -> 1.65kV / 18W (86.6%)"
 		(exclude_from_sim no)
 		(at 200.66 128.27 0)
 		(effects
@@ -222,7 +222,7 @@
 			)
 			(justify left)
 		)
-		(uuid "81247a1e-df30-51a9-bc16-4e33e783cf33")
+		(uuid "e11563d2-8f4d-5ea7-b369-e37e1c9066dd")
 	)
 	(text "J231 - J501\nV+, V+, GND, V+, V+"
 		(exclude_from_sim no)
@@ -235,7 +235,7 @@
 		)
 		(uuid "3d209196-1ab0-5551-a9d5-261f49704750")
 	)
-	(text "HV 3\n+ MON"
+	(text "HV 3"
 		(exclude_from_sim no)
 		(at 256.54 137.16 0)
 		(effects
@@ -244,7 +244,7 @@
 			)
 			(justify left)
 		)
-		(uuid "18b3a826-1cd1-5aba-927c-5a04c665b7ad")
+		(uuid "c415f70b-1c4b-55fb-8640-6b18d9e3ddca")
 	)
 	(text "J102 - J201\nV+, V+, GND, V+, V+"
 		(exclude_from_sim no)

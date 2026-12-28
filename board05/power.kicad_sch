@@ -7,7 +7,7 @@
 	(title_block
 		(title "plasmatoy board05 P: 給電回路 (HUSB238 PD + LM5155 昇圧 + PGOOD 出力遮断)")
 		(date "2026-12-28")
-		(rev "5.1")
+		(rev "5.2")
 		(comment 1 "HUSB238 で最大 20V を交渉し、LM5155 で 19.2V へ昇圧・2.13A ピーク制限 (20V 入力時は SS54 経由で自動素通し)")
 		(comment 2 "PGOOD 連動出力ロードスイッチ Q104 (AO4407A) + C113 (220uF) により、弱い充電器でも 17.3V 遮断/18.2V 再投入で 3 枚同時点灯")
 		(comment 3 "J102 は V+, V+, GND, V+, V+ の完全対称 5 ピン。逆挿ししても壊れず通電容量も 2 倍")

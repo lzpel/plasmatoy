@@ -366,6 +366,18 @@
       },
       {
         "netclass": "Power",
+        "pattern": "/C_control/V1"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/C_control/V2"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/C_control/V3"
+      },
+      {
+        "netclass": "Power",
         "pattern": "/R1/V+"
       },
       {
@@ -418,14 +430,6 @@
       },
       {
         "netclass": "HV",
-        "pattern": "Net-(C308-Pad2)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "Net-(C309-Pad2)"
-      },
-      {
-        "netclass": "HV",
         "pattern": "Net-(C313-Pad2)"
       },
       {
@@ -438,14 +442,6 @@
       },
       {
         "netclass": "HV",
-        "pattern": "Net-(C408-Pad2)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "Net-(C409-Pad2)"
-      },
-      {
-        "netclass": "HV",
         "pattern": "Net-(C413-Pad2)"
       },
       {
@@ -455,14 +451,6 @@
       {
         "netclass": "HV",
         "pattern": "/R3/HV"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "Net-(C508-Pad2)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "Net-(C509-Pad2)"
       },
       {
         "netclass": "HV",

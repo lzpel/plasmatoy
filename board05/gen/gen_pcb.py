@@ -37,8 +37,9 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 	base.FINE_PITCH = ('J101', 'U101', 'U102')  # 0.5 mm ピッチ USB-C / DFN-10 / WSON-12
 	base.POWER_PINS = [
 		'J101.A4', 'F101.2', 'Q101.5', 'L101.2', 'D103.1', 'Q104.1', 'Q104.5', 'J201.1',
+		'J210.2', 'J220.2', 'J230.2',
 	] + [p % i for i in (3, 4, 5) for p in ('J%d01.1', 'Q%d01.2', 'L%d01.1', 'L%d01.2')]
-	base.HV_PINS = [p % i for i in (3, 4, 5) for p in ('T%d01.5', 'C%d08.2', 'C%d09.2', 'C%d13.2', 'C%d14.2')]  # MON・帰還両方の高圧直列ノードへ 2.5 mm 規則を適用
+	base.HV_PINS = [p % i for i in (3, 4, 5) for p in ('T%d01.5', 'C%d13.2', 'C%d14.2')]  # 高圧帰還直列ノードへ 2.5 mm 規則を適用
 	cfg = dict(
 		pcbnew=pcbnew, out=out, cw=cw, rw=rw, rh=rh, ph=ph, rx=rx, ry=ry, py=py, h=h,
 		light_pins=['U101.1', 'C101.1', 'R101.1', 'D102.1', 'C102.1', 'C104.1', 'R110.1', 'R106.1', 'R112.1', 'C112.1', 'U102.1', 'R301.1'],
@@ -52,9 +53,8 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 			('/P_power/PGOOD', 'U102.11', 'R109.2'),
 			('/P_power/FB', 'U102.8', 'R106.2'),
 			('Net-(C313-Pad2)', 'C313.2', 'C314.1'),
-			('Net-(C308-Pad2)', 'C308.2', 'C309.1'),
 			('/R1/HV', 'T301.5', 'C313.1'),
-			('/R1/HV', 'C313.1', 'C308.1'),
+			('/R1/HV', 'C313.1', 'J302.1'),
 		],
 		usb_keep=[
 			('Net-(J101-CC2)', 0, [(62.75, py + 5.25), (63.5, py + 5.25), (63.5, py + 3.75), (67.75, py + 3.75), (67.75, py + 4.75), (69.25, py + 4.75)]),
@@ -107,26 +107,27 @@ def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float
 		'R105': (28.1, 11.4, 0),
 		'C106': (24.5, 11.4, 180),  # GND パッドを左側開放ベタへ向けてアイランド防止
 		'C107': (28.1, 9.4, 180),  # GND パッドを左側開放ベタへ向けてアイランド防止
-		'C105': (24.5, 9.0, 0),
+		'C105': (24.5, 9.0, 180),  # GND パッドを左側開放ベタへ向けてアイランド防止
 		'Q102': (25.1, 5.6, 0),
 		'R104': (21.3, 9.6, 90),
 		'D103': (23.8, 1.8, 0),
 		'R107': (22.2, 5.5, 90),
-		'R106': (20.5, 5.5, 90),
-		'C109': (17.6, 11.4, 0),  # 高周波リプル吸収 MLCC (V_BOOST)
-		'C113': (14.7, 4.0, 0),  # 220uF 25V SMD 電解 (6.3x7.7mm 横置き, PGOOD 貯め込み容量)
-		'R112': (2.2, 7.2, 0),  # Q104 ゲートプルアップ・ソフトスタート
-		'C112': (5.4, 7.2, 0),
-		'R113': (8.6, 7.2, 0),
-		'Q104': (4.4, 3.2, 0),  # PGOOD 連動出力ロードスイッチ (AO4407A)
-		'J102': (3.0, 10.6, 90),
+		'R106': (20.6, 5.5, 90),
+		'C109': (16.2, 11.5, 0),  # 高周波リプル吸収 MLCC (V_BOOST)
+		'C113': (16.2, 5.0, 270),  # 220uF 25V SMD 電解 (6.3x7.7mm 縦置き, PGOOD 貯め込み容量)
+		'R112': (7.2, 8.6, 0),  # Q104 ゲートプルアップ・ソフトスタート
+		'C112': (10.6, 8.6, 0),
+		'R113': (8.9, 11.2, 0),
+		'Q104': (8.7, 3.4, 180),  # PGOOD 連動出力ロードスイッチ (AO4407A, 左側ドレインを J102 へ直結)
+		'J102': (3.0, 1.42, 0),  # 縦 5 ピンヘッダ (左端配置・共振基板 J301/401/501 および J201 と一致)
 	}
 	cx = cw - 3.0
 	c_parts: dict[str, tuple[float, float, float]] = {
-		'J201': (cx, py + 0.6, 0),
+		'J201': (cx, py + 1.42, 0),  # J102 と Y 座標を一致させた縦 5 ピンソケット
 	}
 	for n, y in zip((1, 2, 3), ry):
 		c_parts['J2%d1' % n] = (cx, y + 8.6, 0)
+		c_parts['J2%d0' % n] = (6.5, y + 12.0, 90)
 	r_parts: dict[str, tuple[float, float, float]] = {
 		'J301': (3.0, 8.6, 0),
 		'C301': (8.6, 3.2, 0),  # 10uF 50V Basic (チャージシェア低減)
@@ -149,20 +150,10 @@ def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float
 		'C306': (25.4, 2.6, 0),
 		'C307': (25.4, 5.6, 0),
 		'L301': (25.8, 12.2, 0),
-		'T301': (44.4, 13.7, 0),  # IC 廃止で左へ 4.4 mm 寄せ、右側に 2 列の高圧コンデンサ領域を確保
-		'C313': (60.6, 22.8, 90),  # 高圧帰還 33pF 3kV x3 直列 (11pF 9kV 耐圧)
-		'C314': (60.6, 16.0, 90),
-		'C315': (60.6, 9.2, 90),
-		'C308': (65.8, 22.8, 90),  # MON 10pF 3kV x3 直列 (C313 列と 2.9 mm 銅間離間)
-		'C309': (65.8, 16.0, 90),
-		'C310': (65.8, 9.2, 90),
-		'C311': (65.8, 2.8, 0),
-		'D307': (70.8, 9.2, 270),
-		'D308': (70.8, 14.8, 90),
-		'C312': (73.8, 17.2, 0),
-		'R305': (73.2, 14.2, 90),
-		'R306': (73.2, 10.2, 90),
-		'J304': (76.0, 10.6, 0),
+		'T301': (44.4, 13.7, 0),  # IC・MON 廃止でトランス右側は高圧帰還 1 列のみの広大な絶縁領域
+		'C313': (63.5, 20.2, 90),  # C313.1(HV, y=22.2) を T301.5(y=22.2) と水平一致させ C313.2 離間 >3mm を確保
+		'C314': (63.5, 13.4, 90),
+		'C315': (63.5, 6.6, 90),
 		'J303': (74.2, 3.8, 0),  # HV GND M3
 		'J302': (74.2, 23.6, 0),  # HV M3 (J303 と 13.8 mm 銅間離間)
 	}
@@ -179,15 +170,16 @@ def silk(base: Any, cfg: dict[str, Any], board: Any, c_parts: dict[str, tuple[fl
 		y = ry[i]
 		text(board, n, cx, y + 23.5, 1.4)
 		text(board, 'V+ V+ G V+ V+', cx - 2.8, y + 13.7, 0.75, rot=90)
+		text(board, 'V+', 2.5, y + 12.0, 0.9)
 		text(board, n, rx + 3.0, y + 23.5, 1.4)
 		text(board, 'V+ V+ G V+ V+', rx + 5.9, y + 13.7, 0.75, rot=90)
 		text(board, 'GND', rx + 73.8, y + 7.6, 0.9)
 		text(board, 'HV 7kV', rx + 73.8, y + 19.2, 0.9)
-		text(board, 'MON', rx + 75.8, y + 15.8, 0.75)
 	text(board, 'P 20V', rx + 66.8, py + 11.4, 0.9)
 	text(board, 'V+ OK', rx + 55.8, py + 5.2, 0.65)
 	text(board, 'ON OFF', rx + 55.2, py + 0.9, 0.75)
-	text(board, 'V+ V+ G V+ V+', rx + 8.0, py + 8.2, 0.7)
+	text(board, 'V+ V+ G V+ V+', cx - 2.8, py + 6.5, 0.75, rot=90)
+	text(board, 'V+ V+ G V+ V+', rx + 4.7, py + 6.5, 0.55, rot=90)
 
 
 def place() -> None:
@@ -236,7 +228,7 @@ def place() -> None:
 			fp.GetField('LCSC').SetVisible(False)
 		fp.Reference().SetTextSize(VECTOR2I(FromMM(0.75), FromMM(0.75)))
 		fp.Reference().SetTextThickness(FromMM(0.12))
-		if ref in ('J302', 'J303', 'J304', 'J402', 'J403', 'J404', 'J502', 'J503', 'J504', 'D104', 'SW101'):
+		if ref in ('J302', 'J303', 'J402', 'J403', 'J502', 'J503', 'D104', 'SW101'):
 			fp.Reference().SetVisible(False)
 		for pad in fp.Pads():
 			name = pin2net.get((ref, pad.GetNumber()))
@@ -278,7 +270,7 @@ def finish() -> None:
 	skip = lambda name: '/R2/' in name or '/R3/' in name or re.search(r'-\([A-Z]+[45]\d\d-', name) is not None
 	is_gnd = lambda name: name.startswith('GND') or name.endswith('/GND')
 	first, best = set(cfg['usb_first']), None
-	for attempt in range(int(os.environ.get('ROUTE_ATTEMPTS', '6'))):
+	for attempt in range(int(os.environ.get('ROUTE_ATTEMPTS', '10'))):
 		r = Router(board, base.OX, base.OY, base.board_rects(), classes, skip, cfg['light_pins'])
 		from router import G
 		for name, layer, pts in cfg['usb_keep']:
@@ -290,7 +282,6 @@ def finish() -> None:
 		for name, vx, vy in cfg['usb_via']:
 			for layer in (0, 1):
 				r.stamp(r.netid[name], r.idx(layer, *r.ij(vx + cfg['rx'], vy)), 0.3, 0.2)
-		r.stamp(r.netid['Net-(C313-Pad2)'], r.idx(0, *r.ij(cfg['rx'] + 60.5, 20.75)), 1.0, 2.7)  # HV 配線が C313.2 へ 2.5mm 以内に近づかないよう下回り誘導
 		failed = r.run(first, last=is_gnd, seed=attempt)
 		hard = [f for f in failed if not is_gnd(f[0])]
 		print('attempt %d: %d tracks, %d vias, failed: %d signal %s, %d GND' % (attempt, len(r.tracks), len(r.vias), len(hard), hard, len(failed) - len(hard)), flush=True)
@@ -305,7 +296,7 @@ def finish() -> None:
 		keys = {k for f in best[2] if f[0] == netname for k in f[1:]}
 		print('fanout %s: %d of %d pads' % (netname, r.fanout(netname, keys), len(keys)))
 	n = r.stitch('GND_C', (0, 0, cfg['cw'], cfg['h']))
-	n += r.stitch('GND_P', (cfg['rx'], cfg['py'], cfg['rx'] + cfg['rw'], cfg['h']), pitch=1.0)
+	n += r.stitch('GND_P', (cfg['rx'] + 2.0, cfg['py'], cfg['rx'] + cfg['rw'], cfg['h']), pitch=1.0)
 	n += r.stitch('/R1/GND', (cfg['rx'], 0, cfg['rx'] + 30.0, cfg['rh']), pitch=3.0)
 	print('stitching vias:', n)
 	r.write()
@@ -313,7 +304,7 @@ def finish() -> None:
 	both = (pcbnew.F_Cu, pcbnew.B_Cu)
 	m = 0.4
 	base.zone(board, 'GND_C', m, m, cfg['cw'] - m, cfg['h'] - m, both)
-	base.zone(board, 'GND_P', cfg['rx'] + m, cfg['py'] + m, cfg['rx'] + cfg['rw'] - m, cfg['h'] - m, both)
+	base.zone(board, 'GND_P', cfg['rx'] + 2.0, cfg['py'] + m, cfg['rx'] + cfg['rw'] - m, cfg['h'] - m, both)  # J102 左側の孤立ベタ片を回避
 	for i, y in enumerate(cfg['ry'], 1):  # トランス二次高圧 (Pin5 y=22.2) の周辺は L 字 GND ベタで沿面距離を確保
 		z = pcbnew.ZONE(board)
 		ls = pcbnew.LSET()

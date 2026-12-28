@@ -12,7 +12,7 @@ def main() -> None:
 	import schlib  # board01 の共有回路図ライターを使う
 	schlib.EXTRA_LIBS['board'] = os.path.join(out, 'board.kicad_sym')
 	schlib.NS = uuid.UUID('6f1f2a52-7d0e-4c55-9d5c-20261228bb05')
-	schlib.DATE, schlib.REV = '2026-12-28', '5.1'
+	schlib.DATE, schlib.REV = '2026-12-28', '5.2'
 	library(out)
 	p, ct, rs = power(schlib), control(schlib), resonant(schlib)
 	for sh in (p, ct, rs):
@@ -25,7 +25,7 @@ def main() -> None:
 	schlib.write(os.path.join(out, 'power.kicad_sch'), p.build([('/%s/%s' % (ru, sheets[0][2]), 1)], ru))
 	schlib.write(os.path.join(out, 'control.kicad_sch'), ct.build([('/%s/%s' % (ru, sheets[1][2]), 2)], ru))
 	schlib.write(os.path.join(out, 'resonant.kicad_sch'), rs.build([('/%s/%s' % (ru, sheets[i][2]), i + 1) for i in (2, 3, 4)], ru))
-	print('generated board05 v5.1 schematics and libraries in', out)
+	print('generated board05 v5.2 schematics and libraries in', out)
 
 
 def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basic -> Preferred -> Extended)
@@ -37,12 +37,8 @@ def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basi
 		'56k': 'C23206',
 		'100k': 'C25803',
 		'182k': 'C22894',
-		'200k': 'C25811',
-		'1M': 'C22935',
 		'47m 1206': 'C56322227',
 		'100p': 'C14858',
-		'470p': 'C1620',
-		'1n': 'C1588',
 		'10n': 'C57112',
 		'33n': 'C1614',
 		'100n': 'C14663',
@@ -51,7 +47,6 @@ def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basi
 		'10u 50V': 'C440198',
 		'22u 35V': 'C342620',
 		'220u 25V': 'C2992606',
-		'10p 3kV': 'C47345148',
 		'33p 3kV': 'C2915724',
 		'AO3400A': 'C20917',
 		'AO3401A': 'C15127',
@@ -72,7 +67,7 @@ def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basi
 		'2A hold 30V': 'C960026',
 		'V+,V+,GND,V+,V+': 'C492404',
 		'V+,V+,GND,V+,V+ (F)': 'C50950',
-		'MON': 'C492401',
+		'V+': 'C492401',
 	}
 
 
@@ -381,33 +376,37 @@ def power(schlib: Any) -> Any:
 
 def control(schlib: Any) -> Any:
 	f_s5 = 'Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical'
-	s = schlib.Sheet('C_control', 'control.kicad_sch', 'A4', 'plasmatoy board05 C: 分配基板 (V+ / GND 3 系統対称分配)', (
-		'給電基板 P から受けた V+ / GND を 3 枚の IC なし自励共振基板へ直接分配する最小構成 (コネクタ 4 点のみ)',
+	f_h2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
+	s = schlib.Sheet('C_control', 'control.kicad_sch', 'A4', 'plasmatoy board05 C: 分配基板 (V+/GND 3系統 + V+ジャンパ)', (
+		'P から受けた V+/GND を 3 枚の共振基板へ分配 (各系統に V+ ジャンパ J210/J220/J230)',
 		'電力不足時の出力遮断は給電基板 P の Q104 (PGOOD 連動) へ集約済み',
 		'5 ピンは V+, V+, GND, V+, V+ の完全対称配置 (逆挿し安全・通電容量 2 倍)'))
 	s.gnd_name = 'GND_C'
 	w = s.wire
-	j1 = s.sym('Connector:Conn_01x05_Socket', 'J1', 'V+,V+,GND,V+,V+ (F)', at=(14, 16), mirror='y', fp=f_s5, rp=(-1, -3.8), vp=(-2, 7))
+	j1 = s.sym('Connector:Conn_01x05_Socket', 'J1', 'V+,V+,GND,V+,V+ (F)', at=(12, 16), mirror='y', fp=f_s5, rp=(-1, -3.8), vp=(-2, 7))
 	for pin in ('1', '2', '4', '5'):
-		w(j1[pin], (24, j1[pin][1]))
-	w((24, j1['1'][1]), (24, j1['5'][1]))
-	w(j1['3'], (18, j1['3'][1]), (18, 28))
-	s.gnd((18, 28))
-	s.pwr('PWR_FLAG', (18, 27), rot=90)
-	s.pwr('PWR_FLAG', (24, j1['1'][1]))
-	w((24, j1['1'][1]), (36, j1['1'][1]), (36, 48))
-	s.label('V+', (26, j1['1'][1]))
+		w(j1[pin], (22, j1[pin][1]))
+	w((22, j1['1'][1]), (22, j1['5'][1]))
+	w(j1['3'], (16, j1['3'][1]), (16, 26))
+	s.gnd((16, 26))
+	s.pwr('PWR_FLAG', (16, 25), rot=90)
+	s.pwr('PWR_FLAG', (22, j1['1'][1]))
+	w((22, j1['1'][1]), (32, j1['1'][1]), (32, 48))
+	s.label('V+', (24, j1['1'][1]))
 
 	for n, y in enumerate((16, 33, 50), 1):
-		j = s.sym('Connector:Conn_01x05_Socket', 'J%d1' % n, 'V+,V+,GND,V+,V+ (F)', at=(62, y), fp=f_s5, rp=(0.5, -3.8), vp=(0, 3.8))
+		jp = s.sym('Connector_Generic:Conn_01x02', 'J%d0' % n, 'V+', at=(38, y - 2), fp=f_h2, rp=(1.6, -0.2), vp=(1.6, 1.0))
+		w((32, jp['1'][1]), jp['1'])
+		j = s.sym('Connector:Conn_01x05_Socket', 'J%d1' % n, 'V+,V+,GND,V+,V+ (F)', at=(64, y), fp=f_s5, rp=(0.5, -3.8), vp=(0, 3.8))
+		w(jp['2'], (35, jp['2'][1]), (35, y + 1), (44, y + 1), (44, j['1'][1]), (56, j['1'][1]), (56, j['5'][1]))
 		for pin in ('1', '2', '4', '5'):
-			w((54, j[pin][1]), j[pin])
-		w((36, j['1'][1]), (54, j['1'][1]), (54, j['5'][1]))
-		w(j['3'], (58, y))
-		s.gnd((58, y), rot=270)
-		s.text('ICなし共振基板 %d へ (V+, GND のみ)' % n, (65, y), 1.4)
+			w((56, j[pin][1]), j[pin])
+		s.label('V%d' % n, (46, j['1'][1]))
+		w(j['3'], (60, y))
+		s.gnd((60, y), rot=270)
+		s.text('ICなし共振基板 %d へ (V+, GND のみ)' % n, (67, y), 1.4)
 
-	s.text('シンプル 4 点構成:\n・PGOOD 出力遮断は給電基板 P (Q104) へ集約\n・デバッグ用ジャンパおよび EN 配線は削減済み', (12, 42), 1.3)
+	s.text('J210 / J220 / J230 (V+ ジャンパ):\n・1 枚ごとの電源入切 (初回火入れ用)\n・電流計や外部バーストスイッチの差し込み口\n・PGOOD 出力遮断は給電基板 P (Q104) へ集約済み', (8, 38), 1.3)
 	s.shift(6, 4)
 	return s
 
@@ -420,12 +419,11 @@ def resonant(schlib: Any) -> Any:
 	f_l = 'Inductor_SMD:L_Sunlord_MWSA0605S'
 	f_sod = 'Diode_SMD:D_SOD-123'
 	f_h5 = 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical'
-	f_h2 = 'Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical'
 	f_hv = 'board:ScrewTerminal_M3_Pad6.0'
-	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board05 1/2/3: IC なし P/N-MOS ソース共通対称自励共振 (最小構成)', (
-		'IR2104・LM393・EN停止回路・LED すべて不使用 (35 点/枚・IC 0 個)。V+ と GND だけの純粋 2 線入力自励共振モジュール',
-		'高圧側から 33pF 3kV x3 (11pF) + 2次 RC (22k/100p x2) でゲートを -10V..+30V へブートストラップ駆動、BZT52C10 x2 で Vgs 保護',
-		'1N4148W x4 の AB 級バイアスでキックなし自動起動。電力不足時の 3 枚一括遮断は給電基板 P (Q104) 側で実施'))
+	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board05 1/2/3: ICなし P/N-MOS 自励共振 (25点/枚)', (
+		'IR2104・LM393・EN・LED・MON 不使用 (IC 0個)。V+/GND 2線入力自励共振',
+		'33pF 3kV x3 (11pF) + 2次RC (22k/100p x2) + BZT52C10 x2 でゲート駆動',
+		'1N4148W x4 AB級自己起動。PGOOD 一括遮断は給電基板 P (Q104) へ集約'))
 	w = s.wire
 	vy = 14
 	gy = 68
@@ -436,7 +434,7 @@ def resonant(schlib: Any) -> Any:
 	w((22, j1['5'][1]), (22, vy), (68, vy))
 	s.label('V+', (24, vy))
 	s.pwr('PWR_FLAG', (25, vy))
-	w(j1['3'], (19, 30), (19, gy), (144, gy))
+	w(j1['3'], (19, 30), (19, gy), (128, gy))
 	s.label('GND', (23, gy))
 	s.pwr('PWR_FLAG', (21, gy))
 
@@ -518,13 +516,13 @@ def resonant(schlib: Any) -> Any:
 	w(t1['1'], (92, t1['1'][1]), (92, 22), (94, 22), (94, gy))
 	w(t1['4'], (103, t1['4'][1]), (103, gy))
 
-	j2 = s.sym('Connector_Generic:Conn_01x01', 'J2', 'HV', at=(134, 28), fp=f_hv, rp=(0.5, -1.5), vp=(2.0, 0), bom=False)
+	j2 = s.sym('Connector_Generic:Conn_01x01', 'J2', 'HV', at=(122, 28), fp=f_hv, rp=(0.5, -1.5), vp=(2.0, 0), bom=False)
 	w(t1['5'], j2['1'])
 	s.label('HV', (106, 28))
-	j3 = s.sym('Connector_Generic:Conn_01x01', 'J3', 'HV GND', at=(134, 34), fp=f_hv, rp=(0.5, -1.5), vp=(3.2, 0), bom=False)
-	w(j3['1'], (147, 34), (147, gy), (144, gy))
+	j3 = s.sym('Connector_Generic:Conn_01x01', 'J3', 'HV GND', at=(122, 34), fp=f_hv, rp=(0.5, -1.5), vp=(3.2, 0), bom=False)
+	w(j3['1'], (128, 34), (128, gy))
 
-	fx = 110  # 高圧ゲート帰還列: 33pF 3kV x3 直列 = 11pF (9kV 耐圧)
+	fx = 112  # 高圧ゲート帰還列: 33pF 3kV x3 直列 = 11pF (9kV 耐圧)
 	fy = 28
 	for ref in ('C13', 'C14', 'C15'):
 		cs = vert(s, 'Device:C', ref, '33p 3kV', (fx, fy + 1.5), f_c18)
@@ -533,61 +531,31 @@ def resonant(schlib: Any) -> Any:
 		w(cs['2'], (fx, fy))
 	s.label('FB_A', (fx, fy))
 
-	mx = 120  # 1/1000 ピークモニタ: 10pF 3kV x3 + 1nF (無負荷 6-7kV 時も 1N4148W 逆耐圧 100V 以内)
-	y = 28
-	for ref in ('C8', 'C9', 'C10'):
-		cs = vert(s, 'Device:C', ref, '10p 3kV', (mx, y + 1.5), f_c18)
-		w((mx, y), cs['1'])
-		y = cs['2'][1] + 0.5
-		w(cs['2'], (mx, y))
-	md_y = y + 1
-	w((mx, y), (mx, md_y), (128, md_y))
-	c11 = vert(s, 'Device:C', 'C11', '1n', (118, md_y + 1), f_c)
-	w((mx, md_y), (118, md_y), c11['1'])
-	w(c11['2'], (118, gy))
-	d7 = dio(schlib, s, 'Diode:1N4148W', 'D7', '1N4148W', (123, md_y + 1), f_sod)
-	w((123, md_y), d7['1'])
-	w(d7['2'], (123, gy))
-	d8 = s.sym('Diode:1N4148W', 'D8', '1N4148W', rot=180, pin=('2', (128, md_y)), fp=f_sod, rp=(0, -1.3), vp=(0, 1.3))
-	c12 = vert(s, 'Device:C', 'C12', '470p', (134, md_y + 1), f_c)
-	w(d8['1'], (134, md_y), c12['1'])
-	w(c12['2'], (134, gy))
-	r5 = horiz(s, 'Device:R', 'R5', '1M', (135, md_y), f_r)
-	w((134, md_y), r5['1'])
-	r6 = vert(s, 'Device:R', 'R6', '200k', (141, md_y + 1), f_r)  # 1M / 200k (両方 Basic) で MON = Vpk / 1000
-	w(r5['2'], (141, md_y), r6['1'])
-	w(r6['2'], (141, gy))
-	j4 = s.sym('Connector_Generic:Conn_01x02', 'J4', 'MON', pin=('1', (145, md_y)), fp=f_h2, rp=(1.6, -0.5), vp=(1.6, 1.2))
-	w((141, md_y), j4['1'])
-	w(j4['2'], (144, j4['2'][1]), (144, gy))
-	s.label('MON', (142, md_y))
-
 	s.text('2次 RC 位相整合 (22k/100p x2)', (32, 47), 1.3)
 	s.text('AB 級バイアス + ソース共通 N/P-MOS\n(IC 0 個・貫通ゼロ・VG-SW ±10V 保護)', (46, 11), 1.3)
-	s.text('高圧帰還\n(11pF 9kV)', (106, 46), 1.2)
-	s.text('1/1000 モニタ (1nF 分圧)\n無負荷 6-7kV 対応', (124, 39), 1.3)
-	s.text('高圧出力 (M3)\n無負荷 6.1kV / 点灯 1.66kV', (116, 22), 1.3)
+	s.text('高圧帰還\n(11pF 9kV)', (108, 46), 1.2)
+	s.text('高圧出力 (M3)\n無負荷 6.5kV / 点灯 1.66kV', (114, 22), 1.3)
 	s.shift(-2, 2)
 	return s
 
 
 def root(schlib: Any, sheets: list[tuple[str, str, str]]) -> Any:
-	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board05 全体図 (IC なし P/N-MOS 自励共振・最小構成)', (
+	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board05 全体図 (IC なし自励共振・119点)', (
 		'100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)',
-		'P: 給電 + PGOOD 出力遮断 Q104 (1xx) / C: 3系統分配 (2xx, 4点のみ) / 1,2,3: IC 0 個 自励共振 (3xx-5xx, 35点/枚)',
-		'方針: board05/方針.md、シミュレーション検証: board05/design/power50.py, resonance51.py'))
+		'P: 給電+Q104 (37点) / C: 3系統分配+ジャンパ (7点) / R1-3: IC 0個 (25点x3)',
+		'方針: board05/方針.md、検証: board05/design/power50.py, resonance51.py'))
 	boxes = {'P_power': ((12, 26), (20, 16)), 'C_control': ((44, 14), (20, 44)), 'R1': ((78, 14), (22, 11)), 'R2': ((78, 30.5), (22, 11)), 'R3': ((78, 47), (22, 11))}
 	for page, (name, file, suid) in enumerate(sheets, 2):
 		at, size = boxes[name]
 		s.add_sheet(name, file, suid, at, size, str(page), s.uuid)
 	s.text('給電回路 P\n\nUSB-C (右端)\nHUSB238 最大20V交渉\nLM5155 19.2V昇圧\nPGOOD 出力遮断 Q104\n+ 220uF 貯め込み', (13, 28.5), 1.3)
-	s.text('分配基板 C\n(4 点構成)\n\nV+ / GND 3 系統分配\n対称 5 ピン接続\n(V+, V+, G, V+, V+)', (45, 29), 1.35)
+	s.text('分配基板 C\n(7 点構成)\n\nV+ / GND 3 系統分配\nV+ ジャンパ x3\n(J210/J220/J230)\n対称 5 ピン接続', (45, 28), 1.35)
 	for i, y in enumerate((14, 30.5, 47)):
-		s.text('ICなし自励共振 %d (35点)\nAO3400A + AO3401A (IC 0個)\nXRSUTFURS18.5-H1\n20V -> 1.66kV / 18W (84.8%%)' % (i + 1), (79, y + 3.5), 1.25)
+		s.text('ICなし自励共振 %d (25点)\nAO3400A + AO3401A (IC 0個)\nXRSUTFURS18.5-H1\n20V -> 1.65kV / 18W (86.6%%)' % (i + 1), (79, y + 3.5), 1.25)
 		s.line((64, y + 5), (78, y + 5))
 		s.text('J2%d1 - J%d01\nV+, V+, GND, V+, V+' % (i + 1, i + 3), (64.5, y + 7.5), 1.2)
 		s.line((100, y + 5), (104, y + 5))
-		s.text('HV %d\n+ MON' % (i + 1), (101, y + 7), 1.2)
+		s.text('HV %d' % (i + 1), (101, y + 7), 1.2)
 	s.line((32, 34), (44, 34))
 	s.text('J102 - J201\nV+, V+, GND, V+, V+', (32.5, 36.5), 1.2)
 	s.line((6, 34), (12, 34))
