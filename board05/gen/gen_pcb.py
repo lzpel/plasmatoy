@@ -130,30 +130,30 @@ def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float
 		c_parts['J2%d0' % n] = (6.5, y + 12.0, 90)
 	r_parts: dict[str, tuple[float, float, float]] = {
 		'J301': (3.0, 8.6, 0),
-		'C301': (8.6, 3.2, 0),  # 10uF 50V Basic (チャージシェア低減)
-		'R307': (8.6, 7.6, 0),  # 2 次 RC (22k/100p x2)
-		'C316': (8.6, 10.4, 0),
-		'R308': (8.6, 13.2, 0),
-		'C317': (8.6, 16.0, 0),
-		'R301': (13.6, 4.0, 0),  # AB 級自己起動バイアス (1N4148W x4 + 100n x2)
-		'C302': (17.6, 4.0, 0),
-		'D301': (13.6, 7.4, 0),
-		'D302': (13.6, 10.0, 0),
-		'D303': (13.6, 12.6, 0),
-		'D304': (13.6, 15.2, 0),
-		'C303': (13.6, 18.2, 0),
-		'R302': (13.6, 21.0, 0),
-		'D309': (17.35, 10.6, 90),  # VG-SW ±10V ツェナー保護
-		'D310': (19.95, 10.6, 270),
-		'Q301': (18.6, 16.2, 0),  # 上側 N-MOS (AO3400A)
-		'Q302': (24.4, 20.6, 0),  # 下側 P-MOS (AO3401A)
-		'C306': (25.4, 2.6, 0),
-		'C307': (25.4, 5.6, 0),
-		'L301': (25.8, 12.2, 0),
-		'T301': (52.8, 13.7, 0),  # 全 3 枚ともトランスを右寄せし、左側に横置き C13-C15 を詰めて配置
-		'C313': (35.2, 22.2, 180),  # 横置きジグザグ直列 (右パッド=HV, 左パッド=N1, 上下 2.7mm 離間)
-		'C314': (35.2, 17.2, 0),  # 左パッド=N1, 右パッド=N2
-		'C315': (35.2, 12.2, 180),  # 右パッド=N2, 左パッド=FB_A (低圧側へ最短接続)
+		'C301': (3.2, 3.0, 0),  # J301 上側の余白を活用 (10uF 50V Basic)
+		'R301': (7.4, 3.0, 0),  # 第 1 列を左詰め (x=7.4)
+		'R307': (7.4, 6.2, 0),  # 2 次 RC (22k/100p x2)
+		'C316': (7.4, 9.2, 0),
+		'R308': (7.4, 12.2, 0),
+		'C317': (7.4, 15.2, 0),
+		'C303': (7.4, 18.2, 0),
+		'R302': (7.4, 21.2, 0),
+		'C302': (12.0, 3.0, 0),  # 第 2 列 (x=12.0): AB 級ダイオード + Q301/Q302 縦配置で右余白を圧縮
+		'D301': (12.0, 6.2, 0),
+		'D302': (12.0, 9.0, 0),
+		'D303': (12.0, 11.8, 0),
+		'D304': (12.0, 14.6, 0),
+		'Q301': (12.2, 18.8, 0),  # 上側 N-MOS (AO3400A)
+		'Q302': (12.2, 23.4, 0),  # 下側 P-MOS (AO3401A, Q301 直下へ詰めて配置)
+		'L301': (18.8, 7.6, 90),  # 縦向き 90 度配置で X 幅を 1.8 mm 短縮 (右端 x=22.4)
+		'D309': (16.2, 17.6, 90),  # VG-SW ±10V ツェナー保護
+		'D310': (19.0, 17.6, 270),
+		'C306': (17.6, 22.4, 0),  # 直流阻止 CR (L301/Q302 下側へ詰めて配置)
+		'C307': (17.6, 25.0, 0),
+		'C315': (28.0, 12.2, 180),  # 横置きジグザグ直列を左へ 7.2 mm 詰め (x=28.0, L301 から 2.75 mm 離間)
+		'C314': (28.0, 17.2, 0),
+		'C313': (28.0, 22.2, 180),
+		'T301': (45.6, 13.7, 0),  # 全体を左へ詰めて T301 を 52.8 -> 45.6 mm (-7.2 mm) へ左寄せ
 		'J303': (74.2, 3.8, 0),  # HV GND M3
 		'J302': (74.2, 23.6, 0),  # HV M3 (J303 と 13.8 mm 銅間離間)
 	}
@@ -172,7 +172,7 @@ def silk(base: Any, cfg: dict[str, Any], board: Any, c_parts: dict[str, tuple[fl
 		text(board, 'V+ V+ G V+ V+', cx - 2.8, y + 13.7, 0.75, rot=90)
 		text(board, 'V+', 2.5, y + 12.0, 0.9)
 		text(board, n, rx + 3.0, y + 23.5, 1.4)
-		text(board, 'V+ V+ G V+ V+', rx + 5.9, y + 13.7, 0.75, rot=90)
+		text(board, 'V+ V+ G V+ V+', rx + 5.2, y + 13.7, 0.6, rot=90)
 		text(board, 'GND', rx + 73.8, y + 7.6, 0.9)
 		text(board, 'HV 7kV', rx + 73.8, y + 19.2, 0.9)
 	text(board, 'P 20V', rx + 66.8, py + 11.4, 0.9)
@@ -330,7 +330,7 @@ def finish() -> None:
 		print('fanout %s: %d of %d pads' % (netname, r.fanout(netname, keys), len(keys)))
 	n = r.stitch('GND_C', (0, 0, cfg['cw'], cfg['h']))
 	n += r.stitch('GND_P', (cfg['rx'] + 2.0, cfg['py'], cfg['rx'] + cfg['rw'], cfg['h']), pitch=0.75)
-	n += r.stitch('/R1/GND', (cfg['rx'], 0, cfg['rx'] + 29.5, cfg['rh']), pitch=3.0)
+	n += r.stitch('/R1/GND', (cfg['rx'], 0, cfg['rx'] + 22.4, cfg['rh']), pitch=3.0)
 	print('stitching vias:', n)
 	r.write()
 	route_hv_bottom(base, cfg, board)  # R1 (および複製先 R2/R3) の全高圧配線を裏面 (B.Cu) 統一して FR-4 (1.6mm) 絶縁を確保
@@ -339,7 +339,7 @@ def finish() -> None:
 	m = 0.4
 	base.zone(board, 'GND_C', m, m, cfg['cw'] - m, cfg['h'] - m, both)
 	base.zone(board, 'GND_P', cfg['rx'] + 2.0, cfg['py'] + m, cfg['rx'] + cfg['rw'] - m, cfg['h'] - m, both)  # J102 左側の孤立ベタ片を回避
-	for i, y in enumerate(cfg['ry'], 1):  # 横置き C13-C15 上側 (y<=8.0) を通るコの字 GND ベタで全高圧領域を >2.8mm 隔離
+	for i, y in enumerate(cfg['ry'], 1):  # 横置き C13-C15 上側 (y<=8.0) を通るコの字 GND ベタで全高圧領域を >2.7mm 隔離
 		z = pcbnew.ZONE(board)
 		ls = pcbnew.LSET()
 		for layer in both:
@@ -350,12 +350,12 @@ def finish() -> None:
 		ol.NewOutline()
 		pts = [
 			(cfg['rx'] + m, y + m),
-			(cfg['rx'] + 65.5, y + m),
-			(cfg['rx'] + 65.5, y + cfg['r_gnd_y_top']),
-			(cfg['rx'] + 41.2, y + cfg['r_gnd_y_top']),
-			(cfg['rx'] + 41.2, y + 8.0),
-			(cfg['rx'] + 29.5, y + 8.0),
-			(cfg['rx'] + 29.5, y + cfg['rh'] - m),
+			(cfg['rx'] + 58.5, y + m),
+			(cfg['rx'] + 58.5, y + cfg['r_gnd_y_top']),
+			(cfg['rx'] + 34.0, y + cfg['r_gnd_y_top']),
+			(cfg['rx'] + 34.0, y + 8.0),
+			(cfg['rx'] + 22.4, y + 8.0),
+			(cfg['rx'] + 22.4, y + cfg['rh'] - m),
 			(cfg['rx'] + m, y + cfg['rh'] - m),
 		]
 		for zx, zy in pts:
