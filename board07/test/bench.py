@@ -21,7 +21,7 @@ def const_supply_voltage() -> float:  # 給電の出力電圧の目標 [V]。共
 	return 20.0  # 給電基板が 20 V にそろえる前提
 
 
-def const_light_power() -> float:  # 点灯中の管に渡す電力の要件 [W]。並べた共振の合計。給電のテストの負荷にも同じ値を使う。呼び出し元: test_power.test_output_20v、test_power.test_input_3a、test_resonance.test_light_20w
+def const_light_power() -> float:  # 点灯中の管に渡す電力の要件 [W]。並べた共振の合計。給電のテストの負荷にも同じ値を使う。呼び出し元: test_power.test_output_20v、test_power.test_input_3a、test_resonance.test_light_20w_power_60w
 	return 20.0
 
 
@@ -97,7 +97,7 @@ def measure_resonance(
 	eps: float = 8.854e-12 * 5,  # ガラスの誘電率 [F/m] (比誘電率 5 の仮定)
 	area: float = 10e-4,  # 箔 1 枚の面積 [m2]
 	thick: float = 1e-3,  # ガラスの厚さ [m]。1 にすると容量が 1/1000 になって管に電流がほとんど流れず、点灯前 (消灯) を同じ回路のまま表せる
-) -> dict[str, float]:  # 共振の候補に電源、浮遊容量、管をつないで解析し、高圧の実効値 v と正のピーク peak、プラズマの電力 pout、入力の電力 pin、周波数 f を返す。管は HV 電極 → ガラス → プラズマ → ガラス → GND 電極 の直列で、ガラス 2 か所は半分の容量 1 個にまとめる。プラズマは電流の向きに応じて vpl を落とす素子にする (抵抗と違い、電圧を上げても電圧は増えず電流だけが増える)。呼び出し元: test_resonance.test_startup_2000v、test_resonance.test_light_20w
+) -> dict[str, float]:  # 共振の候補に電源、浮遊容量、管をつないで解析し、高圧の実効値 v と正のピーク peak、プラズマの電力 pout、入力の電力 pin、周波数 f を返す。管は HV 電極 → ガラス → プラズマ → ガラス → GND 電極 の直列で、ガラス 2 か所は半分の容量 1 個にまとめる。プラズマは電流の向きに応じて vpl を落とす素子にする (抵抗と違い、電圧を上げても電圧は増えず電流だけが増える)。呼び出し元: test_resonance.test_startup_2000v、test_resonance.test_light_20w_power_60w
 	cg = eps * area / (2 * thick)
 	vtag = '' if variance == 0 else f'_v{variance:+d}'.replace('+', 'p').replace('-', 'm')
 	run_name = f'{name(ckt)}_c{ce * 1e12:g}p_g{cg * 1e12:g}p_p{vpl:g}_d{delta:g}{vtag}'.replace('.', 'p')
