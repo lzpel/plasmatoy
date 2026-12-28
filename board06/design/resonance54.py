@@ -1,6 +1,6 @@
 def build(
 	*,
-	lr: float = 33e-6,  # power50 と共用の 33 uH 3 A バラスト
+	lr: float = 33e-6,  # power60 と共用の 33 uH 3 A バラスト
 	rlr: float = 0.19,
 	cr: float = 1e-6,  # 1 uF 50 V X7R 2 並列相当
 	lp: float = 125e-6,  # XRSUTFURS18.5-H1 一次 12 回
@@ -26,7 +26,7 @@ def build(
 .model PMOS VDMOS(pchan VTO=-1.05 KP=14 RD=0.032 RS=0.015 CJO=150p CGDMAX=180p CGDMIN=20p CGS=550p IS=1e-10 RB=0.5 BV=30)
 .model DS D(IS=5n N=1.8 RS=1 CJO=2p BV=100)
 .model DZ D(IS=1n RS=5 BV={bv_z} IBV=5m CJO=30p)
-CIN vp xi 5u
+CIN vp xi 0.7u
 RCIN xi com 0.01
 RB1 vp gn 47k
 D1 gn gm1 DS
