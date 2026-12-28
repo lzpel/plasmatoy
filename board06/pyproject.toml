@@ -1,7 +1,7 @@
 [project]
-name = "board05"
+name = "board06"
 version = "0.1.0"
-description = "plasmatoy board05: self-oscillating circuit candidates and their spec tests"
+description = "plasmatoy board06: secondary series CT self-oscillating circuit candidates and spec tests"
 requires-python = ">=3.14"
 dependencies = [
     "numpy>=2.5.5",
