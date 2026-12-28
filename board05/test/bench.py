@@ -113,36 +113,33 @@ def build_resonance_bench(
 	vcc: float,
 	tramp: float = 0.3e-3,
 	tstep: float = 50e-9,
-	rmeter: float = 10e6,  # mon につなぐテスターの入力抵抗
-) -> str:  # 共振の候補に電源、電極の容量、負荷の抵抗、テスターをつないだ回路をつくる。呼び出し元: measure_resonance
+) -> str:  # 共振の候補に電源、電極の容量、負荷の抵抗をつないだ回路をつくる。呼び出し元: measure_resonance
 	return f"""* tb resonance {run_name}
 {ckt.build()}
 VIN vin 0 PWL(0 0 {tramp} {vcc})
 RCAB vin n1 0.05
 LCAB n1 vp 200n
-X1 vp 0 hv mon {name(ckt)}
+X1 vp 0 hv {name(ckt)}
 CE hv 0 {ce}
 RL hv 0 {rload}
-RM mon 0 {rmeter}
 .options method=gear reltol=2e-3
-{transient(run_name, tstep, tstop, ['v(hv)', 'v(mon)', 'i(VIN)'])}
+{transient(run_name, tstep, tstop, ['v(hv)', 'i(VIN)'])}
 .end
 """
 
 
 @functools.cache  # 同じ条件を複数のテストが使っても解析は 1 回にする
-def measure_resonance(ckt: ModuleType, rload: float, ce: float = 3e-12, tstop: float = 4e-3) -> dict[str, float]:  # 共振の候補を解析し、高圧の実効値 v と正のピーク peak、mon の平均、負荷の電力 pout、入力の電力 pin、周波数 f を返す。呼び出し元: test_resonance.test_startup_2000v、test_resonance.test_light_20w、test_resonance.test_monitor_dc_1_1000
+def measure_resonance(ckt: ModuleType, rload: float, ce: float = 3e-12, tstop: float = 4e-3) -> dict[str, float]:  # 共振の候補を解析し、高圧の実効値 v と正のピーク peak、負荷の電力 pout、入力の電力 pin、周波数 f を返す。呼び出し元: test_resonance.test_startup_2000v、test_resonance.test_light_20w
 	run_name = f'{name(ckt)}_r{rload:.0f}_c{ce * 1e12:g}p'.replace('.', 'p')
 	vcc = supply_voltage()
 	text = build_resonance_bench(ckt, run_name, rload=rload, ce=ce, tstop=tstop, vcc=vcc)
-	d = run(text, run_name, ['hv', 'mon', 'iin'])
+	d = run(text, run_name, ['hv', 'iin'])
 	rows = []
 	for w in windows(d, tstop):
 		hv = d['hv'][w]
 		rows.append(dict(
 			v=float(np.std(hv)),  # 直流ぶんを除いた実効値
 			peak=float(np.max(hv)),
-			mon=float(np.mean(d['mon'][w])),
 			pout=float(np.mean(hv ** 2)) / rload,
 			pin=-vcc * float(np.mean(d['iin'][w])),
 			f=frequency(d['time'][w], hv),
