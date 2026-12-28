@@ -30,7 +30,7 @@
 - 回路C
 	- 市販版C0：CCFLインバーター
 	- 自作版C1：555 + MOSFET + フライバックトランス
-	- 量産版C2：PCBサービスで作る → [board02](board02/README.md)（前作 [board01](board01/README.md)、[board00](board00/README.md)）
+	- 量産版C2：PCBサービスで作る → [board06](board06/README.md)（前作 [board05](board05/README.md)、[board04](board04/README.md)、[board03](board03/README.md)、[board02](board02/README.md)、[board01](board01/README.md)、[board00](board00/README.md)）
 - ソフトウェアS
 	- 自作版S0：何V・何Torrで光り始めるか
 
@@ -42,28 +42,28 @@ make run   # = uv run main.py → out/figure_*.svg を出力
 
 ### 回路図
 
-最新は [board02](board02/README.md)。USB-C（PD の 9V、だめなら 5V）から約 1.5 kVrms を 3 系統つくる。共振基板は NPN トランジスタ 1 個で自励し、1 枚だけでも動く。制御基板のジャンパ線で 3 枚を輪につなぐと、位相が 120° ずつに分かれる。
+最新は [board06](board06/README.md)。USB-C（PD で最大 20V を交渉、5–15V の場合は約 19.3V へ昇圧）から 20W 級（点灯時 3 系統合計 52W・約 1.6 kVrms、未点灯時は 7 kV 超へ自律ブースト）を 3 系統つくる。共振基板は IC 0 個・高圧コンデンサ 0 個で、主昇圧トランス二次接地側（Pin 4）の小型直列 CT（`CM0403CG`）磁気帰還により自励し、1 枚だけでも動く。制御基板のジャンパ線（`J202`）で 3 枚を輪につなぐと、位相が 120° ずつに分かれ電源バス AC リプル電流が −84% 低減する（総部品 101 点・28 種）。
 
-基板（82×98 mm。左が制御 C、右が上から共振 1・2・3 と給電 P。ミシン目で割り、5 ピンのケーブルでつなぐ）
+基板（100×100 mm フォーク形状。左が制御 C、右が上から共振 1・2・3 と給電 P。C 境界のミシン目で割り、5 ピンのケーブルまたは直挿しでつなぐ。高圧配線は裏面直線 1 本のみ）
 
-![board02 基板](board02/board_top.png)
+![board06 基板](board06/board_top.png)
 
-給電回路 P（PD で 9V を要求。切 / 入 / 入 + 5V 降圧）
+給電回路 P（`HUSB238` で最大 20V 要求、`SW101`＋`AO3401A` ×2 並列で主電源入切、`XL6008E1` で 5–15V → 19.34V 昇圧 / 20V 時は自動素通し。18 点）
 
-![board02 給電回路](board02/sch_power.png)
+![board06 給電回路](board06/sch_power.png)
 
-制御回路 C（V+ を配り、IN/OUT の結線をジャンパ線で選ぶ。マイコンはまだ載せない）
+制御回路 C（各系統の `V+` ジャンパ `J210/J220/J230` と、`board02` 互換 120° 3 相リング同期パッチソケット `J202`。マイコンはまだ載せない）
 
-![board02 制御回路](board02/sch_control.png)
+![board06 制御回路](board06/sch_control.png)
 
-共振回路 1・2・3（5V → 約 1.5 kVrms）
+共振回路 1・2・3（20V → 点灯時約 1.6 kVrms・3 枚計 52W、未点灯時は高圧自律ブースト。`CM0403CG` 二次 Pin 4 直列 CT 帰還・IC 0 個・高圧コンデンサ 0 個）
 
-![board02 共振回路](board02/sch_resonant.png)
+![board06 共振回路](board06/sch_resonant.png)
 
-- 回路図の PDF は [board02/schematic.pdf](board02/schematic.pdf)
-- 原理、式の導出、board01 との比較は [technical_report_board02.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board02.pdf)（[リリース text-20261206](https://github.com/lzpel/plasmatoy/releases/tag/text-20261206)）
-- 実機は未製作。動作は ngspice のシミュレーションで確かめた範囲（詳細と未確認事項は [board02/README.md](board02/README.md)）
-- 前作 [board01](board01/README.md) は比較器と H ブリッジで駆動する。重い負荷でも電圧が下がりにくい
+- 回路図の PDF は [board06/schematic.pdf](board06/schematic.pdf)
+- 原理、式の導出、4 世代比較、PG 再起動廃止の実証は [technical_report_board06.pdf](https://github.com/lzpel/plasmatoy/releases/download/text-20261206/technical_report_board06.pdf)（[リリース text-20261206](https://github.com/lzpel/plasmatoy/releases/tag/text-20261206)）
+- 実機は未製作。動作は ngspice のシミュレーションで確かめた範囲（詳細と未確認事項は [board06/README.md](board06/README.md)）
+- 前作 [board05](board05/README.md) は高圧コンデンサ 3 直列帰還（IC 0 個）、[board04](board04/README.md) は `LM393` + `IR2104` 自励、[board03](board03/README.md) は `IR2153S` 他励、[board02](board02/README.md) は 9V 1 石 Royer 自励、[board01](board01/README.md) は比較器と H ブリッジ駆動
 
 ### パッシェン曲線（ソフトウェアS0: 何V・何Torrで光り始めるか）
 
