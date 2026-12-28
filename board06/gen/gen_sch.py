@@ -12,7 +12,7 @@ def main() -> None:
 	import schlib  # board01 の共有回路図ライターを使う
 	schlib.EXTRA_LIBS['board'] = os.path.join(out, 'board.kicad_sym')
 	schlib.NS = uuid.UUID('6f1f2a52-7d0e-4c55-9d5c-20261228bb06')
-	schlib.DATE, schlib.REV = '2026-12-28', '6.1'
+	schlib.DATE, schlib.REV = '2026-12-28', '6.2'
 	library(out)
 	p, ct, rs = power(schlib), control(schlib), resonant(schlib)
 	for sh in (p, ct, rs):
@@ -25,46 +25,30 @@ def main() -> None:
 	schlib.write(os.path.join(out, 'power.kicad_sch'), p.build([('/%s/%s' % (ru, sheets[0][2]), 1)], ru))
 	schlib.write(os.path.join(out, 'control.kicad_sch'), ct.build([('/%s/%s' % (ru, sheets[1][2]), 2)], ru))
 	schlib.write(os.path.join(out, 'resonant.kicad_sch'), rs.build([('/%s/%s' % (ru, sheets[i][2]), i + 1) for i in (2, 3, 4)], ru))
-	print('generated board06 v6.1 schematics and libraries in', out)
+	print('generated board06 v6.2 schematics and libraries in', out)
 
 
-def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basic -> Preferred -> Extended)
+def lcsc_map() -> dict[str, str]:  # 2026-12-28 LCSC 実在庫確認済み (Basic -> Preferred -> Extended, 全 28 種)
 	return {
 		'10': 'C22859',
 		'1k': 'C21190',
 		'2.2k': 'C4190',
 		'4.7k': 'C23162',
-		'10k': 'C25804',
-		'22k': 'C31850',
 		'47k': 'C25819',
-		'56k': 'C23206',
-		'100k': 'C25803',
-		'182k': 'C22894',
-		'47m 1206': 'C56322227',
-		'100p': 'C14858',
+		'68k': 'C23231',
 		'6.8n': 'C1631',
-		'10n': 'C57112',
-		'33n': 'C1614',
 		'100n': 'C14663',
 		'1u 50V': 'C28323',
-		'2.2u 16V': 'C23630',
-		'10u 50V': 'C440198',
 		'22u 35V': 'C342620',
-		'220u 25V': 'C2992606',
 		'AO3400A': 'C20917',
 		'AO3401A': 'C15127',
-		'2N7002': 'C8545',
-		'Si2318CDS': 'C14498',
-		'AO4407A': 'C16072',
 		'1N4148W': 'C81598',
 		'SS54': 'C22452',
 		'SMBJ24CA': 'C19077579',
 		'BZT52C5V1': 'C19077401',
-		'BZT52C10': 'C19077408',
-		'GREEN': 'C2297',
 		'33u 3A': 'C3002653',
 		'HUSB238': 'C7471904',
-		'LM5155': 'C545416',
+		'XL6008E1': 'C73012',
 		'XRSUTFURS18.5-H1': 'C49451324',
 		'CM0403CG': 'C134920',
 		'USB-C': 'C165948',
@@ -160,7 +144,7 @@ def urs18_fp(S: Any, Sym: Any) -> Any:  # 承認書 C49451324.pdf の底面図�
 	return f
 
 
-def cm0403cg_fp(S: Any, Sym: Any) -> Any:  # EasyEDA/LCSC C134920 公式 FILTER-SMD_CM0403CG 寸法 (パッド中心 ±3.50 x ±1.27, 2.70x1.10 mm)
+def cm0403cg_fp(S: Any, Sym: Any) -> Any:  # EasyEDA/LCSC C134920 公式 FILTER-SMD_CM0403CG 寸法
 	def fp_text(kind: str, text: str, x: float, y: float, layer: str) -> Any:
 		return S('property', kind, text, S('at', x, y, 0), S('layer', layer), S('effects', S('font', S('size', 0.8, 0.8), S('thickness', 0.12))))
 
@@ -173,9 +157,9 @@ def cm0403cg_fp(S: Any, Sym: Any) -> Any:  # EasyEDA/LCSC C134920 公式 FILTER-
 	def smd(num: str, x: float, y: float) -> Any:
 		return S('pad', num, Sym('smd'), Sym('rect'), S('at', x, y), S('size', 2.70, 1.10), S('layers', 'F.Cu', 'F.Paste', 'F.Mask'))
 
-	f = S(
+	return S(
 		'footprint', 'FILTER-SMD_CM0403CG', S('version', 20241229), S('generator', 'pcbnew'), S('generator_version', '9.0'), S('layer', 'F.Cu'),
-		S('descr', 'Mentech CM0403CG SOP-4 common mode choke 4.7mH 800V (LCSC C134920, body 7.0x5.9mm, pad span 9.7mm)'),
+		S('descr', 'Mentech CM0403CG SOP-4 common mode choke 4.7mH 800V (LCSC C134920)'),
 		fp_text('Reference', 'REF**', 0, 0, 'F.SilkS'),
 		fp_text('Value', 'CM0403CG', 0, 3.7, 'F.Fab'),
 		S('attr', Sym('smd')),
@@ -189,7 +173,36 @@ def cm0403cg_fp(S: Any, Sym: Any) -> Any:  # EasyEDA/LCSC C134920 公式 FILTER-
 		smd('3', 3.50, 1.27),
 		smd('4', 3.50, -1.27),
 	)
-	return f
+
+
+def xl6008_fp(S: Any, Sym: Any) -> Any:  # EasyEDA/LCSC C73012 公式 TO-252-5_L6.6-W5.8-P1.27-TL 寸法 (0度でJLCPCB一致)
+	def fp_text(kind: str, text: str, x: float, y: float, layer: str) -> Any:
+		return S('property', kind, text, S('at', x, y, 0), S('layer', layer), S('effects', S('font', S('size', 0.8, 0.8), S('thickness', 0.12))))
+
+	def rect(x1: float, y1: float, x2: float, y2: float, layer: str, w: float) -> Any:
+		return S('fp_rect', S('start', x1, y1), S('end', x2, y2), S('stroke', S('width', w), S('type', Sym('solid'))), S('fill', Sym('no')), S('layer', layer))
+
+	def smd(num: str, x: float, y: float, sx: float, sy: float) -> Any:
+		return S('pad', num, Sym('smd'), Sym('rect'), S('at', x, y), S('size', sx, sy), S('layers', 'F.Cu', 'F.Paste', 'F.Mask'))
+
+	return S(
+		'footprint', 'TO-252-5_XL6008E1', S('version', 20241229), S('generator', 'pcbnew'), S('generator_version', '9.0'), S('layer', 'F.Cu'),
+		S('descr', 'XLSEMI XL6008E1 TO-252-5 400kHz 3A boost converter (LCSC C73012, Pin6 tab = SW)'),
+		fp_text('Reference', 'REF**', 0, -4.1, 'F.SilkS'),
+		fp_text('Value', 'XL6008E1', 0, 4.1, 'F.Fab'),
+		S('attr', Sym('smd')),
+		rect(-1.8, -3.1, 4.5, 3.1, 'F.Fab', 0.1),
+		S('fp_line', S('start', -1.8, -3.2), S('end', 0.2, -3.2), S('stroke', S('width', 0.12), S('type', Sym('solid'))), S('layer', 'F.SilkS')),
+		S('fp_line', S('start', -1.8, 3.2), S('end', 0.2, 3.2), S('stroke', S('width', 0.12), S('type', Sym('solid'))), S('layer', 'F.SilkS')),
+		S('fp_circle', S('center', -2.0, -3.3), S('end', -1.8, -3.3), S('stroke', S('width', 0.2), S('type', Sym('solid'))), S('fill', Sym('yes')), S('layer', 'F.SilkS')),
+		rect(-4.90, -3.35, 6.90, 3.35, 'F.CrtYd', 0.05),
+		smd('1', -3.543, -2.540, 2.200, 0.826),
+		smd('2', -3.543, -1.270, 2.200, 0.826),
+		smd('3', -3.543, 0.000, 2.200, 0.826),
+		smd('4', -3.543, 1.270, 2.200, 0.826),
+		smd('5', -3.543, 2.540, 2.200, 0.826),
+		smd('6', 3.543, 0.000, 6.210, 6.210),
+	)
 
 
 def m3_pad_fp(S: Any, Sym: Any) -> Any:
@@ -203,8 +216,7 @@ def library(out: str) -> None:
 		urs18_sym(S, Sym),
 		cm0403cg_sym(S, Sym),
 		ic_sym(S, Sym, 'HUSB238', 'U', 'Package_DFN_QFN:DFN-10-1EP_3x3mm_P0.5mm_EP1.58x2.35mm', 'USB PD sink controller, VSET open=20V max, ISET GND=1.25A min (LCSC C7471904)', [('1', 'VIN', 'power_in', 0), ('2', 'DP', 'bidirectional', 2), ('3', 'DM', 'bidirectional', 4), ('4', 'CC1', 'bidirectional', 6), ('5', 'CC2', 'bidirectional', 8)], [('10', 'GATE', 'open_collector', 0), ('8', 'VSET', 'input', 2), ('9', 'ISET', 'input', 4), ('6', 'SDA', 'bidirectional', 6), ('7', 'SCL', 'input', 7), ('11', 'GND', 'power_in', 9)], ds='https://jlcpcb.com/partdetail/C7471904'),
-		ic_sym(S, Sym, 'LM5155', 'U', 'Package_SON:WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65', 'Wide-VIN 2.2MHz nonsynchronous boost controller with PGOOD (LCSC C545416)', [('1', 'BIAS', 'power_in', 0), ('12', 'UVLO', 'input', 2), ('9', 'SS', 'passive', 4), ('10', 'RT', 'passive', 6), ('6', 'COMP', 'passive', 8), ('7', 'AGND', 'power_in', 10)], [('2', 'VCC', 'power_out', 0), ('3', 'GATE', 'output', 2), ('5', 'CS', 'input', 4), ('8', 'FB', 'input', 6), ('11', 'PGOOD', 'open_collector', 8), ('4', 'PGND', 'power_in', 10), ('13', 'EP', 'power_in', 11)], w=6, ds='https://www.ti.com/lit/ds/symlink/lm5155.pdf'),
-		ic_sym(S, Sym, 'AO4407A', 'Q', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', '-30V -14A 14mOhm P-ch MOSFET SOIC-8 (LCSC C16072)', [('1', 'S1', 'passive', 0), ('2', 'S2', 'passive', 1), ('3', 'S3', 'passive', 2), ('4', 'G', 'input', 4)], [('5', 'D1', 'passive', 0), ('6', 'D2', 'passive', 1), ('7', 'D3', 'passive', 2), ('8', 'D4', 'passive', 3)], w=4, ds='https://jlcpcb.com/partdetail/C16072'),
+		ic_sym(S, Sym, 'XL6008E1', 'U', 'board:TO-252-5_XL6008E1', '3.6-32V 400kHz 3A integrated-switch boost converter, Pin6 tab = SW (LCSC C73012)', [('4', 'VIN', 'power_in', 0), ('2', 'EN', 'input', 2), ('1', 'GND', 'power_in', 4)], [('3', 'SW', 'output', 0), ('6', 'TAB_SW', 'passive', 2), ('5', 'FB', 'input', 4)], w=5, ds='https://jlcpcb.com/partdetail/C73012'),
 	)
 	with open(os.path.join(out, 'board.kicad_sym'), 'w', encoding='utf-8', newline='\n') as fh:
 		fh.write(dump(lib) + '\n')
@@ -214,6 +226,8 @@ def library(out: str) -> None:
 		fh.write(dump(urs18_fp(S, Sym)) + '\n')
 	with open(os.path.join(pretty, 'FILTER-SMD_CM0403CG.kicad_mod'), 'w', encoding='utf-8', newline='\n') as fh:
 		fh.write(dump(cm0403cg_fp(S, Sym)) + '\n')
+	with open(os.path.join(pretty, 'TO-252-5_XL6008E1.kicad_mod'), 'w', encoding='utf-8', newline='\n') as fh:
+		fh.write(dump(xl6008_fp(S, Sym)) + '\n')
 	with open(os.path.join(pretty, 'ScrewTerminal_M3_Pad6.0.kicad_mod'), 'w', encoding='utf-8', newline='\n') as fh:
 		fh.write(dump(m3_pad_fp(S, Sym)) + '\n')
 	with open(os.path.join(out, 'sym-lib-table'), 'w', encoding='utf-8', newline='\n') as fh:
@@ -244,19 +258,14 @@ def dio(schlib: Any, s: Any, lib: str, ref: str, val: str, top: tuple[float, flo
 
 def power(schlib: Any) -> Any:
 	f_r = 'Resistor_SMD:R_0603_1608Metric'
-	f_r12 = 'Resistor_SMD:R_1206_3216Metric'
-	f_c = 'Capacitor_SMD:C_0603_1608Metric'
 	f_c08 = 'Capacitor_SMD:C_0805_2012Metric'
 	f_c12 = 'Capacitor_SMD:C_1206_3216Metric'
-	f_cel = 'Capacitor_SMD:CP_Elec_6.3x7.7'
 	f_l = 'Inductor_SMD:L_Sunlord_MWSA0605S'
-	f_sod = 'Diode_SMD:D_SOD-123'
-	f_led = 'LED_SMD:LED_0805_2012Metric'
 	f_h5 = 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical'
-	s = schlib.Sheet('P_power', 'power.kicad_sch', 'A3', 'plasmatoy board06 P: 給電回路 (HUSB238 PD + LM5155 昇圧 + PGOOD 出力遮断)', (
-		'HUSB238 で最大 20V を交渉し、LM5155 で 19.2V へ昇圧・2.13A ピーク制限 (20V 入力時は SS54 経由で自動素通し)',
-		'PGOOD 連動出力ロードスイッチ Q104 (AO4407A) + C113 (220uF) により、弱い充電器でも 17.3V 遮断/18.2V 再投入で 3 枚同時点灯',
-		'J102 は V+, -, GND, -, V+ の対称 5 ピン (board02 互換: 逆挿し安全・C なし 1 枚直結試験も安全)'))
+	s = schlib.Sheet('P_power', 'power.kicad_sch', 'A3', 'plasmatoy board06 P: HUSB238 PD + XL6008E1 昇圧 (18点)', (
+		'HUSB238 20V 交渉 + SW101 & AO3401A x2 並列 (Basic 共用) 主電源入切',
+		'XL6008E1 (400kHz・3A NMOS) 5-15V->19.34V 昇圧 / 20V 時は自動素通し',
+		'J102: V+, -, GND, -, V+ 対称 5 ピン (逆挿し安全・P-R 直結可)'))
 	s.gnd_name = 'GND_P'
 	w = s.wire
 	bus = 14
@@ -270,7 +279,7 @@ def power(schlib: Any) -> Any:
 
 	w(j1['A4'], (20, 24), (20, bus), (22, bus))
 	f1 = horiz(s, 'Device:Polyfuse', 'F1', '2A hold 30V', (22, bus), 'Fuse:Fuse_1812_4532Metric')
-	w(f1['2'], (60, bus))
+	w(f1['2'], (64, bus))
 	s.label('VBUS', (26, bus))
 	s.pwr('PWR_FLAG', (29, bus))
 	d1 = dio(schlib, s, 'Device:D_TVS', 'D1', 'SMBJ24CA', (32, 16), 'Diode_SMD:D_SMB')
@@ -295,144 +304,67 @@ def power(schlib: Any) -> Any:
 	sw1 = s.sym('Switch:SW_SPDT', 'SW1', 'POWER', pin=('1', (51, u1['10'][1])), fp='Button_Switch_SMD:SW_SPDT_Shouhan_MSK12C02', rp=(0, -2.6), vp=(0, 2.6))
 	w(u1['10'], sw1['1'])
 	s.nc(sw1['3'])
-	q1 = s.sym('board:AO4407A', 'Q1', 'AO4407A', at=(66, 16), fp='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', rp=(0, -4.5), vp=(0, 4.5))
-	w((60, bus), (60, q1['1'][1]), q1['1'])
-	w((60, q1['1'][1]), (60, q1['2'][1]), q1['2'])
-	w((60, q1['2'][1]), (60, q1['3'][1]), q1['3'])
-	r1 = vert(s, 'Device:R', 'R1', '100k', (56, 16), f_r)
-	d2 = dio(schlib, s, 'Device:D_Zener', 'D2', 'BZT52C10', (52, 16), f_sod)  # Vgs を -10V にクランプして Q1 を保護
-	c2 = vert(s, 'Device:C', 'C2', '100n', (48, 16), f_c)
-	for x in (48, 52, 56):
-		w((x, bus), (x, 16))
-	gy_q1 = q1['4'][1]
-	w(c2['2'], (48, gy_q1), (52, gy_q1), (56, gy_q1), q1['4'])
-	w(d2['2'], (52, gy_q1))
-	w(r1['2'], (56, gy_q1))
-	r2 = vert(s, 'Device:R', 'R2', '47k', (56, gy_q1 + 1), f_r)
-	w((56, gy_q1), r2['1'])
+
+	r1 = vert(s, 'Device:R', 'R1', '47k', (56, 16), f_r)  # Basic AO3401A x2 並列主電源スイッチ (47k/47k 分圧で 20V 時 Vgs=-10V < ±12V、ツェナー不要)
+	w((56, bus), r1['1'])
+	gy = r1['2'][1] + 1
+	r2 = vert(s, 'Device:R', 'R2', '47k', (56, gy + 1), f_r)
+	w(r1['2'], (56, gy), r2['1'])
 	w(r2['2'], (56, sw1['2'][1]), sw1['2'])
-
-	vsw_x = 73
-	w(q1['5'], (vsw_x, q1['5'][1]), (vsw_x, bus), (101, bus))
-	for pnum in ('6', '7', '8'):
-		w(q1[pnum], (vsw_x, q1[pnum][1]), (vsw_x, q1['5'][1]))
-	s.label('VIN_SW', (75, bus))
-	s.pwr('PWR_FLAG', (78, bus))
+	q1 = s.sym('Transistor_FET:AO3401A', 'Q1', 'AO3401A', rot=270, pin=('2', (64, bus)), fp='Package_TO_SOT_SMD:SOT-23', rp=(0, -3.5), vp=(0, -4.5))
+	q2 = s.sym('Transistor_FET:AO3401A', 'Q2', 'AO3401A', rot=270, pin=('2', (64, bus + 6)), fp='Package_TO_SOT_SMD:SOT-23', rp=(0, 2.5), vp=(0, 3.5))
+	w((64, bus), q2['2'])
+	w((56, gy), (60, gy), (60, q2['1'][1]), q2['1'])
+	w((60, q2['1'][1]), (60, q1['1'][1]), q1['1'])
+	vsw_x = q1['3'][0] + 2
+	w(q1['3'], (vsw_x, bus), (86, bus))
+	w(q2['3'], (vsw_x, q2['3'][1]), (vsw_x, bus))
+	s.label('VIN_SW', (vsw_x + 2, bus))
+	s.pwr('PWR_FLAG', (vsw_x + 10, bus))
 	c3 = vert(s, 'Device:C', 'C3', '22u 35V', (76, 16), f_c12)
-	c4 = vert(s, 'Device:C', 'C4', '100n', (80, 16), f_c)
-	for cpart, x in ((c3, 76), (c4, 80)):
-		w((x, bus), cpart['1'])
-		s.gnd(cpart['2'])
+	w((76, bus), c3['1'])
+	s.gnd(c3['2'])
 
-	u2 = s.sym('board:LM5155', 'U2', 'LM5155', at=(91, 36), fp='Package_SON:WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65', rp=(0, -8.2), vp=(0, 8.2))
-	w((83, bus), (83, u2['1'][1]), u2['1'])  # UVLO は耐圧 45V のため R111 なしで VIN_SW へ直結
-	w((83, u2['1'][1]), (83, u2['12'][1]), u2['12'])
-	c8 = vert(s, 'Device:C', 'C8', '10n', (68, u2['9'][1] + 1), f_c)
-	w(u2['9'], (68, u2['9'][1]), c8['1'])
-	s.gnd(c8['2'])
-	r8 = vert(s, 'Device:R', 'R8', '56k', (73, u2['10'][1] + 1), f_r)  # 発振周波数 ~388 kHz
-	w(u2['10'], (73, u2['10'][1]), r8['1'])
-	s.gnd(r8['2'])
-	cy = u2['6'][1]
-	w(u2['6'], (78, cy), (78, cy + 2))
-	r5 = vert(s, 'Device:R', 'R5', '22k', (78, cy + 2), f_r)
-	c6 = vert(s, 'Device:C', 'C6', '33n', (78, r5['2'][1] + 1), f_c)
-	w(r5['2'], c6['1'])
-	s.gnd(c6['2'])
-	c7 = vert(s, 'Device:C', 'C7', '100p', (82, cy + 2), f_c)
-	w((78, cy), (82, cy), c7['1'])
-	s.gnd(c7['2'])
-	w(u2['7'], (84, u2['7'][1]), (84, 49))
-	s.gnd((84, 49))
-	w(u2['4'], (99, u2['4'][1]), (99, 50))
-	w(u2['13'], (99, u2['13'][1]), (99, 50))
-	s.gnd((99, 50))
-	vcc_y = 20
-	w(u2['2'], (101, u2['2'][1]), (101, vcc_y), (108, vcc_y))
-	c5 = vert(s, 'Device:C', 'C5', '2.2u 16V', (104, vcc_y + 1), f_c)
-	w((104, vcc_y), c5['1'])
-	s.gnd(c5['2'])
-	s.label('VCC_7V', (102, vcc_y))
+	u2 = s.sym('board:XL6008E1', 'U2', 'XL6008E1', at=(96, 30), fp='board:TO-252-5_XL6008E1', rp=(0, -5.2), vp=(0, 5.2))
+	w((82, bus), (82, u2['4'][1]), u2['4'])
+	w((82, u2['4'][1]), (82, u2['2'][1]), u2['2'])  # EN = VIN_SW で常時有効
+	w(u2['1'], (86, u2['1'][1]), (86, 38))
+	s.gnd((86, 38))
 
-	l1 = horiz(s, 'Device:L', 'L1', '33u 3A', (101, bus), f_l)
-	d3 = s.sym('Device:D_Schottky', 'D3', 'SS54', rot=180, pin=('2', (114, bus)), fp='Diode_SMD:D_SMA', rp=(0, -1.6), vp=(0, 1.6))
-	sw_x = 113
+	l1 = horiz(s, 'Device:L', 'L1', '33u 3A', (86, bus), f_l)
+	d3 = s.sym('Device:D_Schottky', 'D3', 'SS54', rot=180, pin=('2', (104, bus)), fp='Diode_SMD:D_SMA', rp=(0, -1.6), vp=(0, 1.6))
+	sw_x = 104
 	w(l1['2'], (sw_x, bus), d3['2'])
-	s.label('SW', (109, bus))
-	q2 = s.sym('Transistor_FET:2N7002', 'Q2', 'Si2318CDS', pin=('1', (110, u2['3'][1])), fp='Package_TO_SOT_SMD:SOT-23', rp=(3.0, -0.6), vp=(3.5, 0.8))
-	w(u2['3'], q2['1'])
-	w(q2['3'], (q2['3'][0], bus), (sw_x, bus))
-	cs_y = u2['5'][1]
-	w(q2['2'], (q2['2'][0], cs_y), u2['5'])
-	r4 = vert(s, 'Device:R', 'R4', '47m 1206', (q2['2'][0], cs_y + 1), f_r12)  # ピーク 2.13 A 電流制限
-	w((q2['2'][0], cs_y), r4['1'])
-	s.gnd(r4['2'])
+	w(u2['3'], (sw_x, u2['3'][1]), (sw_x, bus))
+	w(u2['6'], (sw_x, u2['6'][1]), (sw_x, u2['3'][1]))  # Pin 6 タブも SW へ接続
+	s.label('SW', (98, bus))
 
-	w(d3['1'], (139, bus))
-	s.label('V_BOOST', (120, bus))
-	c9 = vert(s, 'Device:C', 'C9', '22u 35V', (120, 16), f_c12)  # 高周波リプル吸収用 MLCC
-	w((120, bus), c9['1'])
+	w(d3['1'], (126, bus))
+	s.label('V+', (112, bus))
+	c9 = vert(s, 'Device:C', 'C9', '22u 35V', (114, 16), f_c12)
+	w((114, bus), c9['1'])
 	s.gnd(c9['2'])
-	c13 = vert(s, 'Device:C_Polarized', 'C13', '220u 25V', (125, 16), f_cel)  # PGOOD 遮断時のエネルギー貯め込み容量
-	w((125, bus), c13['1'])
-	s.gnd(c13['2'])
-	r6 = vert(s, 'Device:R', 'R6', '182k', (129, 24), f_r)  # 182k / 10k で 19.2 V 設定 (Q104 より前段で帰還)
-	w((129, bus), r6['1'])
+	r6 = vert(s, 'Device:R', 'R6', '68k', (120, 22), f_r)  # 68k / 4.7k -> 1.25 * (1 + 68/4.7) = 19.34 V
+	w((120, bus), r6['1'])
 	fb_y = r6['2'][1] + 1
-	r7 = vert(s, 'Device:R', 'R7', '10k', (129, fb_y + 1), f_r)
+	r7 = vert(s, 'Device:R', 'R7', '4.7k', (120, fb_y + 1), f_r)
 	w(r6['2'], r7['1'])
 	s.gnd(r7['2'])
-	w((129, fb_y), (118, fb_y), (118, u2['8'][1]), u2['8'])
-	s.label('FB', (121, fb_y))
+	w((120, fb_y), (108, fb_y), (108, u2['5'][1]), u2['5'])
+	s.label('FB', (110, fb_y))
 
-	pg_y = u2['11'][1]
-	pg_bus = pg_y + 3
-	w(u2['11'], (104, pg_y), (104, pg_bus), (133, pg_bus), (133, pg_y))
-	r9 = vert(s, 'Device:R', 'R9', '10k', (108, vcc_y + 1), f_r)
-	w((108, vcc_y), r9['1'])
-	s.label('PGOOD', r9['2'])
-	s.label('PGOOD', (120, pg_bus))
-	q3 = s.sym('Transistor_FET:2N7002', 'Q3', '2N7002', pin=('1', (133, pg_y)), fp='Package_TO_SOT_SMD:SOT-23', rp=(2.8, -0.6), vp=(3.2, 0.8))
-	s.gnd(q3['2'])
-	q3d = q3['3']
-	r10 = vert(s, 'Device:R', 'R10', '4.7k', (q3d[0], 16), f_r)
-	w((q3d[0], bus), r10['1'])
-	d4 = dio(schlib, s, 'Device:LED', 'D4', 'GREEN', (q3d[0], 21), f_led, up=False)
-	w(r10['2'], d4['2'])
-	w(d4['1'], q3d)
-
-	q4 = s.sym('board:AO4407A', 'Q4', 'AO4407A', at=(145, 16), fp='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', rp=(0, -4.5), vp=(0, 4.5))  # PGOOD 連動出力ロードスイッチ
-	w((139, bus), (139, q4['1'][1]), q4['1'])
-	w((139, q4['1'][1]), (139, q4['2'][1]), q4['2'])
-	w((139, q4['2'][1]), (139, q4['3'][1]), q4['3'])
-	c12 = vert(s, 'Device:C', 'C12', '10n', (135, 16), f_c)  # Q4 投入ソフトスタート (約 50 us)
-	r12 = vert(s, 'Device:R', 'R12', '10k', (138, 16), f_r)
-	w((135, bus), c12['1'])
-	w((138, bus), r12['1'])
-	gy_q4 = q4['4'][1]
-	w(c12['2'], (135, gy_q4), (138, gy_q4), q4['4'])
-	w(r12['2'], (138, gy_q4))
-	r13 = vert(s, 'Device:R', 'R13', '10k', (138, gy_q4 + 1), f_r)  # 10k/10k で Vgs = -9.6 V (Q3 OFF 時は 0 V 完全遮断)
-	w((138, gy_q4), r13['1'])
-	w(r13['2'], (138, q3d[1]), q3d)
-
-	ox = 152
-	w(q4['5'], (ox, q4['5'][1]), (ox, bus), (ox + 2, bus))
-	for pnum in ('6', '7', '8'):
-		w(q4[pnum], (ox, q4[pnum][1]), (ox, q4['5'][1]))
-	s.label('V+', (ox + 1, bus))
-	j2 = s.sym('Connector_Generic:Conn_01x05', 'J2', 'V+,-,GND,-,V+', at=(ox + 8, 24), fp=f_h5, rp=(0.5, -3.8), vp=(0, 3.8))
-	w((ox + 2, bus), (ox + 2, 26))
+	j2 = s.sym('Connector_Generic:Conn_01x05', 'J2', 'V+,-,GND,-,V+', at=(132, 24), fp=f_h5, rp=(0.5, -3.8), vp=(0, 3.8))
+	w((126, bus), (126, 26))
 	for pin in ('1', '5'):
-		w((ox + 2, j2[pin][1]), j2[pin])
+		w((126, j2[pin][1]), j2[pin])
 	s.nc(j2['2'], j2['4'])
-	w(j2['3'], (ox + 4, 24), (ox + 4, 29))
-	s.gnd((ox + 4, 29))
+	w(j2['3'], (128, 24), (128, 29))
+	s.gnd((128, 29))
 
 	s.text('USB-C 右端配置\n(裏返し干渉回避)', (8, 20), 1.4)
 	s.text('HUSB238: VSET 開放=最大20V\nISET=GND (1.25A以上許容)', (27, 42), 1.3)
-	s.text('LM5155 昇圧 (400kHz, 19.2V)\nR104=47mOhm -> ピーク2.13A制限\n20V入力時は自動素通し', (82, 52), 1.3)
-	s.text('PGOOD 出力遮断 (Q104 + C113 220uF)\n17.3V で遮断 / 18.2V で 3 枚同時再投入\nD104 (V+ OK) 同時点灯', (120, 8), 1.3)
+	s.text('AO3401A x2 並列 (Basic 共用)\n47k/47k 分圧 (20V->-10V, 5V->-2.5V)', (50, 7), 1.25)
+	s.text('XL6008E1 昇圧 (400kHz・3A NMOS・補償内蔵)\n68k/4.7k -> 19.34V (20V入力時は自動素通し)\nP 基板計 18 点 (従来 37 点から -51%)', (88, 42), 1.3)
 	s.shift(2, 6)
 	return s
 
@@ -499,7 +431,7 @@ def resonant(schlib: Any) -> Any:
 	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board06 1/2/3: 二次 Pin 4 直列 CT 自励共振 + 120度リング同期 (25点/枚)', (
 		'board05 の高圧コンデンサ 3 個 + 2 次 RC を廃止し、二次 GND 側 (Pin 4) 直列 CM0403CG (4.7mH 1:1) で高速帰還',
 		'BZT52C5V1 x2 でコア V*us 余裕と |Vgs|<8V を両立。高容量負荷 Ce=40pF 効率 66.5% -> 75.9% (+9.4pt)',
-		'SW -> R5(1k) -> OUT、IN -> R6(2.2k) + C9(100n) -> P4 (180度反転) の 3 点追加で 120度 3 相リング同期を復活'))
+		'C1 を 1u 50V (C6/C7 と共用) へ統一。SW->R5->OUT, IN->R6+C9->P4 で 120度 3 相リング同期を復活'))
 	w = s.wire
 	vy = 14
 	gy = 68
@@ -526,7 +458,7 @@ def resonant(schlib: Any) -> Any:
 	w(r5['2'], (32, 56))
 	s.label('SW', (32, 56))
 
-	c1 = vert(s, 'Device:C', 'C1', '10u 50V', (28, 16), f_c08)  # 給電 P (C113=220uF) 再投入時のチャージシェアを抑える 10uF 50V Basic
+	c1 = vert(s, 'Device:C', 'C1', '1u 50V', (28, 16), f_c08)  # 1uF 50V 0805 Basic (C6/C7/C101 と共用・突入電流低減)
 	w((28, vy), c1['1'])
 	w(c1['2'], (28, gy))
 
@@ -569,7 +501,7 @@ def resonant(schlib: Any) -> Any:
 	w(q2['3'], (qx, gy))
 	s.label('SW', (qx + 1, sw_y))
 
-	d9 = s.sym('Device:D_Zener', 'D9', 'BZT52C5V1', rot=180, pin=('2', (46, vg_y)), fp=f_sod, rp=(0, -1.5), vp=(0, 1.5))  # VG-SW ±5.8V クランプ (コア飽和防止 + |Vgs|<8V)
+	d9 = s.sym('Device:D_Zener', 'D9', 'BZT52C5V1', rot=180, pin=('2', (46, vg_y)), fp=f_sod, rp=(0, -1.5), vp=(0, 1.5))  # VG-SW ±5.8V クランプ
 	d10 = s.sym('Device:D_Zener', 'D10', 'BZT52C5V1', rot=0, pin=('1', (50, vg_y)), fp=f_sod, rp=(0, -1.5), vp=(0, 1.5))
 	w((bx, vg_y), d9['2'])
 	w(d9['1'], d10['1'])
@@ -583,11 +515,11 @@ def resonant(schlib: Any) -> Any:
 	w(c7['2'], (73, sw_y + 2), (73, sw_y))
 	l1 = horiz(s, 'Device:L', 'L1', '33u 3A', (75, sw_y), f_l)
 	t1 = s.sym('board:XRSUTFURS18.5-H1', 'T1', 'XRSUTFURS18.5-H1', at=(94, 30), fp='board:XR_XRSUTFURS18.5-H1', rp=(0, -3.5), vp=(0, 3.8))
-	w(l1['2'], (84, sw_y), (84, t1['3'][1]), t1['3'])  # 一次 Pin3 駆動・Pin1=GND (二次 Pin5=HV・Pin4=P4 と同相極性)
+	w(l1['2'], (84, sw_y), (84, t1['3'][1]), t1['3'])
 	s.nc(t1['2'])
 	w(t1['1'], (87, t1['1'][1]), (87, 22), (89, 22), (89, gy))
 
-	t2 = s.sym('board:CM0403CG', 'T2', 'CM0403CG', at=(106, 52), fp='board:FILTER-SMD_CM0403CG', rp=(0, -3.4), vp=(0, 3.4))  # 二次 Pin 4 (GND 側) 直列 1:1 磁気帰還 CT
+	t2 = s.sym('board:CM0403CG', 'T2', 'CM0403CG', at=(106, 52), fp='board:FILTER-SMD_CM0403CG', rp=(0, -3.4), vp=(0, 3.4))
 	w(t1['4'], (101, t1['4'][1]), (101, t2['1'][1]), t2['1'])
 	s.label('P4', (101, 43))
 	w(t2['4'], (101, t2['4'][1]), (101, gy))
@@ -595,13 +527,13 @@ def resonant(schlib: Any) -> Any:
 	s.label('SW', (113, t2['2'][1]))
 	w(t2['3'], (120, t2['3'][1]))
 	s.label('CT2', (114, t2['3'][1]))
-	c8 = vert(s, 'Device:C', 'C8', '6.8n', (115, t2['2'][1] + 0.5), f_c)  # 位相容量 CCT (SW-CT2)
+	c8 = vert(s, 'Device:C', 'C8', '6.8n', (115, t2['2'][1] + 0.5), f_c)
 	w((115, t2['2'][1]), c8['1'])
 	w(c8['2'], (115, t2['3'][1]))
-	r3 = vert(s, 'Device:R', 'R3', '4.7k', (119, t2['2'][1] + 0.5), f_r)  # 負担抵抗 RBUR (SW-CT2)
+	r3 = vert(s, 'Device:R', 'R3', '4.7k', (119, t2['2'][1] + 0.5), f_r)
 	w((119, t2['2'][1]), r3['1'])
 	w(r3['2'], (119, t2['3'][1]))
-	r4 = horiz(s, 'Device:R', 'R4', '10', (120, t2['3'][1]), f_r)  # ゲート制振抵抗 RG (CT2-VG)
+	r4 = horiz(s, 'Device:R', 'R4', '10', (120, t2['3'][1]), f_r)
 	w(r4['2'], (126, t2['3'][1]))
 	s.label('VG', (126, t2['3'][1]))
 
@@ -619,15 +551,15 @@ def resonant(schlib: Any) -> Any:
 
 
 def root(schlib: Any, sheets: list[tuple[str, str, str]]) -> Any:
-	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board06 全体図 (二次直列 CT 自励共振 + 120度リング同期・120点)', (
+	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board06 全体図 (XL6008E1 最小給電 + 二次 CT + 120度リング・101点)', (
 		'100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)',
-		'P: 給電+Q104 (37点) / C: 分配+J202 120度パッチ (8点) / R1-3: IC 0個・高圧C 0個 (25点x3)',
-		'方針: board06/方針.md、検証: board06/design/power50.py, resonance54.py'))
+		'P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: IC 0個・高圧C 0個 (25点x3)',
+		'方針: board06/方針.md、検証: board06/design/power60.py, resonance54.py'))
 	boxes = {'P_power': ((12, 26), (20, 16)), 'C_control': ((44, 14), (20, 44)), 'R1': ((78, 14), (22, 11)), 'R2': ((78, 30.5), (22, 11)), 'R3': ((78, 47), (22, 11))}
 	for page, (name, file, suid) in enumerate(sheets, 2):
 		at, size = boxes[name]
 		s.add_sheet(name, file, suid, at, size, str(page), s.uuid)
-	s.text('給電回路 P\n\nUSB-C (右端)\nHUSB238 最大20V交渉\nLM5155 19.2V昇圧\nPGOOD 出力遮断 Q104\n+ 220uF 貯め込み', (13, 28.5), 1.3)
+	s.text('最小給電回路 P (18点)\n\nUSB-C (右端)\nHUSB238 最大20V交渉\nSW101 + AO3401A x2\nXL6008E1 19.34V昇圧\n20V時 SS54 自動素通し', (13, 28.5), 1.25)
 	s.text('分配基板 C\n(8 点構成)\n\nV+ / GND 3 系統分配\nV+ ジャンパ x3\nJ202 (OUT/IN パッチ)\n120度 3相リング同期', (45, 28), 1.3)
 	for i, y in enumerate((14, 30.5, 47)):
 		s.text('二次 CT 自励共振 %d (25点)\nAO3400A+AO3401A + CM0403CG\n高圧C 0個 + 120度リング端子\n20V -> 1.62kV / 17.5W (86.3%%)' % (i + 1), (79, y + 3.5), 1.2)
@@ -639,7 +571,7 @@ def root(schlib: Any, sheets: list[tuple[str, str, str]]) -> Any:
 	s.text('J102 - J201\nV+, -, GND, -, V+', (32.5, 36.5), 1.2)
 	s.line((6, 34), (12, 34))
 	s.text('USB-C', (6, 33), 1.4)
-	s.text('面付け (board.kicad_pcb, 100.0 x 100.0 mm フォーク形状):\n  C 1 1 1\n  C 2 2 2\n  C 3 3 3\n  C P P P\n※ 5 ピンは完全対称 (V+, V+, GND, V+, V+) のため逆挿しでも動作', (12, 66), 1.4)
+	s.text('面付け (board.kicad_pcb, 100.0 x 100.0 mm フォーク形状):\n  C 1 1 1\n  C 2 2 2\n  C 3 3 3\n  C P P P\n※ 電源対称 5 ピン + J202 で 120度 3 相 / 独立自励を切替', (12, 66), 1.4)
 	return s
 
 

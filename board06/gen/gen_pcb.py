@@ -34,15 +34,15 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 	base.board_rects = lambda: [(0.0, 0.0, cw, h)] + [(rx, y, rx + rw, y + rh) for y in ry] + [(rx, py, rx + rw, h)]
 	base.TABS_V = [(cw + gap_v / 2, y) for y in (4.5, 22.9, 33.5, 51.9, 62.5, 80.9, py + 6.5)]  # ミシン目は C 境界のみ (フォーク形状)
 	base.TABS_H = []  # 水平スリットは全切断
-	base.FINE_PITCH = ('J101', 'U101', 'U102')  # 0.5 mm ピッチ USB-C / DFN-10 / WSON-12
+	base.FINE_PITCH = ('J101', 'U101')  # 0.5 mm ピッチ USB-C / HUSB238 DFN-10 (XL6008E1 は 1.27 mm)
 	base.POWER_PINS = [
-		'J101.A4', 'F101.2', 'Q101.5', 'L101.2', 'D103.1', 'Q104.1', 'Q104.5', 'J201.1',
+		'J101.A4', 'F101.2', 'Q101.3', 'L101.2', 'D103.1', 'J201.1',
 		'J210.2', 'J220.2', 'J230.2',
 	] + [p % i for i in (3, 4, 5) for p in ('J%d01.1', 'Q%d01.2', 'L%d01.1', 'L%d01.2')]
 	base.HV_PINS = [p % i for i in (3, 4, 5) for p in ('T%d01.5',)]  # 高圧ノードは T*01.5 -> J*02.1 のみ (高圧帰還配線なし)
 	cfg = dict(
 		pcbnew=pcbnew, out=out, cw=cw, rw=rw, rh=rh, ph=ph, rx=rx, ry=ry, py=py, h=h,
-		light_pins=['U101.1', 'C101.1', 'R101.1', 'D102.1', 'C102.1', 'C104.1', 'R110.1', 'R106.1', 'R112.1', 'C112.1', 'U102.1', 'R301.1'],
+		light_pins=['U101.1', 'C101.1', 'R101.1', 'R106.1', 'U102.4', 'U102.2', 'R301.1'],
 		usb_first=[
 			('Net-(U101-DP)', 'J101.A6', 'J101.B6'),
 			('Net-(U101-DM)', 'J101.A7', 'J101.B7'),
@@ -50,11 +50,6 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 			('Net-(U101-DM)', 'U101.3', 'J101.A7'),
 			('Net-(J101-CC1)', 'U101.4', 'J101.A5'),
 			('Net-(J101-CC2)', 'U101.5', 'J101.B5'),
-			('/P_power/PGOOD', 'U102.11', 'R109.2'),
-			('/P_power/FB', 'U102.8', 'R106.2'),
-			('/P_power/VCC_7V', 'C105.1', 'U102.2'),
-			('Net-(Q102-G)', 'U102.3', 'Q102.1'),
-			('Net-(Q102-S)', 'R104.1', 'U102.5'),
 			('/R1/HV', 'T301.5', 'J302.1'),
 		],
 		usb_keep=[
@@ -66,14 +61,10 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 			('Net-(U101-DM)', 0, [(62.75, py + 6.25), (69.25, py + 6.25)]),
 			('Net-(U101-DM)', 0, [(68.5, py + 6.25), (68.5, py + 7.25), (69.25, py + 7.25)]),
 			('/P_power/VBUS', 0, [(62.75, py + 7.25), (63.25, py + 7.25), (63.25, py + 8.25)]),
-			('/P_power/PGOOD', 0, [(34.5, py + 9.0), (36.5, py + 9.0), (36.5, py + 8.75), (37.25, py + 8.75)]),
-			('/P_power/FB', 0, [(34.5, py + 10.5), (36.0, py + 10.5), (36.0, py + 11.25), (37.0, py + 11.25)]),
 		],
 		usb_via=[
 			('Net-(J101-CC1)', 64.75, py + 5.0),
 			('Net-(J101-CC1)', 67.5, py + 8.25),
-			('/P_power/PGOOD', 37.25, py + 8.75),
-			('/P_power/FB', 37.0, py + 11.25),
 		],
 		r_gnd_y_top=15.0,
 	)
@@ -83,43 +74,24 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float]], dict[str, tuple[float, float, float]], dict[str, tuple[float, float, float]]]:
 	cw, ry, py = cfg['cw'], cfg['ry'], cfg['py']
 	p_parts: dict[str, tuple[float, float, float]] = {
-		'J101': (73.7, 6.5, 90),  # USB-C を右端に露出
-		'U101': (61.0, 6.25, 180),  # 0.25 mm グリッドに一致
+		'J101': (73.7, 6.5, 90),  # USB-C 右端露出
+		'U101': (61.0, 6.25, 180),  # HUSB238 (0.25 mm グリッド一致)
 		'C101': (63.5, 2.0, 0),
 		'F101': (59.2, 10.5, 0),
-		'SW101': (55.2, 2.2, 180),
-		'D104': (55.8, 6.5, 0),  # V+ OK LED
-		'R110': (52.4, 6.5, 0),
-		'D101': (52.4, 10.2, 0),
-		'R102': (49.7, 5.2, 90),
-		'D102': (47.4, 1.5, 0),
-		'Q103': (46.8, 4.7, 180),
-		'Q101': (44.8, 9.6, 180),
-		'R101': (43.2, 2.0, 0),
-		'C102': (43.2, 4.2, 0),
-		'C103': (39.2, 2.5, 0),
-		'C104': (39.2, 5.1, 0),
-		'R109': (39.3, 7.2, 0),
-		'R108': (39.3, 9.8, 0),
-		'C108': (39.3, 11.6, 0),
-		'L101': (32.0, 3.6, 180),
-		'U102': (33.5, 9.75, 0),
-		'R105': (28.1, 11.4, 0),
-		'C106': (24.5, 11.4, 180),
-		'C107': (28.1, 9.4, 180),
-		'C105': (24.5, 9.0, 180),
-		'Q102': (25.1, 5.6, 0),
-		'R104': (21.3, 9.6, 90),
-		'D103': (23.8, 1.8, 0),
-		'R107': (22.2, 5.5, 90),
-		'R106': (20.6, 5.5, 90),
-		'C109': (16.2, 11.5, 0),
-		'C113': (16.2, 5.0, 270),
-		'R112': (7.2, 8.6, 0),
-		'C112': (10.6, 8.6, 0),
-		'R113': (8.9, 11.2, 0),
-		'Q104': (8.7, 3.4, 180),
-		'J102': (3.0, 1.42, 0),
+		'SW101': (55.2, 2.2, 180),  # 主電源スライドスイッチ
+		'D101': (52.4, 10.2, 0),  # SMBJ24CA
+		'R101': (48.4, 4.6, 0),  # 47k/47k ゲート分圧
+		'R102': (48.4, 6.8, 0),
+		'Q101': (44.0, 3.8, 0),  # Basic AO3401A x2 並列主電源スイッチ
+		'Q102': (44.0, 9.2, 0),
+		'C103': (39.4, 6.5, 90),  # 22u 35V 入力 MLCC
+		'L101': (33.2, 6.5, 180),  # 33u 3A バラスト共用インダクタ
+		'U102': (21.2, 6.5, 0),  # XL6008E1 TO-252-5 (右タブ Pin6=SW を L101 へ対向)
+		'D103': (12.4, 3.2, 180),  # SS54 (SW -> V+)
+		'C109': (12.4, 9.6, 0),  # 22u 35V 出力 MLCC
+		'R106': (7.4, 4.2, 90),  # 68k FB 上側 (19.34 V 設定)
+		'R107': (7.4, 8.8, 90),  # 4.7k FB 下側
+		'J102': (3.0, 1.42, 0),  # 縦 5 ピン出力ヘッダ (V+,-,GND,-,V+)
 	}
 	cx = cw - 3.0
 	c_parts: dict[str, tuple[float, float, float]] = {
@@ -131,14 +103,14 @@ def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float
 		c_parts['J2%d0' % n] = (6.5, y + 12.0, 90)
 	r_parts: dict[str, tuple[float, float, float]] = {
 		'J301': (3.0, 8.6, 0),
-		'C301': (3.2, 2.8, 0),
+		'C301': (3.2, 2.8, 0),  # 1u 50V Basic 共用
 		'R302': (3.2, 22.6, 0),
 		'C303': (3.2, 25.2, 0),
 		'R301': (7.2, 2.6, 0),
 		'C302': (7.2, 5.2, 0),
-		'R306': (7.2, 7.8, 0),  # 120 度リング入力抵抗 2.2k (IN -> C309)
-		'C309': (7.2, 10.4, 0),  # 120 度リング AC 結合 100n (R306 -> P4)
-		'R305': (7.2, 13.0, 0),  # 120 度リング出力保護抵抗 1k (SW -> OUT)
+		'R306': (7.2, 7.8, 0),  # 120 度リング入力抵抗 2.2k
+		'C309': (7.2, 10.4, 0),  # 120 度リング AC 結合 100n
+		'R305': (7.2, 13.0, 0),  # 120 度リング出力保護抵抗 1k
 		'Q301': (7.4, 17.0, 0),  # 上側 N-MOS (AO3400A)
 		'Q302': (7.4, 23.0, 0),  # 下側 P-MOS (AO3401A)
 		'D301': (10.6, 3.4, 90),
@@ -150,13 +122,13 @@ def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float
 		'L301': (14.5, 16.0, 0),  # バラスト 33 uH
 		'C306': (12.2, 22.8, 0),  # 直流阻止 CR
 		'C307': (16.6, 22.8, 0),
-		'T302': (22.6, 9.2, 90),  # CM0403CG (SOP-4, 90度配置で幅 5.9mm x 高 9.7mm、T301 左隣に高密度格納)
-		'C308': (22.6, 17.5, 0),  # CCT 6.8 nF (T302 直下)
+		'T302': (22.6, 9.2, 90),  # CM0403CG (SOP-4, 二次 Pin 4 直列 CT)
+		'C308': (22.6, 17.5, 0),  # CCT 6.8 nF
 		'R303': (22.6, 20.3, 0),  # RBUR 4.7 kOhm
 		'R304': (22.6, 23.1, 0),  # RG 10 Ohm
-		'T301': (41.2, 13.7, 0),  # 主トランス (x=27.2..55.2 mm, T302 と十分な余裕 + M3 端子まで 16.0 mm)
+		'T301': (41.2, 13.7, 0),  # 主トランス
 		'J303': (74.2, 3.8, 0),  # HV GND M3
-		'J302': (74.2, 23.6, 0),  # HV M3 (T301.5 から裏面 B.Cu 直結のみ)
+		'J302': (74.2, 23.6, 0),  # HV M3 (裏面 B.Cu 直線 1 本のみ)
 	}
 	return p_parts, c_parts, r_parts
 
@@ -179,8 +151,7 @@ def silk(base: Any, cfg: dict[str, Any], board: Any, c_parts: dict[str, tuple[fl
 		text(board, 'V+ OUT G IN V+', rx + 5.2, y + 13.7, 0.55, rot=90)
 		text(board, 'GND', rx + 73.8, y + 7.6, 0.9)
 		text(board, 'HV', rx + 73.8, y + 19.2, 0.9)
-	text(board, 'P 20V', rx + 66.8, py + 11.4, 0.9)
-	text(board, 'V+ OK', rx + 55.8, py + 5.2, 0.65)
+	text(board, 'P 20V XL6008', rx + 33.2, py + 1.1, 0.8)
 	text(board, 'ON OFF', rx + 55.2, py + 0.9, 0.75)
 	text(board, 'V+ - G - V+', cx - 2.8, py + 6.5, 0.75, rot=90)
 	text(board, 'V+ - G - V+', rx + 4.7, py + 6.5, 0.55, rot=90)
@@ -232,7 +203,7 @@ def place() -> None:
 			fp.GetField('LCSC').SetVisible(False)
 		fp.Reference().SetTextSize(VECTOR2I(FromMM(0.75), FromMM(0.75)))
 		fp.Reference().SetTextThickness(FromMM(0.12))
-		if ref in ('J202', 'J302', 'J303', 'J402', 'J403', 'J502', 'J503', 'D104', 'SW101'):
+		if ref in ('J202', 'J302', 'J303', 'J402', 'J403', 'J502', 'J503', 'SW101'):
 			fp.Reference().SetVisible(False)
 		for pad in fp.Pads():
 			name = pin2net.get((ref, pad.GetNumber()))
@@ -322,7 +293,7 @@ def finish() -> None:
 		keys = {k for f in best[2] if f[0] == netname for k in f[1:]}
 		print('fanout %s: %d of %d pads' % (netname, r.fanout(netname, keys), len(keys)))
 	n = r.stitch('GND_C', (0, 0, cfg['cw'], cfg['h']))
-	n += r.stitch('GND_P', (cfg['rx'] + 4.5, cfg['py'], cfg['rx'] + cfg['rw'], cfg['h']), pitch=0.75)
+	n += r.stitch('GND_P', (cfg['rx'] + 4.5, cfg['py'], cfg['rx'] + cfg['rw'], cfg['h']), pitch=1.5)
 	n += r.stitch('/R1/GND', (cfg['rx'], 0, cfg['rx'] + 26.5, cfg['rh']), pitch=3.0)
 	print('stitching vias:', n)
 	r.write()
