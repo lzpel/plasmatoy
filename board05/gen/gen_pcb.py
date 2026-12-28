@@ -42,7 +42,7 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 	base.HV_PINS = [p % i for i in (3, 4, 5) for p in ('T%d01.5', 'C%d13.2', 'C%d14.2')]  # 高圧帰還直列ノードへ 2.5 mm 規則を適用
 	cfg = dict(
 		pcbnew=pcbnew, out=out, cw=cw, rw=rw, rh=rh, ph=ph, rx=rx, ry=ry, py=py, h=h,
-		light_pins=['U101.1', 'C101.1', 'R101.1', 'D102.1', 'C102.1', 'C104.1', 'R110.1', 'R106.1', 'R112.1', 'C112.1', 'U102.1', 'R301.1', 'R401.1'],
+		light_pins=['U101.1', 'C101.1', 'R101.1', 'D102.1', 'C102.1', 'C104.1', 'R110.1', 'R106.1', 'R112.1', 'C112.1', 'U102.1', 'R301.1'],
 		usb_first=[
 			('Net-(U101-DP)', 'J101.A6', 'J101.B6'),
 			('Net-(U101-DM)', 'J101.A7', 'J101.B7'),
@@ -55,9 +55,6 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 			('Net-(C313-Pad2)', 'C313.2', 'C314.1'),
 			('/R1/HV', 'T301.5', 'J302.1'),
 			('/R1/HV', 'T301.5', 'C313.1'),
-			('Net-(C413-Pad2)', 'C413.2', 'C414.1'),
-			('/R2/HV', 'T401.5', 'C413.1'),
-			('/R2/HV', 'C413.1', 'J402.1'),
 		],
 		usb_keep=[
 			('Net-(J101-CC2)', 0, [(62.75, py + 5.25), (63.5, py + 5.25), (63.5, py + 3.75), (67.75, py + 3.75), (67.75, py + 4.75), (69.25, py + 4.75)]),
@@ -83,7 +80,7 @@ def load_base() -> tuple[Any, dict[str, Any]]:
 	return base, cfg
 
 
-def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float]], dict[str, tuple[float, float, float]], dict[str, tuple[float, float, float]], dict[str, tuple[float, float, float]]]:
+def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float]], dict[str, tuple[float, float, float]], dict[str, tuple[float, float, float]]]:
 	cw, ry, py = cfg['cw'], cfg['ry'], cfg['py']
 	p_parts: dict[str, tuple[float, float, float]] = {
 		'J101': (73.7, 6.5, 90),  # USB-C を右端に露出
@@ -153,20 +150,14 @@ def placements(cfg: dict[str, Any]) -> tuple[dict[str, tuple[float, float, float
 		'C306': (25.4, 2.6, 0),
 		'C307': (25.4, 5.6, 0),
 		'L301': (25.8, 12.2, 0),
-		'T301': (44.4, 13.7, 0),  # IC・MON 廃止でトランス右側は高圧帰還 1 列のみの広大な絶縁領域
-		'C313': (63.5, 20.2, 90),  # C313.1(HV, y=22.2) を T301.5(y=22.2) と水平一致させ C313.2 離間 >3mm を確保
-		'C314': (63.5, 13.4, 90),
-		'C315': (63.5, 6.6, 90),
+		'T301': (52.8, 13.7, 0),  # 全 3 枚ともトランスを右寄せし、左側に横置き C13-C15 を詰めて配置
+		'C313': (35.2, 22.2, 180),  # 横置きジグザグ直列 (右パッド=HV, 左パッド=N1, 上下 2.7mm 離間)
+		'C314': (35.2, 17.2, 0),  # 左パッド=N1, 右パッド=N2
+		'C315': (35.2, 12.2, 180),  # 右パッド=N2, 左パッド=FB_A (低圧側へ最短接続)
 		'J303': (74.2, 3.8, 0),  # HV GND M3
 		'J302': (74.2, 23.6, 0),  # HV M3 (J303 と 13.8 mm 銅間離間)
 	}
-	r1_override: dict[str, tuple[float, float, float]] = {
-		'T301': (54.4, 13.7, 0),  # R1 のみトランスを右寄せし、左側に C313-315 を実験配置
-		'C313': (35.5, 20.2, 90),  # C313.1(HV, y=22.275) を T301.5(y=22.2) と水平一致させ C313.2 離間 >3mm を確保
-		'C314': (35.5, 13.4, 90),
-		'C315': (35.5, 6.6, 90),
-	}
-	return p_parts, c_parts, r_parts, r1_override
+	return p_parts, c_parts, r_parts
 
 
 def silk(base: Any, cfg: dict[str, Any], board: Any, c_parts: dict[str, tuple[float, float, float]]) -> None:
@@ -195,7 +186,7 @@ def place() -> None:
 	base, cfg = load_base()
 	pcbnew = cfg['pcbnew']
 	from pcbnew import FromMM, VECTOR2I
-	p_parts, c_parts, r_parts, r1_override = placements(cfg)
+	p_parts, c_parts, r_parts = placements(cfg)
 	comps, nets = base.read_netlist()
 	base.update_project(nets)
 	base.write_mousebite()
@@ -215,9 +206,6 @@ def place() -> None:
 			return cfg['rx'] + x, cfg['py'] + y, r
 		if ref in c_parts:
 			return c_parts[ref]
-		if ref in r1_override:
-			x, y, r = r1_override[ref]
-			return cfg['rx'] + x, cfg['ry'][0] + y, r
 		m = re.match(r'([A-Z]+)(\d+)$', ref)
 		assert m is not None, ref
 		kind, num = m.groups()
@@ -242,6 +230,8 @@ def place() -> None:
 		fp.Reference().SetTextThickness(FromMM(0.12))
 		if ref in ('J302', 'J303', 'J402', 'J403', 'J502', 'J503', 'D104', 'SW101'):
 			fp.Reference().SetVisible(False)
+		if ref in ('C315', 'C415', 'C515'):  # rot=180 のリファレンスが下の C314 と重ならないよう上側へ配置
+			fp.Reference().SetPosition(base.P(x, y - 2.0))
 		for pad in fp.Pads():
 			name = pin2net.get((ref, pad.GetNumber()))
 			if name:
@@ -258,60 +248,49 @@ def place() -> None:
 def route_hv_bottom(base: Any, cfg: dict[str, Any], board: Any) -> None:
 	pcbnew = cfg['pcbnew']
 	from pcbnew import FromMM, ToMM
-	byname = board.GetNetsByName()
+	net = board.GetNetsByName()['/R1/HV']
 	pads = {
 		(fp.GetReference(), p.GetNumber()): p.GetPosition()
 		for fp in board.GetFootprints()
-		if fp.GetReference() in ('C313', 'T301', 'J302', 'C413', 'T401', 'J402')
+		if fp.GetReference() in ('C313', 'T301', 'J302')
 		for p in fp.Pads()
 	}
-	for net_name, c_ref, t_ref, j_ref, vx_local in (
-		('/R1/HV', 'C313', 'T301', 'J302', 37.5),  # T301 外側で裏面へ落とし高圧を全線 B.Cu 化
-		('/R2/HV', 'C413', 'T401', 'J402', 65.5),  # R2 (R3 へ複製) も高圧を全線 B.Cu 化してトランスと 1.6mm FR-4 絶縁
-	):
-		net = byname[net_name]
-		for t in list(board.GetTracks()):
-			if t.GetNetname() == net_name:
-				board.Remove(t)
-		p_c, p_t, p_j = pads[(c_ref, '1')], pads[(t_ref, '5')], pads[(j_ref, '1')]
-		vx = base.P(cfg['rx'] + vx_local, ToMM(p_c.y) - base.OY)
-		via = pcbnew.PCB_VIA(board)
-		via.SetPosition(vx)
-		via.SetWidth(FromMM(0.6))
-		via.SetDrill(FromMM(0.3))
-		via.SetNet(net)
-		board.Add(via)
-		pairs = ((pcbnew.F_Cu, p_c, vx), (pcbnew.B_Cu, vx, p_t), (pcbnew.B_Cu, p_t, p_j)) if c_ref == 'C313' else ((pcbnew.F_Cu, p_c, vx), (pcbnew.B_Cu, p_t, vx), (pcbnew.B_Cu, vx, p_j))
-		for layer, a, b in pairs:
-			seg = pcbnew.PCB_TRACK(board)
-			seg.SetLayer(layer)
-			seg.SetStart(a)
-			seg.SetEnd(b)
-			seg.SetWidth(FromMM(0.5))
-			seg.SetNet(net)
-			board.Add(seg)
+	for t in list(board.GetTracks()):
+		if t.GetNetname() == '/R1/HV':
+			board.Remove(t)
+	p_c, p_t, p_j = pads[('C313', '1')], pads[('T301', '5')], pads[('J302', '1')]
+	vx = base.P(ToMM(p_c.x) - base.OX, 24.6)  # C313.1 真下で裏面へ落とし T301 コア直下を 1.6mm FR-4 で完全絶縁
+	via = pcbnew.PCB_VIA(board)
+	via.SetPosition(vx)
+	via.SetWidth(FromMM(0.6))
+	via.SetDrill(FromMM(0.3))
+	via.SetNet(net)
+	board.Add(via)
+	for layer, a, b in ((pcbnew.F_Cu, p_c, vx), (pcbnew.B_Cu, vx, p_t), (pcbnew.B_Cu, p_t, p_j)):
+		seg = pcbnew.PCB_TRACK(board)
+		seg.SetLayer(layer)
+		seg.SetStart(a)
+		seg.SetEnd(b)
+		seg.SetWidth(FromMM(0.5))
+		seg.SetNet(net)
+		board.Add(seg)
 
 
-def copy_2_to_3(base: Any, cfg: dict[str, Any], board: Any) -> None:
+def copy_1_to_23(base: Any, cfg: dict[str, Any], board: Any) -> None:
 	pcbnew = cfg['pcbnew']
 	from pcbnew import FromMM, ToMM, VECTOR2I
 	byname = board.GetNetsByName()
-	y2 = cfg['ry'][1]
-	dy = cfg['ry'][2] - y2
-	src = [
-		t for t in board.GetTracks()
-		if ToMM(t.GetStart().x) - base.OX > cfg['rx'] - 0.1
-		and y2 - 0.1 < ToMM(t.GetStart().y) - base.OY < y2 + cfg['rh'] + 0.1
-	]
-	for t in src:
-		c = t.Duplicate()
-		c.Move(VECTOR2I(0, FromMM(dy)))
-		new = t.GetNetname().replace('/R2/', '/R3/')
-		new = re.sub(r'([A-Z]+)4(\d\d)\b', lambda m: '%s5%s' % (m.group(1), m.group(2)), new)
-		assert byname.has_key(new), new
-		c.SetNet(byname[new])
-		board.Add(c)
-	print('copied %d track items from R2 to R3' % len(src))
+	src = [t for t in board.GetTracks() if ToMM(t.GetStart().x) - base.OX > cfg['rx'] - 0.1 and ToMM(t.GetStart().y) - base.OY < cfg['rh'] + 0.1]
+	for i in (1, 2):
+		for t in src:
+			c = t.Duplicate()
+			c.Move(VECTOR2I(0, FromMM(cfg['ry'][i])))
+			new = t.GetNetname().replace('/R1/', '/R%d/' % (i + 1))
+			new = re.sub(r'([A-Z]+)3(\d\d)\b', lambda m: '%s%d%s' % (m.group(1), i + 3, m.group(2)), new)
+			assert byname.has_key(new), new
+			c.SetNet(byname[new])
+			board.Add(c)
+	print('copied %d track items from R1 to R2 and R3' % len(src))
 
 
 def finish() -> None:
@@ -321,7 +300,7 @@ def finish() -> None:
 	board = pcbnew.LoadBoard(base.PCB)
 	assert not list(board.GetTracks()) and not list(board.Zones()), 'run place first'
 	classes = {p['pattern']: p['netclass'] for p in json.load(open(base.PRO, encoding='utf-8'))['net_settings']['netclass_patterns']}
-	skip = lambda name: '/R3/' in name or re.search(r'-\([A-Z]+5\d\d-', name) is not None
+	skip = lambda name: '/R2/' in name or '/R3/' in name or re.search(r'-\([A-Z]+[45]\d\d-', name) is not None
 	is_gnd = lambda name: name.startswith('GND') or name.endswith('/GND')
 	first, best = set(cfg['usb_first']), None
 	for attempt in range(int(os.environ.get('ROUTE_ATTEMPTS', '14'))):
@@ -343,7 +322,7 @@ def finish() -> None:
 			best = (r, hard, failed)
 		if not failed:
 			break
-		first |= set(hard)
+		first = (first | set(hard)) if attempt % 2 == 0 else set(cfg['usb_first'])  # 偶数回で失敗ネットを優先、奇数回でリセットして局所最適を回避
 	assert best is not None
 	r = best[0]
 	for netname in sorted({f[0] for f in best[2] if is_gnd(f[0])}):
@@ -351,17 +330,16 @@ def finish() -> None:
 		print('fanout %s: %d of %d pads' % (netname, r.fanout(netname, keys), len(keys)))
 	n = r.stitch('GND_C', (0, 0, cfg['cw'], cfg['h']))
 	n += r.stitch('GND_P', (cfg['rx'] + 2.0, cfg['py'], cfg['rx'] + cfg['rw'], cfg['h']), pitch=0.75)
-	n += r.stitch('/R1/GND', (cfg['rx'], 0, cfg['rx'] + 30.0, cfg['rh']), pitch=3.0)
-	n += r.stitch('/R2/GND', (cfg['rx'], cfg['ry'][1], cfg['rx'] + 30.0, cfg['ry'][1] + cfg['rh']), pitch=3.0)
+	n += r.stitch('/R1/GND', (cfg['rx'], 0, cfg['rx'] + 29.5, cfg['rh']), pitch=3.0)
 	print('stitching vias:', n)
 	r.write()
-	route_hv_bottom(base, cfg, board)  # R1/R2 (および複製先 R3) の全高圧配線を裏面 (B.Cu) 統一して FR-4 (1.6mm) 絶縁を確保
-	copy_2_to_3(base, cfg, board)
+	route_hv_bottom(base, cfg, board)  # R1 (および複製先 R2/R3) の全高圧配線を裏面 (B.Cu) 統一して FR-4 (1.6mm) 絶縁を確保
+	copy_1_to_23(base, cfg, board)
 	both = (pcbnew.F_Cu, pcbnew.B_Cu)
 	m = 0.4
 	base.zone(board, 'GND_C', m, m, cfg['cw'] - m, cfg['h'] - m, both)
 	base.zone(board, 'GND_P', cfg['rx'] + 2.0, cfg['py'] + m, cfg['rx'] + cfg['rw'] - m, cfg['h'] - m, both)  # J102 左側の孤立ベタ片を回避
-	for i, y in enumerate(cfg['ry'], 1):  # R1 は C313-315 上側を通るコの字 GND ベタ、R2/R3 は L 字 GND ベタで高圧隔離
+	for i, y in enumerate(cfg['ry'], 1):  # 横置き C13-C15 上側 (y<=8.0) を通るコの字 GND ベタで全高圧領域を >2.8mm 隔離
 		z = pcbnew.ZONE(board)
 		ls = pcbnew.LSET()
 		for layer in both:
@@ -370,26 +348,16 @@ def finish() -> None:
 		z.SetNet(board.GetNetsByName()['/R%d/GND' % i])
 		ol = z.Outline()
 		ol.NewOutline()
-		if i == 1:
-			pts = [
-				(cfg['rx'] + m, y + m),
-				(cfg['rx'] + 66.5, y + m),
-				(cfg['rx'] + 66.5, y + cfg['r_gnd_y_top']),
-				(cfg['rx'] + 41.0, y + cfg['r_gnd_y_top']),
-				(cfg['rx'] + 41.0, y + 3.2),
-				(cfg['rx'] + 30.0, y + 3.2),
-				(cfg['rx'] + 30.0, y + cfg['rh'] - m),
-				(cfg['rx'] + m, y + cfg['rh'] - m),
-			]
-		else:
-			pts = [
-				(cfg['rx'] + m, y + m),
-				(cfg['rx'] + cfg['r_gnd_x'], y + m),
-				(cfg['rx'] + cfg['r_gnd_x'], y + cfg['r_gnd_y_top']),
-				(cfg['rx'] + 30.5, y + cfg['r_gnd_y_top']),
-				(cfg['rx'] + 30.5, y + cfg['rh'] - m),
-				(cfg['rx'] + m, y + cfg['rh'] - m),
-			]
+		pts = [
+			(cfg['rx'] + m, y + m),
+			(cfg['rx'] + 65.5, y + m),
+			(cfg['rx'] + 65.5, y + cfg['r_gnd_y_top']),
+			(cfg['rx'] + 41.2, y + cfg['r_gnd_y_top']),
+			(cfg['rx'] + 41.2, y + 8.0),
+			(cfg['rx'] + 29.5, y + 8.0),
+			(cfg['rx'] + 29.5, y + cfg['rh'] - m),
+			(cfg['rx'] + m, y + cfg['rh'] - m),
+		]
 		for zx, zy in pts:
 			ol.Append(pcbnew.FromMM(base.OX + zx), pcbnew.FromMM(base.OY + zy))
 		z.SetMinThickness(pcbnew.FromMM(0.25))
