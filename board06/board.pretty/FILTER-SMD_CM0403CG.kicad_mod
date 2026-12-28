@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "9.0")
 	(layer "F.Cu")
-	(descr "Mentech CM0403CG SOP-4 common mode choke 4.7mH 800V (LCSC C134920, body 7.0x5.9mm, pad span 9.7mm)")
+	(descr "Mentech CM0403CG SOP-4 common mode choke 4.7mH 800V (LCSC C134920)")
 	(property "Reference" "REF**"
 		(at 0 0 0)
 		(layer "F.SilkS")

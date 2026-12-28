@@ -7,10 +7,10 @@
 	(title_block
 		(title "plasmatoy board06 1/2/3: 二次 Pin 4 直列 CT 自励共振 + 120度リング同期 (25点/枚)")
 		(date "2026-12-28")
-		(rev "6.1")
+		(rev "6.2")
 		(comment 1 "board05 の高圧コンデンサ 3 個 + 2 次 RC を廃止し、二次 GND 側 (Pin 4) 直列 CM0403CG (4.7mH 1:1) で高速帰還")
 		(comment 2 "BZT52C5V1 x2 でコア V*us 余裕と |Vgs|<8V を両立。高容量負荷 Ce=40pF 効率 66.5% -> 75.9% (+9.4pt)")
-		(comment 3 "SW -> R5(1k) -> OUT、IN -> R6(2.2k) + C9(100n) -> P4 (180度反転) の 3 点追加で 120度 3 相リング同期を復活")
+		(comment 3 "C1 を 1u 50V (C6/C7 と共用) へ統一。SW->R5->OUT, IN->R6+C9->P4 で 120度 3 相リング同期を復活")
 	)
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x01"
@@ -4290,8 +4290,8 @@
 				)
 			)
 		)
-		(property "Value" "10u 50V"
-			(at 72.3138 50.927 0)
+		(property "Value" "1u 50V"
+			(at 71.7804 50.927 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4325,7 +4325,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C440198"
+		(property "LCSC" "C28323"
 			(at 66.04 49.53 0)
 			(effects
 				(font

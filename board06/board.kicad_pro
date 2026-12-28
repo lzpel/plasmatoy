@@ -354,10 +354,6 @@
       },
       {
         "netclass": "Power",
-        "pattern": "/P_power/V_BOOST"
-      },
-      {
-        "netclass": "Power",
         "pattern": "/P_power/V+"
       },
       {
