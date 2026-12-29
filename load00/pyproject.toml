@@ -1,0 +1,18 @@
+[project]
+name = "load00"
+version = "0.1.0"
+description = "plasmatoy load00: SPICE models of the gas discharge load (ball and parallel plates)"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.5.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = ["."]
+addopts = "--tb=short"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
