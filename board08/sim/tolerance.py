@@ -15,7 +15,8 @@ def main() -> None:
 	root = Path(__file__).parent.parent
 	sys.path[:0] = [str(root), str(root / 'test')]  # pytest と同じ読み込み方にして、test/ のテスト関数をそのまま呼ぶ
 	res = importlib.import_module('design.resonance80')
-	single = one_at_a_time(res, 0.10, ['lsec', 'lpri', 'rsec', 'rpri', 'cw', 'cps', 'tand_w', 'cs', 'chv', 'chvs', 'cnode', 'lct', 'rct', 'cctw', 'rctcore', 'rbur', 'cgac', 'cbp', 'rb', 'bv_z', 'cin'])
+	single = one_at_a_time(res, 0.10, ['ald', 'alh', 'rsec', 'rpri', 'cw', 'cps', 'tand_w', 'cs', 'chv', 'chvs', 'cnode', 'lct', 'rct', 'cctw', 'rctcore', 'rbur', 'cgac', 'cbp', 'rb', 'bv_z', 'cin'])
+	# ald, alh はトランス 1 個のインダクタンスの個体差。コアで決まり巻数比は変わらないので、一次と二次を同じ比率で動かす。昇圧に使う個体と高圧インダクタに使う個体を別々に振る
 	single += [('k=0.90', dict(k=0.90)), ('k=0.98', dict(k=0.98)), ('tmis=+0.10', dict(tmis=0.10)), ('tmis=-0.10', dict(tmis=-0.10))]  # 結合係数は 1 を超えられないので範囲で振る。tmis は並列にする昇圧 2 個の個体差
 	rows = run(res, [('公称', {})] + single, resonance_checks(), 0)
 	worst = sorted({r['case'].split('*')[0] for r in rows if '*' in r['case']}, key=lambda p: -max(shift(rows, f'{p}*{s:.2f}') for s in (0.9, 1.1)))[:5]  # 点灯中の電力か消灯時の電圧を最も動かす 5 部品

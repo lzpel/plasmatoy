@@ -5,7 +5,9 @@ from design import loss
 
 def build(
 	*,
-	nf: int = 3,  # 高圧側の共振インダクタとして直列に入れる XRER14.5-S251017 (C52766630) の個数。一次は開放
+	nd: int = 2,  # 昇圧として並列にする XRER14.5-S251017 (C52766630) の個数
+	mpar: int = 2,  # 主 FET を各側で並列にする個数。AO3400A x2 と AO3401A x2。導通損が減り、ゲート容量が増えるぶん切り替えが遅れる
+	nf: int = 3,  # 高圧側の共振インダクタとして直列に入れる XRER14.5-S251017 の個数。一次は開放
 	lsec: float = 3.0e-3,  # XRER14.5 の二次 N1 (pin 5-1)。承認図 3.0 mH +-10%
 	lpri: float = 8.8e-6,  # XRER14.5 の一次 N2 (pin 10-6)。承認図 8.8 uH +-15%
 	k: float = 0.95,  # 推定。承認図に漏れインダクタンスの記載なし
@@ -14,10 +16,12 @@ def build(
 	cw: float = 5e-12,  # 推定。二次 (0.12 mm、約 190 回、約 12 層) の自己容量
 	cps: float = 45e-12,  # 推定。二次の最外層と一次の間の容量 (層間テープなし)
 	tand_w: float = 0.02,  # 仮定。エナメル・ワニス・FR-4 の誘電正接
+	ald: float = 1.0,  # 昇圧に使う個体のインダクタンス係数 (コアのギャップの個体差)。一次と二次に同じだけ効く
+	alh: float = 1.0,  # 高圧インダクタに使う個体のインダクタンス係数
 	tmis: float = 0.0,  # 並列にする昇圧 2 個のインダクタンスの個体差。1 個目を (1 + tmis) 倍、2 個目を (1 - tmis) 倍にする
-	cs: float = 147e-9,  # C0G 100 nF (C170182) + 47 nF (C5451690) 並列。電源レールへクランプする直列コンデンサ
+	cs: float = 143e-9,  # C0G 100 nF (C170182) + 33 nF (C2443230) + 10 nF (C326648) 並列。電源レールへクランプする直列コンデンサ
 	tand_c0g: float = 1e-3,  # C0G の規格上限 0.1%
-	chv: float = 10e-12 / 3,  # C0G 10 pF 3 kV (C915821) を 3 個直列。消灯時の共振周波数を電極の容量によらず下げる
+	chv: float = 22e-12 / 3,  # C0G 22 pF 3 kV (C2915723) を 3 個直列。二次電流を増やして、プラズマを保つのに要る電圧を下げる。消灯時の共振周波数も電極の容量によらず下がる
 	chvs: float = 1e-12,  # 推定。高圧端のパターンの浮遊容量
 	cnode: float = 0.5e-12,  # 推定。高圧鎖の途中の節点の浮遊容量
 	lct: float = 785e-6,  # PE-68386NLT (C581397) 1:1。一次インダクタンスの下限
@@ -61,8 +65,8 @@ def build(
 		f'RCBP2 b2 gp {loss.esr(cbp, tand_x7r, f0)}',
 		'DZ1 vg z1 DZ',
 		'DZ2 sw z1 DZ',
-		'M1 vp gn sw sw NMOS',
-		'M2 com gp sw sw PMOS',
+		*[f'M1{c} vp gn sw sw NMOS' for c in ['', 'B', 'C', 'D'][:mpar]],
+		*[f'M2{c} com gp sw sw PMOS' for c in ['', 'B', 'C', 'D'][:mpar]],
 		f'CS x xs {cs}',  # 一次の電流で 0 V と電源電圧の間を往復し、両端でクランプされる。1 周期に運ぶ電荷が決まるので入力電力が cs V^2 f に抑えられる
 		f'RCS xs com {loss.esr(cs, tand_c0g, f0)}',
 		'DC1 x vp DSK',
@@ -79,18 +83,18 @@ def build(
 		f'CGAC ct2r ga {cgac}',
 		f'RCGAC ga vg {loss.esr(cgac, tand_x7r, f0)}',
 	]
-	for i in range(1, 3 + nf):
-		a, b = ('t0', 's2') if i <= 2 else (f's{i - 1}', 'hv' if i == 2 + nf else f's{i}')  # 1, 2 個目が昇圧で二次を並列にする。最外層 (一次に面する側) が接地側。3 個目から上は一次を開放した共振インダクタ
-		m = {1: 1 + tmis, 2: 1 - tmis}.get(i, 1.0)
+	for i in range(1, nd + nf + 1):
+		a, b = ('t0', f's{nd}') if i <= nd else (f's{i - 1}', 'hv' if i == nd + nf else f's{i}')  # 1, 2 個目が昇圧で二次を並列にする。最外層 (一次に面する側) が接地側。3 個目から上は一次を開放した共振インダクタ
+		m = ald * {1: 1 + tmis, 2: 1 - tmis}.get(i, 1.0) if i <= nd else alh
 		net += loss.winding(f'S{i}', a, b, lsec * m, rsec, sx, srx)
 		net.append(loss.core_branch(f'CL{i}', f'S{i}b', b, f0, n_ae, ve, temp))
 		net += [f'CW{i} {a} {b} {cw}', f'RCW{i} {a} {b} {loss.rpar(cw, tand_w, f0)}']
-		if i <= 2:
+		if i <= nd:
 			net += loss.winding(f'P{i}', 'sw', 'x', lpri * m, rpri, px, prx)
 			net.append(f'KT{i} LP{i} LS{i} {k}')
 			net += [f'CPS{i} t0 x {cps}', f'RCPS{i} t0 x {loss.rpar(cps, tand_w, f0)}']
-		if i >= 2:
-			cn = chvs if i == 2 + nf else cnode
+		if i >= nd:
+			cn = chvs if i == nd + nf else cnode
 			net += [f'CN{i} {b} com {cn}', f'RCN{i} {b} com {loss.rpar(cn, tand_w, f0)}']
 	net += [f'CHV hv hx {chv}', f'RCHV hx com {loss.esr(chv, tand_c0g, f0)}', '.ends']
 	return '\n'.join(net) + '\n'
