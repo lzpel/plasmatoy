@@ -1,0 +1,4 @@
+(version 1)
+(rule "HV to low voltage"
+	(condition "A.NetClass == 'HV' && B.NetClass != 'HV' && B.NetClass != 'MV'")
+	(constraint clearance (min 2.5mm)))

@@ -1,0 +1,18 @@
+[project]
+name = "board08"
+version = "0.1.0"
+description = "plasmatoy board08: series-resonant self-oscillating circuit with honest loss models (tan delta, core loss, AC resistance) and spec tests"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.5.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = [".", "test"]
+addopts = "--tb=short"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
