@@ -25,7 +25,7 @@ def main() -> None:
 	out.mkdir(exist_ok=True)
 	(out / 'check.json').write_text(json.dumps(dict(rows=rows, bad=bad), ensure_ascii=False, indent=1), encoding='utf-8')
 	for r in rows:
-		print(f"{r['case']}: {r['v']:.0f} Vrms {r['f'] / 1e3:.0f} kHz 出力 {r['pout']:.2f} W 入力 {r['pin']:.2f} W / B {r['b']:.3f} T / 高圧インダクタ {r['i_ind']:.3f} A / L101 {r['i_ls']:.1f} A / FET {r['i_fet']:.2f} Arms {r['loss'].get('FET', 0):.2f} W / 高圧 {r['hv_peak']:.0f} V")
+		print(f"{r['case']}: {r['v']:.0f} Vrms {r['f'] / 1e3:.0f} kHz 出力 {r['pout']:.2f} W 入力 {r['pin']:.2f} W / B {r['b']:.3f} T / 高圧インダクタ {r['i_ind']:.3f} A / L301 {r['i_ls']:.1f} A / FET {r['i_fet']:.2f} Arms {r['loss'].get('FET', 0):.2f} W / 高圧 {r['hv_peak']:.0f} V")
 	lit = rows[0]
 	print(f"点灯 {res.units()} 枚: 出力 {lit['pout'] * res.units():.2f} W、入力 {lit['pin'] * res.units():.2f} W、効率 {lit['pout'] / lit['pin'] * 100:.2f}%、損失の積算と入出力差のずれ {lit['closure']:+.3f} W")
 	print('点灯中の損失 [W]: ' + '、'.join(f'{k} {v:.3f}' for k, v in sorted(lit['loss'].items(), key=lambda kv: -kv[1])))
@@ -89,7 +89,7 @@ wrdata {tag}.dat {' '.join(vecs)}
 	hv = d['v:hv'][h]
 	up = np.where((hv[:-1] < 0) & (hv[1:] >= 0))[0]
 	i_fet = max(float(np.sqrt(np.mean(d['i:' + m][w] ** 2))) for m in ('M1', 'M2'))
-	stress = {'C101-C102': (peak(v('x', 'xs')[w]), 50), 'C103-C104': (peak(v('vp', 'xi')[w]), 50), 'C201-C203 各': (peak(v('hv', 'hx')[w]) / 3, 2000), 'C204': (peak(v('hs', 'dvx')[w]), 50), 'Q101': (peak(v('vp', 'sw')[w]), 30), 'Q102': (peak(d['v:sw'][w]), 30), 'T1 二次': (peak(v('h0', 't0')[w]), 1000), 'L201 1 個': (peak(v('h0', 'h1')[w]), 0)}
+	stress = {'C305-C306': (peak(v('x', 'xs')[w]), 50), 'C301-C302': (peak(v('vp', 'xi')[w]), 50), 'C314-C316 各': (peak(v('hv', 'hx')[w]) / 3, 2000), 'C317': (peak(v('hs', 'dvx')[w]), 50), 'Q301': (peak(v('vp', 'sw')[w]), 30), 'Q302': (peak(d['v:sw'][w]), 30), 'T1 二次': (peak(v('h0', 't0')[w]), 1000), 'L303 1 個': (peak(v('h0', 'h1')[w]), 0)}
 	return dict(
 		case=case, lit=thick < 1, v=float(np.std(hv)), f=float((len(up) - 1) / (d['time'][h][up[-1]] - d['time'][h][up[0]])) if len(up) > 1 else 0.0, pout=pout, pin=pin,
 		loss={k: round(x, 4) for k, x in loss.items()}, closure=round(pw - sum(loss.values()), 4),
@@ -127,7 +127,7 @@ def group(name: str) -> str:  # 素子名から損失の分類
 	if n in ('RS1', 'RS1X', 'RP1', 'RP1X'): return 'T1 巻線 (交流抵抗込み)'
 	if n == 'BCL1': return 'T1 鉄損'
 	if n in ('RCW1', 'RCPS1') or re.fullmatch(r'RCN\d+', n): return '巻線容量・浮遊容量の誘電損'
-	if n in ('RLS', 'RLSX'): return 'L101'
+	if n in ('RLS', 'RLSX'): return 'L301'
 	if n in ('M1', 'M2'): return 'FET'
 	if n in ('BBI', 'BBO'): return '5 V 降圧電源'
 	if n.startswith('RC') and not n.startswith('R_'): return 'コンデンサの誘電損'
@@ -143,7 +143,7 @@ def judge(r: dict, units: int) -> list[str]:  # 合否。点灯中は resonance7
 		bad += [f"損失の積算が入出力差と {r['closure']:+.2f} W ずれる"] * (abs(r['closure']) > 0.03 * r['pin'])
 	else:
 		bad += [f"消灯電圧 {r['v']:.0f} Vrms < 2000"] * (r['v'] < 2000)
-	bad += [f"T1 磁束密度 {r['b']:.3f} T >= 0.3"] * (r['b'] >= 0.3) + [f"高圧インダクタ電流 {r['i_ind']:.3f} A > 定格 0.34"] * (r['i_ind'] > 0.34) + [f"L101 電流 {r['i_ls']:.1f} A > 飽和 18"] * (r['i_ls'] > 18)
+	bad += [f"T1 磁束密度 {r['b']:.3f} T >= 0.3"] * (r['b'] >= 0.3) + [f"高圧インダクタ電流 {r['i_ind']:.3f} A > 定格 0.34"] * (r['i_ind'] > 0.34) + [f"L301 電流 {r['i_ls']:.1f} A > 飽和 18"] * (r['i_ls'] > 18)
 	return bad
 
 

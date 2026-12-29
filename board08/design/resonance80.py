@@ -22,7 +22,7 @@ def build(
 	tand_w: float = 0.02,  # 推定。ポリウレタン被膜 + PET テープ + ワニスの誘電正接
 	ae: float = 58e-6,  # EFD25 の実効断面積
 	ve: float = 3.3e-6,  # EFD25 の実効体積
-	nind: int = 11,  # L201-L211: XRAL0510-471K (C5289239) を直列
+	nind: int = 11,  # L303-L313: XRAL0510-471K (C5289239) を直列
 	lind: float = 470e-6,
 	alh: float = 1.0,  # 高圧インダクタの個体差 (K 品 +-10%)
 	rind: float = 1.22,  # 仕様書の直流抵抗上限
@@ -32,24 +32,24 @@ def build(
 	srf: float = 1.9e6,  # 仕様書の自己共振周波数下限
 	cnode: float = 0.3e-12,  # 推定。インダクタ 1 個ぶんのランドと対地の浮遊容量
 	chvs: float = 1e-12,  # 推定。高圧端子まわりの浮遊容量
-	chv: float = 22e-12 / 3,  # C201-C203: 22 pF 2 kV C0G 1206 (C577126) を 3 直列
-	cdv: float = 22e-9,  # C204: 高圧検出の分圧下側 22 nF C0G
-	rbs: float = 22e3,  # R204: 分圧点の放電
-	rv1: float = 33e3,  # R205: 過電圧しきい値 5 V x 22k / 55k = 2.0 V (高圧端子の尖頭 約 3.4 kV)
+	chv: float = 22e-12 / 3,  # C314-C316: 22 pF 2 kV C0G 1206 (C577126) を 3 直列
+	cdv: float = 22e-9,  # C317: 高圧検出の分圧下側 22 nF C0G
+	rbs: float = 22e3,  # R313: 分圧点の放電
+	rv1: float = 33e3,  # R314 (下側 R315): 過電圧しきい値 5 V x 22k / 55k = 2.0 V (高圧端子の尖頭 約 3.4 kV)
 	rv2: float = 22e3,
-	ls: float = 1.5e-6,  # L101: 1.5 uH 9.5 A 成形インダクタ (C207837)
+	ls: float = 1.5e-6,  # L301: 1.5 uH 9.5 A 成形インダクタ (C207837)
 	rls: float = 0.0105,  # 仕様書の直流抵抗
 	qls: float = 60.0,  # 推定。動作周波数での Q。交流損失のデータなし
-	cs: float = 200e-9,  # C101, C102: 100 nF 50 V C0G 1206 (C170182) を 2 並列
-	cin: float = 2 * 4.7e-6 * 0.6,  # C103, C104: 4.7 uF 50 V X7R。20 V バイアスで 6 割
+	cs: float = 200e-9,  # C305, C306: 100 nF 50 V C0G 1206 (C170182) を 2 並列
+	cin: float = 2 * 4.7e-6 * 0.6,  # C301, C302: 4.7 uF 50 V X7R。20 V バイアスで 6 割。降圧 IC の脇の C323 (同じ 4.7 uF) は数えない
 	tand_c0g: float = 1e-3,  # C0G の規格上限
 	tand_x7r: float = 0.025,  # X7R の規格上限
-	rsn: float = 3.3,  # R301: 二次の接地側で共振電流を電圧にする
-	cc: float = 330e-12,  # C301: R303 と組んで位相を進める (C0G)
-	rl: float = 4.7e3,  # R303: 大きくすると進みが減り、点灯中の電力が増える
-	rser: float = 1e3,  # R302
-	rh: float = 1.5e6,  # R304: 比較器の正帰還 (ヒステリシス 約 19 mV)
-	rf: float = 100e3,  # R305: C302 と組んで信号がない時に比較器を自走させる (起動)
+	rsn: float = 3.3,  # R305: 二次の接地側で共振電流を電圧にする
+	cc: float = 330e-12,  # C309: R306 と組んで位相を進める (C0G)
+	rl: float = 4.7e3,  # R306: 大きくすると進みが減り、点灯中の電力が増える
+	rser: float = 1e3,  # R307
+	rh: float = 1.5e6,  # R308: 比較器の正帰還 (ヒステリシス 約 19 mV)
+	rf: float = 100e3,  # R309: C310 と組んで信号がない時に比較器を自走させる (起動)
 	cf: float = 330e-12,
 	vhys: float = 3e-3,  # 比較器モデルの内部ヒステリシス。利得を有限 (500 倍) にした tanh が中間で止まらないための値で、外付けの 19 mV より小さい
 	tpd_c: float = 40e-9,  # TLV3201 (C105188) の伝搬遅延
@@ -59,12 +59,12 @@ def build(
 	ron_l: float = 1.0,  # 上側の吸い込み
 	ron_ll: float = 0.4,  # 下側の吸い込み
 	iq_d: float = 0.5e-3,  # TPS28225 の消費電流
-	rg: float = 4.7,  # R101, R102: ゲート抵抗
-	ren: float = 10e3,  # R306: EN の引き上げ。C303 と組んで駆動を休む時間 (約 1.3 us) を決める
+	rg: float = 4.7,  # R301, R302: ゲート抵抗
+	ren: float = 10e3,  # R312: EN の引き上げ。C313 と組んで駆動を休む時間 (約 1.3 us) を決める
 	cen: float = 330e-12,
-	rs2: float = 4.7e3,  # R307: C304 と組んで消灯時の高い周波数で電流制限を鈍らせる
+	rs2: float = 4.7e3,  # R316: C320 と組んで消灯時の高い周波数で電流制限を鈍らせる
 	cs2: float = 150e-12,
-	rv3: float = 390e3,  # R308: 電流制限しきい値 5 V x 22k / 412k = 0.267 V (点灯中の共振電流 尖頭 約 0.155 A)
+	rv3: float = 390e3,  # R317 (下側 R318): 電流制限しきい値 5 V x 22k / 412k = 0.267 V (点灯中の共振電流 尖頭 約 0.155 A)
 	rv4: float = 22e3,
 	eta_reg: float = 0.75,  # 推定。LMR16006X (C87080) の 20 V -> 5 V、10 mA での効率
 	f0: float = 371e3,  # 損失の等価抵抗を合わせる周波数
@@ -94,7 +94,7 @@ def build(
 		f'RCIN xi com {max(loss.esr(cin, tand_x7r, f0), 0.005)}',
 		f'BBO com v5 I = {ireg}',
 		f'BBI vp com I = v(v5,com) * ({ireg}) / ({eta_reg} * (v(vp,com) + 0.1))',  # 降圧コンバータ。出力電力 / 効率を入力から引く
-		'C5 v5 c5x 1u',
+		'C5 v5 c5x 1u',  # 実基板の 5 V は C308 10 uF + C304 1 uF + 100 nF x 3。モデルは小さい側の 1 uF だけ
 		f'RC5 c5x com {max(loss.esr(1e-6, tand_x7r, f0), 0.01)}',
 		'RM1 v5 vm 10e3',
 		'RM2 vm com 10e3',
@@ -104,7 +104,7 @@ def build(
 		f'RIQ3 v5 com {5 / iq_c}',
 		f'RIQD v5 com {5 / iq_d}',
 		f'RSN t0 com {rsn}',
-		'DSA t0 com DSW',  # D301 BAV99: 消灯時に検出電圧を +-0.7 V で止める
+		'DSA t0 com DSW',  # D302 BAV99: 消灯時に検出電圧を +-0.7 V で止める
 		'DSB com t0 DSW',
 		*loss.cap('CC', 't0', 'ipa', cc, tand_c0g, f0),
 		f'RL ipa vm {rl}',
@@ -113,7 +113,7 @@ def build(
 		'C_IP ip com 3p',
 		f'RF co im {rf}',
 		*loss.cap('CF', 'im', 'com', cf, tand_c0g, f0),
-		f'BCL cl 0 V = 0.5 + 0.5 * tanh(500 * (v(ip,im) + {vhys} * (2 * v(cld) - 1)))',  # U301: 共振電流の向きでブリッジを切り替える
+		f'BCL cl 0 V = 0.5 + 0.5 * tanh(500 * (v(ip,im) + {vhys} * (2 * v(cld) - 1)))',  # U303: 共振電流の向きでブリッジを切り替える
 		'R_CD cl cld 1e3',
 		f'C_CD cld 0 {tpd_c / 0.69 / 1e3}',
 		'BCO coi com V = v(v5,com) * (0.5 + 0.5 * tanh(8 * (v(cld) - 0.5)))',
@@ -121,7 +121,7 @@ def build(
 		'C_CO co com 5p',
 		'R_PW co pw 100',
 		'C_PW pw com 5p',
-		'BDL dl 0 V = 0.5 + 0.5 * tanh(10 * (v(pw,com) - 2.5 + 1.0 * (2 * v(dld) - 1)))',  # U101 PWM 入力。3.5 V で上側、1.5 V で下側
+		'BDL dl 0 V = 0.5 + 0.5 * tanh(10 * (v(pw,com) - 2.5 + 1.0 * (2 * v(dld) - 1)))',  # U301 (TPS28225) の PWM 入力。3.5 V で上側、1.5 V で下側
 		'R_DD dl dld 1e3',
 		f'C_DD dld 0 {tdt / 1e3}',
 		'BEN ens 0 V = 0.5 + 0.5 * tanh(8 * (v(en,com) - 1.4))',  # EN が低い間は上下とも止める
@@ -131,7 +131,7 @@ def build(
 		'R_GLA dgl dgl2 20',
 		'MLH gl dgl2 v5 v5 PDRV',
 		'MLL gl dgl2 com com NDRL',
-		'DBS v5 bst DSS',  # D101: ブートストラップ
+		'DBS v5 bst DSS',  # TPS28225 内蔵のブートストラップ ダイオード (コンデンサは C303)
 		'CBS bst bsx 100n',
 		f'RCBS bsx sw {max(loss.esr(100e-9, tand_x7r, f0), 0.01)}',
 		'BGH dgh sw V = v(bst,sw) * (1 - v(ens) * (0.5 + 0.5 * tanh(15 * (v(dld) - 0.75))))',
@@ -169,24 +169,24 @@ def build(
 		f'CDV hs dvx {cdv}',
 		f'RCDV dvx com {loss.esr(cdv, tand_c0g, f0)}',
 		f'RBS hs com {rbs}',
-		'DS1 hs v5 DSS',  # D302 BAT54S: 分圧点を 0 V 側に固定し、尖頭から尖頭までの電圧を見る
+		'DS1 hs v5 DSS',  # D304 BAT54S: 分圧点を 0 V 側に固定し、尖頭から尖頭までの電圧を見る
 		'DS2 com hs DSS',
 		f'RV1 v5 vr2 {rv1}',
 		f'RV2 vr2 com {rv2}',
 		*loss.cap('CV2', 'vr2', 'com', 10e-9, tand_x7r, f0),
-		'BC2 c2 0 V = 0.5 + 0.5 * tanh(100 * (v(hs,com) - v(vr2,com)))',  # U302: 消灯時の過電圧で駆動を休ませる
+		'BC2 c2 0 V = 0.5 + 0.5 * tanh(100 * (v(hs,com) - v(vr2,com)))',  # U304: 消灯時の過電圧で駆動を休ませる
 		'R_C2D c2 c2d 1e3',
 		f'C_C2D c2d 0 {tpd_c / 0.69 / 1e3}',
 		'BC2O c2i com V = v(v5,com) * (0.5 - 0.5 * tanh(8 * (v(c2d) - 0.5)))',
 		'R_C2O c2i c2o 40',
 		'C_C2O c2o com 5p',
-		'DEN2 en c2o DSS',
+		'DEN2 en c2o DSS',  # D303 BAT54A: 2 つのリミッタの出力を EN に OR でつなぐ
 		f'RS2 t0 c3p {rs2}',
 		*loss.cap('CS2', 'c3p', 'com', cs2, tand_c0g, f0),
 		f'RV3 v5 vr3 {rv3}',
 		f'RV4 vr3 com {rv4}',
 		*loss.cap('CV3', 'vr3', 'com', 10e-9, tand_x7r, f0),
-		'BC3 c3 0 V = 0.5 + 0.5 * tanh(100 * (v(c3p,com) - v(vr3,com)))',  # U303: 点灯中の共振電流が増えすぎたら駆動を休ませる
+		'BC3 c3 0 V = 0.5 + 0.5 * tanh(100 * (v(c3p,com) - v(vr3,com)))',  # U305: 点灯中の共振電流が増えすぎたら駆動を休ませる
 		'R_C3D c3 c3d 1e3',
 		f'C_C3D c3d 0 {tpd_c / 0.69 / 1e3}',
 		'BC3O c3i com V = v(v5,com) * (0.5 - 0.5 * tanh(8 * (v(c3d) - 0.5)))',
