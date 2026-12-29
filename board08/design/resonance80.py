@@ -100,7 +100,7 @@ def units() -> int:  # 並べる共振基板の枚数
 
 
 def parts() -> list[dict[str, Any]]:  # 共振基板 1 枚に載る部品。loss は損失を表す SPICE の要素 (cu: 直流抵抗、ac: 交流抵抗の増加ぶん、fe: 鉄損、di: 誘電損、sc: 半導体、r: 抵抗)、limits は点灯中に見る電圧 (名前、節 2 つ、公称耐圧 [V]、実効値で比べるか)、current は電流を読む抵抗と上限 [A]。sim/check.py と gen/gen_sch.py が読む
-	hv = [dict(ref=f'L{i + 1}', value='1.5m', lcsc='C72614', loss=dict(cu=[f'RH{i}'], ac=[f'RH{i}X'], fe=[f'BH{i}'], di=[f'RCH{i}']), limits=[('両端', f'h{i - 1}', 'hv' if i == 4 else f'h{i}', None, False)], current=(f'RH{i}', 0.15)) for i in range(1, 5)]  # VLU0608-152K。承認図に耐圧の記載なし。飽和電流 0.15 A (L が 10% 下がる電流)
+	hv = [dict(ref=f'L{i + 1}', value='1.5m 0.15A', lcsc='C72614', loss=dict(cu=[f'RH{i}'], ac=[f'RH{i}X'], fe=[f'BH{i}'], di=[f'RCH{i}']), limits=[('両端', f'h{i - 1}', 'hv' if i == 4 else f'h{i}', None, False)], current=(f'RH{i}', 0.15)) for i in range(1, 5)]  # VLU0608-152K。承認図に耐圧の記載なし。飽和電流 0.15 A (L が 10% 下がる電流)
 	return [
 		dict(ref='C1', value='4.7u 50V', lcsc='C29823', loss=dict(di=['RC1']), limits=[('両端', 'vp', 'com', 50.0, False)]),
 		dict(ref='C2', value='100n', lcsc='C14663', loss=dict(di=['RC2']), limits=[('両端', 'gn', 'vg', 50.0, False)]),
@@ -115,9 +115,9 @@ def parts() -> list[dict[str, Any]]:  # 共振基板 1 枚に載る部品。loss
 		dict(ref='Q2', value='AO3401A', lcsc='C15127', loss=dict(sc=['M2']), limits=[('Vds', 'sw', 'com', 30.0, False), ('Vgs', 'gp', 'sw', 12.0, False)]),
 		dict(ref='Q3', value='AO3400A', lcsc='C20917', loss=dict(sc=['M3']), limits=[('Vds', 'gn', 'vg', 30.0, False)]),
 		dict(ref='Q4', value='AO3401A', lcsc='C15127', loss=dict(sc=['M4']), limits=[('Vds', 'vg', 'gp', 30.0, False)]),
-		dict(ref='L1', value='2.2u', lcsc='C5875541', loss=dict(cu=['RLS'], ac=['RLSX'], fe=['BLS'], di=['RCLS']), limits=[('両端', 'sw', 'sl', None, False)], current=('RLS', 5.0)),  # XR6*8-2R2M-L。飽和電流 5 A (L が 10% 下がる電流)
+		dict(ref='L1', value='2.2u 5A', lcsc='C5875541', loss=dict(cu=['RLS'], ac=['RLSX'], fe=['BLS'], di=['RCLS']), limits=[('両端', 'sw', 'sl', None, False)], current=('RLS', 5.0)),  # XR6*8-2R2M-L。飽和電流 5 A (L が 10% 下がる電流)
 		dict(ref='T1', value='XREFD25-S251005', lcsc='C52766616', loss=dict(cu=['RP1', 'RS1'], ac=['RP1X', 'RS1X'], fe=['BT1'], di=['RCW1', 'RCPS1']), limits=[('二次', 'h0', 'com', 1000.0, True)]),  # 承認図の耐圧試験 一次-二次 AC 1000 V
 		*hv,
 		dict(ref='T2', value='B82793C0105N265', lcsc='C2662459', loss=dict(cu=['RCT1', 'RCT2'], ac=['RCT1X', 'RCT2X'], fe=['RCT'], di=['RCCTW']), limits=[('巻線間', 'hy', 'sw', 80.0, False)], current=('RCT1', 0.7)),  # 定格 80 V DC、0.7 A
-		dict(ref='J1', value='V+,IN,GND,OUT,V+', lcsc='C492404', loss={}, limits=[]),
+		dict(ref='J1', value='V+,-,GND,-,V+', lcsc='C492404', loss={}, limits=[]),
 	]

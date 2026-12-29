@@ -26,7 +26,7 @@ def main() -> None:
 	total = sum(lit['loss'].values())
 	eta = lit['pout'] / lit['pin']
 	n = ckt.units()
-	count = 18 + 8 + n * len(parts)  # 給電 18 点と分配 8 点は board07 と同じ
+	count = 18 + 7 + n * len(parts)  # 給電 18 点は board07 と同じ。分配は同期パッチ J202 を外して 7 点
 	checks = [
 		('テストと同じ結果', abs(lit['v'] / same['v'] - 1) < 0.01 and abs(lit['pin'] / same['pin'] - 1) < 0.01, f"内訳用 {lit['v']:.0f} Vrms {lit['pin']:.2f} W / テスト {same['v']:.0f} Vrms {same['pin']:.2f} W"),
 		('点灯 1000 Vrms 以上', lit['v'] >= 1000, f"{lit['v']:.0f} Vrms"),
@@ -39,7 +39,7 @@ def main() -> None:
 		('全コンデンサに誘電正接', all(sum(lit['loss'][e] for e in p['loss']['di']) > 0 for p in parts if p['ref'][0] == 'C'), ' '.join(f"{p['ref']} {sum(lit['loss'][e] for e in p['loss']['di']) * 1e3:.1f} mW" for p in parts if p['ref'][0] == 'C')),
 		('全磁性部品に交流抵抗と鉄損', all(sum(lit['loss'][e] for e in p['loss'][g]) > 0 for p in parts if p['ref'][0] in 'LT' for g in ('cu', 'ac', 'fe')), ' '.join(f"{p['ref']} ac {sum(lit['loss'][e] for e in p['loss']['ac']) * 1e3:.1f} fe {sum(lit['loss'][e] for e in p['loss']['fe']) * 1e3:.1f} mW" for p in parts if p['ref'][0] in 'LT')),
 		('点灯中の電圧が公称耐圧の 2 倍以内', all(v <= 2 * rated for _, _, v, rated in lit['limits'] if rated), f"最大 {max(v / rated for _, _, v, rated in lit['limits'] if rated) * 100:.0f}%"),
-		('面付け 109 点以下', count <= 109, f'{count} 点 (共振 {len(parts)} 点 x {n} + 給電 18 + 分配 8)'),
+		('面付け 109 点以下', count <= 109, f'{count} 点 (共振 {len(parts)} 点 x {n} + 給電 18 + 分配 7)'),
 	]
 	print('## 合否')
 	for name, ok, note in checks:
