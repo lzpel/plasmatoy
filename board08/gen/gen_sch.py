@@ -196,11 +196,11 @@ def efd25_fp(S: Any, Sym: Any) -> Any:  # 承認図 C52766616.pdf p2: A=32.5 max
 		fp_rect(S, Sym, -13.5, -13.0, 13.5, 13.0, 'F.Fab', 0.1),
 		fp_line(S, Sym, -12.6, -13.0, 12.6, -13.0, 'F.SilkS', 0.12),
 		fp_line(S, Sym, -12.6, 13.0, 12.6, 13.0, 'F.SilkS', 0.12),
-		fp_dot(S, Sym, -17.4, 10.0),
-		fp_rect(S, Sym, -17.25, -13.25, 17.25, 13.25, 'F.CrtYd', 0.05),
+		fp_dot(S, Sym, -17.0, 10.0),
+		fp_rect(S, Sym, -16.75, -13.25, 16.75, 13.25, 'F.CrtYd', 0.05),
 	)
-	for num, x, y in (('5', -15.0, -10.0), ('4', -15.0, -5.0), ('3', -15.0, 0.0), ('2', -15.0, 5.0), ('6', 15.0, -10.0), ('7', 15.0, -5.0), ('9', 15.0, 5.0), ('10', 15.0, 10.0)):  # 上面視 (承認図 p2 左下の図を反時計回りに 90 度回した向き): 左の列が上から 5, 4, 3, 2, (1 なし)、右の列が上から 6, 7, (8 なし), 9, 10
-		f.append(fp_smd(S, Sym, num, x, y, 4.0, 1.8))
+	for num, x, y in (('5', -14.75, -10.0), ('4', -14.75, -5.0), ('3', -14.75, 0.0), ('2', -14.75, 5.0), ('6', 14.75, -10.0), ('7', 14.75, -5.0), ('9', 14.75, 5.0), ('10', 14.75, 10.0)):  # 上面視 (承認図 p2 左下の図を反時計回りに 90 度回した向き): 左の列が上から 5, 4, 3, 2, (1 なし)、右の列が上から 6, 7, (8 なし), 9, 10
+		f.append(fp_smd(S, Sym, num, x, y, 3.5, 1.8))  # ランドは中心から 13.0-16.5 mm (足先 16.25 max)
 	return f
 
 
@@ -477,7 +477,7 @@ def resonant(schlib: Any) -> Any:
 	f_h5 = 'Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical'
 	f_hv = 'board:ScrewTerminal_M3_Pad6.0'
 	v_t = 'XREFD25-S251005'
-	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board08 1/2/3: 昇圧トランス 1 個の自励共振 (68点/枚)', (
+	s = schlib.Sheet('resonant', 'resonant.kicad_sch', 'A3', 'plasmatoy board08 1/2/3: 昇圧トランス 1 個の自励共振 (69点/枚)', (
 		'T1 (EFD25) 1 個で昇圧し、L3-L13 (470 uH x 11 直列) で管の容量と共振させる',
 		'U3 が二次の電流 (R5) の向きで Q1, Q2 を切り替える。C5+C6 200nF が一次と直列',
 		'U4 (過電圧) と U5 (過電流) が EN を下げて上下の FET を切る。設計の正は design/resonance80.py'))
@@ -488,8 +488,8 @@ def resonant(schlib: Any) -> Any:
 	for pin in ('1', '5'):
 		w(j1[pin], (22, j1[pin][1]))
 	s.nc(j1['2'], j1['4'])  # board07 の同期入出力 IN, OUT は使わない
-	w((67, vy), (22, vy), (22, 82), (23, 82))  # V+ は上の母線から Q1 へ、左の縦線で 5 V 降圧電源へ
-	w(j1['3'], (19, 30), (19, gb), (110, gb), (110, gr), (150, gr))  # 右下は表題欄があるので GND の母線を上げる
+	w((67, vy), (22, vy), (22, 70), (22, 82), (23, 82))  # V+ は上の母線から Q1 へ、左の縦線で 5 V 降圧電源へ
+	w(j1['3'], (19, 30), (19, 70), (19, gb), (110, gb), (110, gr), (150, gr))  # 右下は表題欄があるので GND の母線を上げる
 	w((19, ga), (94, ga))
 	s.label('VP', (24, vy))
 	s.pwr('PWR_FLAG', (30, vy))
@@ -571,6 +571,7 @@ def resonant(schlib: Any) -> Any:
 	j3 = s.sym('Connector_Generic:Conn_01x01', 'J3', 'HV GND', at=(152, 30), fp=f_hv, rp=(0.5, -1.5), vp=(3.2, 0), bom=False)
 	w(j3['1'], (150, gr))
 
+	horiz(s, 'Device:C', 'C23', '4.7u 50V', (19, 70), f_c12, rp=(-3.4, -0.7), vp=(-4.6, 0.7))  # 降圧 IC の入力コンデンサ (VIN の足の脇に置く)。GND 側が 1 番
 	u2 = s.sym('board:LMR16006X', 'U2', 'LMR16006X', at=(28, 84), fp='Package_TO_SOT_SMD:TSOT-23-6', rp=(0, -3.6), vp=(0, 3.6))
 	s.nc(u2['4'])  # SHDN は内部で引き上げられているので開放で動作
 	w(u2['2'], (23, gb))
@@ -695,7 +696,7 @@ def resonant(schlib: Any) -> Any:
 def root(schlib: Any, sheets: list[tuple[str, str, str]]) -> Any:
 	s = schlib.Sheet('root', 'board.kicad_sch', 'A4', 'plasmatoy board08 全体図 (昇圧トランス 1 個/枚・230点)', (
 		'100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)',
-		'P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: 共振 (68点x3)',
+		'P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: 共振 (69点x3)',
 		'検証: board08/design/power80.py, resonance80.py'))
 	boxes = {'P_power': ((12, 26), (20, 16)), 'C_control': ((44, 14), (20, 44)), 'R1': ((78, 14), (22, 11)), 'R2': ((78, 30.5), (22, 11)), 'R3': ((78, 47), (22, 11))}
 	for page, (name, file, suid) in enumerate(sheets, 2):
@@ -704,7 +705,7 @@ def root(schlib: Any, sheets: list[tuple[str, str, str]]) -> Any:
 	s.text('最小給電回路 P (18点)\n\nUSB-C (右端)\nHUSB238 最大20V交渉\nSW101 + AO3401A x2\nXL6008E1 19.34V昇圧\n20V時 SS54 自動素通し', (13, 28.5), 1.25)
 	s.text('分配基板 C\n(8 点構成)\n\nV+ / GND 3 系統分配\nV+ ジャンパ x3\nJ202 (board08 では未使用)', (45, 28), 1.3)
 	for i, y in enumerate((14, 30.5, 47)):
-		s.text('自励共振 %d (68点)\nXREFD25 x1 + 470uH x11\nハーフブリッジ 370 kHz\n電流帰還 + 過電圧・過電流制限' % (i + 1), (79, y + 3.5), 1.2)
+		s.text('自励共振 %d (69点)\nXREFD25 x1 + 470uH x11\nハーフブリッジ 370 kHz\n電流帰還 + 過電圧・過電流制限' % (i + 1), (79, y + 3.5), 1.2)
 		s.line((64, y + 5), (78, y + 5))
 		s.text('J2%d1 - J%d01\nV+, -, GND, -, V+' % (i + 1, i + 3), (64.5, y + 7.5), 1.15)
 		s.line((100, y + 5), (104, y + 5))

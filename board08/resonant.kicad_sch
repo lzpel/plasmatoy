@@ -5,7 +5,7 @@
 	(uuid "6724f431-8766-5a22-9ada-f5fdd1bfccb1")
 	(paper "A3")
 	(title_block
-		(title "plasmatoy board08 1/2/3: 昇圧トランス 1 個の自励共振 (68点/枚)")
+		(title "plasmatoy board08 1/2/3: 昇圧トランス 1 個の自励共振 (69点/枚)")
 		(date "2026-12-29")
 		(rev "8.1")
 		(comment 1 "T1 (EFD25) 1 個で昇圧し、L3-L13 (470 uH x 11 直列) で管の容量と共振させる")
@@ -3431,6 +3431,12 @@
 		(uuid "b36739c7-4a9b-5f0a-b3cc-ad23816d1002")
 	)
 	(junction
+		(at 63.5 193.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "96d98e54-b917-545d-b82c-18d3804b9448")
+	)
+	(junction
 		(at 71.12 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3441,6 +3447,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f5e8286e-56d6-544e-b85b-3eca82319849")
+	)
+	(junction
+		(at 71.12 193.04)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "65b3ba08-6cea-59da-a335-6bb3b2878b86")
 	)
 	(junction
 		(at 73.66 269.24)
@@ -3963,13 +3975,13 @@
 	(wire
 		(pts
 			(xy 63.5 132.08)
-			(xy 63.5 269.24)
+			(xy 63.5 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "103ff4e3-73bc-5d93-8b5f-be3305262496")
+		(uuid "efc79e08-c696-54e7-b229-3b5f9ea35bad")
 	)
 	(wire
 		(pts
@@ -3981,6 +3993,17 @@
 			(type default)
 		)
 		(uuid "a2765e74-7086-5e6a-88a2-e00f9bbfa4d7")
+	)
+	(wire
+		(pts
+			(xy 63.5 193.04)
+			(xy 63.5 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a56a39b7-7280-53ac-8a4e-0d9a60f698c7")
 	)
 	(wire
 		(pts
@@ -4029,13 +4052,24 @@
 	(wire
 		(pts
 			(xy 71.12 96.52)
+			(xy 71.12 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21ce7a53-ca5a-5bdc-b21c-20de2f5565ef")
+	)
+	(wire
+		(pts
+			(xy 71.12 193.04)
 			(xy 71.12 223.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ad79dcf8-e012-5327-8f5d-1b5f70816b7b")
+		(uuid "dc17fae6-ca12-55d3-a969-23528680e54d")
 	)
 	(wire
 		(pts
@@ -9881,6 +9915,90 @@
 				)
 				(path "/e019d13a-f36b-5cb0-8f30-3c9b039f598b/a904e6a0-59e1-5c96-b1b6-920eb1b22672"
 					(reference "J503")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 67.31 193.04 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "987dac5e-26bb-59d7-9c30-23f3dabf19aa")
+		(property "Reference" "C323"
+			(at 58.674 191.262 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7u 50V"
+			(at 55.626 194.818 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+			(at 67.31 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 67.31 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 67.31 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C513768"
+			(at 67.31 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1ef61d49-09be-5ab8-8c10-6514dfeadd29")
+		)
+		(pin "2"
+			(uuid "d4032113-a4f9-5d23-bef9-9a27afe2fd15")
+		)
+		(instances
+			(project "board"
+				(path "/e019d13a-f36b-5cb0-8f30-3c9b039f598b/a054e847-4cac-5c2f-a9e2-b2f78b012f4e"
+					(reference "C323")
+					(unit 1)
+				)
+				(path "/e019d13a-f36b-5cb0-8f30-3c9b039f598b/eb9d9603-5f6a-5f6a-b07d-6a5c882af9a9"
+					(reference "C423")
+					(unit 1)
+				)
+				(path "/e019d13a-f36b-5cb0-8f30-3c9b039f598b/a904e6a0-59e1-5c96-b1b6-920eb1b22672"
+					(reference "C523")
 					(unit 1)
 				)
 			)

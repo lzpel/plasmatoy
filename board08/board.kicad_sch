@@ -9,7 +9,7 @@
 		(date "2026-12-29")
 		(rev "8.1")
 		(comment 1 "100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)")
-		(comment 2 "P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: 共振 (68点x3)")
+		(comment 2 "P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: 共振 (69点x3)")
 		(comment 3 "検証: board08/design/power80.py, resonance80.py")
 	)
 	(lib_symbols)
@@ -147,7 +147,7 @@
 		)
 		(uuid "89ec1bc8-e65f-5302-833e-987991f28d35")
 	)
-	(text "自励共振 1 (68点)\nXREFD25 x1 + 470uH x11\nハーフブリッジ 370 kHz\n電流帰還 + 過電圧・過電流制限"
+	(text "自励共振 1 (69点)\nXREFD25 x1 + 470uH x11\nハーフブリッジ 370 kHz\n電流帰還 + 過電圧・過電流制限"
 		(exclude_from_sim no)
 		(at 200.66 44.45 0)
 		(effects
@@ -156,7 +156,7 @@
 			)
 			(justify left)
 		)
-		(uuid "36009895-2603-56ce-a18b-0c11410d9132")
+		(uuid "e9a46c56-91e0-5816-b2d6-425360727e46")
 	)
 	(text "J211 - J301\nV+, -, GND, -, V+"
 		(exclude_from_sim no)
@@ -180,7 +180,7 @@
 		)
 		(uuid "7d07e067-c037-5bc4-9c73-0f3195d14516")
 	)
-	(text "自励共振 2 (68点)\nXREFD25 x1 + 470uH x11\nハーフブリッジ 370 kHz\n電流帰還 + 過電圧・過電流制限"
+	(text "自励共振 2 (69点)\nXREFD25 x1 + 470uH x11\nハーフブリッジ 370 kHz\n電流帰還 + 過電圧・過電流制限"
 		(exclude_from_sim no)
 		(at 200.66 86.36 0)
 		(effects
@@ -189,7 +189,7 @@
 			)
 			(justify left)
 		)
-		(uuid "af51f345-0562-5624-bf0d-26538281c5e5")
+		(uuid "cb5af2d0-d731-55ea-98fe-9ed1348f7e51")
 	)
 	(text "J221 - J401\nV+, -, GND, -, V+"
 		(exclude_from_sim no)
@@ -213,7 +213,7 @@
 		)
 		(uuid "7f35cef8-6870-52bf-a2e1-5bfc3e7e86e5")
 	)
-	(text "自励共振 3 (68点)\nXREFD25 x1 + 470uH x11\nハーフブリッジ 370 kHz\n電流帰還 + 過電圧・過電流制限"
+	(text "自励共振 3 (69点)\nXREFD25 x1 + 470uH x11\nハーフブリッジ 370 kHz\n電流帰還 + 過電圧・過電流制限"
 		(exclude_from_sim no)
 		(at 200.66 128.27 0)
 		(effects
@@ -222,7 +222,7 @@
 			)
 			(justify left)
 		)
-		(uuid "883102ab-5734-5764-8011-7f732ed31840")
+		(uuid "98a7f34c-be39-539e-94e9-84d3094c8433")
 	)
 	(text "J231 - J501\nV+, -, GND, -, V+"
 		(exclude_from_sim no)

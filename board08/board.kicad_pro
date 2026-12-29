@@ -293,7 +293,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 2.5,
+        "clearance": 1.5,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -401,6 +401,10 @@
       },
       {
         "netclass": "Power",
+        "pattern": "/R1/SL"
+      },
+      {
+        "netclass": "Power",
         "pattern": "/R1/X"
       },
       {
@@ -410,6 +414,10 @@
       {
         "netclass": "Power",
         "pattern": "/R2/SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/R2/SL"
       },
       {
         "netclass": "Power",
@@ -425,15 +433,51 @@
       },
       {
         "netclass": "Power",
+        "pattern": "/R3/SL"
+      },
+      {
+        "netclass": "Power",
         "pattern": "/R3/X"
       },
       {
         "netclass": "HV",
-        "pattern": "/R1/S3"
+        "pattern": "/R1/N1"
       },
       {
         "netclass": "HV",
-        "pattern": "/R1/S4"
+        "pattern": "/R1/N2"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/R1/N3"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/R1/N4"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/R1/N5"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/R1/N6"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/R1/N7"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/R1/N8"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/R1/N9"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "/R1/N10"
       },
       {
         "netclass": "HV",
@@ -445,51 +489,43 @@
       },
       {
         "netclass": "HV",
-        "pattern": "/R1/HC2"
+        "pattern": "/R2/N1"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T303-N2_END-Pad6)"
+        "pattern": "/R2/N2"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T303-NC-Pad8)"
+        "pattern": "/R2/N3"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T303-N2_START-Pad10)"
+        "pattern": "/R2/N4"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T304-N2_END-Pad6)"
+        "pattern": "/R2/N5"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T304-NC-Pad8)"
+        "pattern": "/R2/N6"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T304-N2_START-Pad10)"
+        "pattern": "/R2/N7"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T306-N2_END-Pad6)"
+        "pattern": "/R2/N8"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T306-NC-Pad8)"
+        "pattern": "/R2/N9"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T306-N2_START-Pad10)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "/R2/S3"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "/R2/S4"
+        "pattern": "/R2/N10"
       },
       {
         "netclass": "HV",
@@ -501,51 +537,43 @@
       },
       {
         "netclass": "HV",
-        "pattern": "/R2/HC2"
+        "pattern": "/R3/N1"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T403-N2_END-Pad6)"
+        "pattern": "/R3/N2"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T403-NC-Pad8)"
+        "pattern": "/R3/N3"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T403-N2_START-Pad10)"
+        "pattern": "/R3/N4"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T404-N2_END-Pad6)"
+        "pattern": "/R3/N5"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T404-NC-Pad8)"
+        "pattern": "/R3/N6"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T404-N2_START-Pad10)"
+        "pattern": "/R3/N7"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T406-N2_END-Pad6)"
+        "pattern": "/R3/N8"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T406-NC-Pad8)"
+        "pattern": "/R3/N9"
       },
       {
         "netclass": "HV",
-        "pattern": "unconnected-(T406-N2_START-Pad10)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "/R3/S3"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "/R3/S4"
+        "pattern": "/R3/N10"
       },
       {
         "netclass": "HV",
@@ -556,56 +584,40 @@
         "pattern": "/R3/HC1"
       },
       {
-        "netclass": "HV",
+        "netclass": "MV",
+        "pattern": "/R1/H0"
+      },
+      {
+        "netclass": "MV",
+        "pattern": "/R1/MID"
+      },
+      {
+        "netclass": "MV",
+        "pattern": "/R1/HC2"
+      },
+      {
+        "netclass": "MV",
+        "pattern": "/R2/H0"
+      },
+      {
+        "netclass": "MV",
+        "pattern": "/R2/MID"
+      },
+      {
+        "netclass": "MV",
+        "pattern": "/R2/HC2"
+      },
+      {
+        "netclass": "MV",
+        "pattern": "/R3/H0"
+      },
+      {
+        "netclass": "MV",
+        "pattern": "/R3/MID"
+      },
+      {
+        "netclass": "MV",
         "pattern": "/R3/HC2"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T503-N2_END-Pad6)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T503-NC-Pad8)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T503-N2_START-Pad10)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T504-N2_END-Pad6)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T504-NC-Pad8)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T504-N2_START-Pad10)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T506-N2_END-Pad6)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T506-NC-Pad8)"
-      },
-      {
-        "netclass": "HV",
-        "pattern": "unconnected-(T506-N2_START-Pad10)"
-      },
-      {
-        "netclass": "MV",
-        "pattern": "/R1/S2"
-      },
-      {
-        "netclass": "MV",
-        "pattern": "/R2/S2"
-      },
-      {
-        "netclass": "MV",
-        "pattern": "/R3/S2"
       }
     ]
   },
@@ -628,7 +640,7 @@
       {
         "filename": "board.kicad_sch",
         "name": "board",
-        "uuid": "347f6077-a301-5ced-8b51-ac13d161eb60"
+        "uuid": "e019d13a-f36b-5cb0-8f30-3c9b039f598b"
       }
     ]
   },
