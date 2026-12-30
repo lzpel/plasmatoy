@@ -1,5 +1,5 @@
-import functools
 import os
+import random
 import shutil
 import subprocess
 from operator import itemgetter
@@ -21,7 +21,7 @@ def const_supply_voltage() -> float:  # 給電の出力電圧の目標 [V]。共
 	return 20.0  # 給電基板が 20 V にそろえる前提
 
 
-def const_light_power() -> float:  # 点灯中の管に渡す電力の要件 [W]。並べた共振の合計。給電のテストの負荷にも同じ値を使う。呼び出し元: test_power.test_output_20v、test_power.test_input_3a、test_resonance.test_light_20w_power_60w
+def const_light_power() -> float:  # 点灯中の管に渡す電力の要件 [W]。並べた共振の合計。給電のテストの負荷にも同じ値を使う。呼び出し元: test_power.test_output_20v、test_power.test_input_3a、test_resonance.test_light
 	return 20.0
 
 
@@ -65,10 +65,17 @@ def frequency(time: np.ndarray, x: np.ndarray) -> float:  # 上向きのゼロ�
 	return float((len(zc) - 1) / (zc[-1] - zc[0]))
 
 
-@functools.cache  # 同じ条件を複数のテストが使っても解析は 1 回にする
-def measure_power(ckt: ModuleType, vin: float, watts: float, tstop: float = 9e-3, tstep: float = 0.1e-6) -> dict[str, float]:  # 給電の候補に USB の電源 (交渉で決まった電圧 vin) と抵抗の負荷 (20 V で watts になる値) をつないで解析し、落ち着いたあとの出力電圧 vout と入力電流 iin の平均を返す。PD の交渉は SPICE で扱えないので、5 V で挿さり 1 ms 後に交渉後の電圧へ上がる電源にする。呼び出し元: test_power.test_output_20v、test_power.test_input_3a
-	run_name = f'{name(ckt)}_v{vin:g}_w{watts:g}'.replace('.', 'p')
-	sub = ckt.build()
+def measure_power(
+	ckt: ModuleType,
+	vin: float,
+	watts: float,
+	tstop: float = 9e-3,
+	tstep: float = 0.1e-6,
+	rng: random.Random | None = None,  # None なら公称値、あれば conftest.sample 用の乱数生成器
+) -> dict[str, float]:  # 給電の候補に USB の電源 (交渉で決まった電圧 vin) と抵抗の負荷 (20 V で watts になる値) をつないで解析し、落ち着いたあとの出力電圧 vout と入力電流 iin の平均を返す。PD の交渉は SPICE で扱えないので、5 V で挿さり 1 ms 後に交渉後の電圧へ上がる電源にする。呼び出し元: test_power.test_output_20v、test_power.test_input_3a
+	rtag = '' if rng is None else f'_r{rng.getrandbits(32):08x}'
+	run_name = f'{name(ckt)}_v{vin:g}_w{watts:g}{rtag}'.replace('.', 'p')
+	sub = ckt.build(rng=rng)
 	slew = 20e3  # 交渉後に電圧が上がる速さ [V/s]。USB PD の上限は 30 mV/us
 	rise = f' 1m 5 {1e-3 + (vin - 5) / slew} {vin}' if vin > 5 else ''
 	text = f"""* tb power
@@ -85,24 +92,23 @@ RL vout 0 {const_supply_voltage() ** 2 / watts}
 	return dict(vout=float(np.mean(d['vout'][w])), iin=-float(np.mean(d['iusb'][w])))
 
 
-@functools.cache  # 同じ条件を複数のテストが使っても解析は 1 回にする
 def measure_resonance(
 	ckt: ModuleType,
 	ce: float = 3e-12,  # 電極と配線の浮遊容量 [F]
 	tstop: float = 4e-3,
-	variance: int = 0,  # しきい値個体差 (+1: 最大 / 0: 公称 / -1: 最小)
+	rng: random.Random | None = None,  # None なら公称値、あれば conftest.sample 用の乱数生成器
 	tstep: float = 50e-9,
 	vpl: float = 1700,  # 点灯中のプラズマの電圧 [V] (矩形波クランプなので実効値 ≒ vpl、1700 Vrms 相当)
 	delta: float = 1e-4,  # プラズマの電圧が vpl に達する電流の目安 [A]。これより十分大きい電流では vpl で一定になる。段差があると解析が収束しないので tanh でなめらかに切り替える
 	eps: float = 8.854e-12 * 5,  # ガラスの誘電率 [F/m] (比誘電率 5 の仮定)
 	area: float = 10e-4,  # 箔 1 枚の面積 [m2]
 	thick: float = 2e-3,  # ガラスの厚さ [m] (2 mm。area=10 cm2 で cg≒11.1 pF となり 1 電極型の合成容量 10.7 pF とも一致)。1 にすると容量が 1/2000 になって管に電流がほとんど流れず、点灯前 (消灯) を同じ回路のまま表せる
-) -> dict[str, float]:  # 共振の候補に電源、浮遊容量、管をつないで解析し、高圧の実効値 v と正のピーク peak、プラズマの電力 pout、入力の電力 pin、周波数 f を返す。管は HV 電極 → ガラス → プラズマ → ガラス → GND 電極 の直列で、ガラス 2 か所は半分の容量 1 個にまとめる。プラズマは電流の向きに応じて vpl を落とす素子にする (抵抗と違い、電圧を上げても電圧は増えず電流だけが増える)。呼び出し元: test_resonance.test_nolight、test_resonance.test_light_20w_power_60w
+) -> dict[str, float]:  # 共振の候補に電源、浮遊容量、管をつないで解析し、高圧の実効値 v と正のピーク peak、プラズマの電力 pout、入力の電力 pin、周波数 f を返す。管は HV 電極 → ガラス → プラズマ → ガラス → GND 電極 の直列で、ガラス 2 か所は半分の容量 1 個にまとめる。プラズマは電流の向きに応じて vpl を落とす素子にする (抵抗と違い、電圧を上げても電圧は増えず電流だけが増える)。呼び出し元: test_resonance.test_nolight、test_resonance.test_light
 	cg = eps * area / (2 * thick)
-	vtag = '' if variance == 0 else f'_v{variance:+d}'.replace('+', 'p').replace('-', 'm')
-	run_name = f'{name(ckt)}_c{ce * 1e12:g}p_g{cg * 1e12:g}p_p{vpl:g}_d{delta:g}{vtag}'.replace('.', 'p')
+	rtag = '' if rng is None else f'_r{rng.getrandbits(32):08x}'
+	run_name = f'{name(ckt)}_c{ce * 1e12:g}p_g{cg * 1e12:g}p_p{vpl:g}_d{delta:g}{rtag}'.replace('.', 'p')
 	vcc = const_supply_voltage()
-	sub = ckt.build(variance=variance)
+	sub = ckt.build(rng=rng)
 	tramp = 0.3e-3  # 電源が立ち上がる時間
 	lpl = 1e-6  # プラズマに直列に入れるインダクタンス [H]。無いと 230 kHz の候補で ngspice が止まる。230 kHz で 1.4 Ohm なので結果は変えない
 	text = f"""* tb resonance
