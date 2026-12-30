@@ -1,9 +1,14 @@
+import random
+
+from conftest import sample
+
+
 def build(
 	*,
 	fsw: float = 400e3,  # XL6008E1 (C73012) 内蔵 400 kHz 発振
-	l: float = 47e-6,  # 共振バラスト L301/401/501 と共用の 47 uH 3 A インダクタ (CYA1040-47UH, C6364681)
-	dcr: float = 0.165,  # CYA1040-47UH 直流抵抗 129 mOhm typ + 400 kHz 交流銅損見込み
-	rl_core: float = 5000.0,  # 47 uH 金属圧粉コア鉄損等価並列抵抗
+	l: float = 47e-6,  # 共振バラスト L301/401/501 と共用の 47 uH 3 A インダクタ (CYA1040-47UH, C6364681, DCR 129 mOhm typ)
+	dcr: float = 0.165,  # CYA1040-47UH DCR 129 mOhm + 400 kHz 交流銅損見込み
+	rl_core: float = 5000.0,  # 33 uH 金属圧粉コア鉄損等価並列抵抗
 	ilim: float = 2.9,  # XL6008E1 内蔵 3 A スイッチ電流制限 (USB 3 A 以下を保証)
 	slope: float = 0.20e6,  # D > 0.5 (5 V 入力) での内蔵スロープ補償 [A/s]
 	ron: float = 0.11,  # XL6008E1 内蔵 NMOS Rds(on) = 110 mOhm typ
@@ -21,26 +26,35 @@ def build(
 	tss: float = 2e-3,  # 内蔵ソフトスタート
 	dmax: float = 0.9,
 	ton_min: float = 150e-9,
+	rng: random.Random | None = None,  # None なら公称値、あれば各素子の公差内で独立サンプリング
 ) -> str:
-	t = 1 / fsw
-	rs = 0.1 / ilim  # 内蔵電流検出しきい値 0.1 V 換算
+	fsw_v = sample(rng, fsw, 20.0)  # XL6008E1 発振周波数 ±20%
+	l_v = sample(rng, l, 20.0)  # CYA1040-47UH ±20%
+	ilim_v = sample(rng, ilim, 10.0)  # スイッチ電流制限個体差
+	cin_v = sample(rng, cin, 10.0)  # MLCC X5R ±10%
+	cout_v = sample(rng, cout, 10.0)
+	rtop_v = sample(rng, rtop, 1.0)  # Basic 0603 ±1%
+	rbot_v = sample(rng, rbot, 1.0)
+	vref_v = sample(rng, vref, 2.0)  # XL6008E1 Vref ±2%
+	t = 1 / fsw_v
+	rs = 0.1 / ilim_v  # 内蔵電流検出しきい値 0.1 V 換算
 	return f""".subckt power80 vbus com vout
 .model DSK D(IS=1e-5 N=1.1 RS=0.03 CJO=300p)
 RF vbus vin {rf}
-CIN vin xi {cin}
+CIN vin xi {cin_v}
 RCIN xi com {esr_in}
-L1 vin la {l}
+L1 vin la {l_v}
 RL1 la sw {dcr}
 RLCORE vin sw {rl_core}
 BSW sw cs I = v(sw,cs) * ({1 / ron} * 0.5 * (1 + tanh(20 * (v(q,com) - 0.5))) + 1u)
 CSW sw com 200p
 RS cs com {rs}
 D1 sw vout DSK
-COUT vout xo {cout}
+COUT vout xo {cout_v}
 RCOUT xo com {esr_out}
-RT vout fb {rtop}
-RB fb com {rbot}
-VSS ss com PWL(0 0 {tss} {vref})
+RT vout fb {rtop_v}
+RB fb com {rbot_v}
+VSS ss com PWL(0 0 {tss} {vref_v})
 BEA com comp I = max(min({gm}*(v(ss,com)-v(fb,com)), 100u), -100u)
 RC comp cz {rc}
 CC cz com {cc}
