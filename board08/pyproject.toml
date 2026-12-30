@@ -1,0 +1,18 @@
+[project]
+name = "board07"
+version = "0.1.0"
+description = "plasmatoy board07: XREPC25-S251012 230 kHz high-frequency self-oscillating circuit candidates and spec tests"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy>=2.5.5",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
+pythonpath = [".", "test"]
+addopts = "--tb=short"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
