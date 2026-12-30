@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plasma00: 放電条件の記録</title>
+<!--
+  records.yaml と sources.yaml をその場で読んで、全件を絞り込み・散布図・画像つき一覧で見る。生成物は作らない。
+  ブラウザは file:// から YAML を読めないので、plasma00/ で `make view` を実行して
+  http://localhost:8765/view.html を開く。YAML の解釈に js-yaml を CDN から読み込む。
+-->
+<script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --page: #f6f6f4; --surface-1: #ffffff; --border: #dededb; --grid: #ececea;
+    --text-primary: #191919; --text-secondary: #666666;
+    --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-other: #8a8a8a;
+    --accent: #191919;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --page: #111111; --surface-1: #191919; --border: #333333; --grid: #262626;
+      --text-primary: #efefef; --text-secondary: #9c9c9c;
+      --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-other: #8a8a8a;
+      --accent: #efefef;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--page); color: var(--text-primary);
+         font: 14px/1.5 system-ui, "Yu Gothic UI", "Meiryo", sans-serif; }
+  a { color: inherit; }
+  button, input, select { font: inherit; color: var(--text-primary); }
+  input[type=number], input[type=search], select { background: var(--surface-1); border: 1px solid var(--border); border-radius: 4px; padding: 2px 5px; }
+  .app { display: grid; grid-template-rows: auto auto 1fr; height: 100%; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 10px 16px 6px; }
+  .top h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  .top .meta { color: var(--text-secondary); }
+  .top label { margin-left: auto; color: var(--text-secondary); cursor: pointer; }
+  .panel { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; min-height: 0; }
+
+  /* 絞り込み */
+  .filters { margin: 0 16px 10px; padding: 6px 12px 10px; }
+  .filters summary { cursor: pointer; font-weight: 600; padding: 2px 0; }
+  .filters summary span { font-weight: 400; color: var(--text-secondary); margin-left: 10px; }
+  .frow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 8px; }
+  .frow > .lab { color: var(--text-secondary); min-width: 5.5em; }
+  .rng { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .rng input { width: 5.2em; }
+  .rng .u { color: var(--text-secondary); font-size: 12.5px; }
+  .chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+  .chip { border: 1px solid var(--border); background: var(--surface-1); border-radius: 999px; padding: 1px 10px; cursor: pointer; color: var(--text-secondary); }
+  .chip[aria-pressed="true"] { background: var(--accent); color: var(--surface-1); border-color: var(--accent); }
+  .chip small { opacity: .7; margin-left: 4px; }
+  .btn { border: 1px solid var(--border); background: var(--surface-1); border-radius: 4px; padding: 2px 10px; cursor: pointer; }
+  input[type=search] { width: 16em; }
+
+  .main { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(340px, 1fr); gap: 12px; padding: 0 16px 16px; min-height: 0; }
+  .charts { display: flex; flex-direction: column; padding: 10px 12px 12px; overflow: auto; }
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 6px; }
+  .ctl .lab { color: var(--text-secondary); }
+  .presets { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--text-secondary); font-size: 13px; margin-bottom: 4px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend svg { flex: none; }
+  .plot { position: relative; user-select: none; }
+  .plot svg { display: block; width: 100%; height: auto; touch-action: none; }
+  .note { color: var(--text-secondary); font-size: 13px; margin: 6px 0 0; }
+  .axis text, .guide text { fill: var(--text-secondary); font-size: 12px; }
+  .axis-title { fill: var(--text-secondary); font-size: 12px; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .frame { stroke: var(--border); fill: none; }
+  .bg { fill: transparent; cursor: crosshair; }
+  .brush { fill: var(--accent); fill-opacity: .08; stroke: var(--accent); stroke-dasharray: 3 3; pointer-events: none; }
+  .guide line { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 4 4; opacity: .7; }
+  .rec { cursor: pointer; }
+  .rec .hit { fill: transparent; }
+  .rec .whisker { stroke: var(--c); stroke-width: 1; opacity: .3; }
+  .rec .link { stroke: var(--c); stroke-width: 1.5; opacity: .5; }
+  .rec .mk { fill: var(--c); stroke: var(--surface-1); stroke-width: 1.5; paint-order: stroke; }
+  .rec .mk.hollow { fill: var(--surface-1); stroke: var(--c); stroke-width: 2; }
+  .g-ball { --c: var(--series-1); } .g-ext { --c: var(--series-2); } .g-int { --c: var(--series-3); } .g-unk { --c: var(--series-other); }
+  svg.dim .rec:not(.hl):not(.sel) { opacity: .18; }
+  .rec.hl .mk, .rec.sel .mk, .rec.hl .mk.hollow, .rec.sel .mk.hollow { stroke: var(--accent); stroke-width: 2; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+         border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12.5px; line-height: 1.45;
+         box-shadow: 0 4px 14px rgba(0,0,0,.18); max-width: 300px; z-index: 5; display: none; }
+  .tip b { font-size: 13px; }
+  .tip img { display: block; width: 150px; height: 100px; object-fit: contain; margin: 4px 0; background: #fff; border-radius: 3px; }
+  .tip table { border-collapse: collapse; margin-top: 4px; }
+  .tip td { padding: 0 8px 0 0; vertical-align: top; }
+  .tip td:first-child { color: var(--text-secondary); white-space: nowrap; }
+
+  .listwrap { display: flex; flex-direction: column; }
+  .listhead { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 13px; }
+  .list { overflow: auto; overflow-anchor: none; padding: 8px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .card { display: grid; grid-template-columns: 132px 1fr; gap: 10px; padding: 8px; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+  .card.hl { border-color: var(--text-secondary); }
+  .card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .card .thumb { display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 4px; min-height: 80px; overflow: hidden; }
+  .card .thumb.none { background: var(--grid); color: var(--text-secondary); font-size: 12px; }
+  .card img { max-width: 132px; max-height: 150px; display: block; }
+  .card h2 { font-size: 13.5px; margin: 0 0 2px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-weight: 600; }
+  .card .grp { color: var(--text-secondary); font-weight: 400; font-size: 12.5px; }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; margin: 0; font-size: 12.5px; }
+  .card dt { color: var(--text-secondary); white-space: nowrap; }
+  .card dd { margin: 0; overflow-wrap: anywhere; }
+  .card p { margin: 4px 0 0; font-size: 12.5px; color: var(--text-secondary); overflow-wrap: anywhere; }
+  .card p.look { color: var(--text-primary); }
+  .card details { font-size: 12.5px; color: var(--text-secondary); margin-top: 4px; }
+  .card details summary { cursor: pointer; }
+  .card blockquote { margin: 4px 0; padding-left: 8px; border-left: 2px solid var(--border); color: var(--text-primary); overflow-wrap: anywhere; }
+  .empty { padding: 24px; color: var(--text-secondary); }
+  .error { margin: 0 16px; padding: 24px; max-width: 46em; }
+  .error code { background: var(--grid); padding: 1px 5px; border-radius: 3px; }
+  @media (max-width: 900px) {
+    html, body, .app { height: auto; }
+    .main { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top">
+    <h1>plasma00: 放電条件の記録</h1>
+    <span class="meta" id="meta"></span>
+    <label><input type="checkbox" id="peak" checked> 電圧を peak に換算する（rms×√2、pp÷2）</label>
+  </div>
+
+  <details class="panel filters" id="filters" open>
+    <summary>絞り込み<span id="fsum"></span></summary>
+    <div class="frow"><span class="lab">範囲</span><span id="ranges" style="display:contents"></span></div>
+    <div class="frow"><span class="lab">形態</span><span class="chips" id="c-grp"></span>
+      <span class="lab">気体（先頭の成分）</span><span class="chips" id="c-gas"></span></div>
+    <div class="frow"><span class="lab">出典の種類</span><span class="chips" id="c-kind"></span>
+      <span class="lab">確度</span><span class="chips" id="c-conf"></span></div>
+    <div class="frow"><span class="lab">値がある</span><span class="chips" id="c-has"></span>
+      <input type="search" id="q" placeholder="ID・気体・様子・形状・出典を検索">
+      <button class="btn" id="reset" type="button">条件をすべて解除</button></div>
+    <p class="note">範囲は、値の幅が指定範囲に少しでも重なる記録を残す。範囲を入れた項目は、値のない記録を外す。丸いボタンは、選んだものだけに絞る（何も選ばなければ全部）。</p>
+  </details>
+
+  <div class="main" id="main">
+    <section class="panel charts">
+      <div class="presets" id="presets"></div>
+      <div class="ctl">
+        <span class="lab">横軸</span><select id="xsel"></select>
+        <label><input type="checkbox" id="xlog"> 対数</label>
+        <span class="lab">縦軸</span><select id="ysel"></select>
+        <label><input type="checkbox" id="ylog"> 対数</label>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="plot" id="plot"><div class="tip" id="tip"></div></div>
+      <p class="note" id="note"></p>
+    </section>
+    <section class="panel listwrap">
+      <div class="listhead">
+        <span id="count"></span>
+        <span style="margin-left:auto">並び順</span>
+        <select id="sort"></select>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </div>
+</div>
+<script>
+"use strict";
+const SVGNS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- 定義
+const GROUPS = {
+  ball: { label: "ボール型（GND 電極なし）", short: "ボール型", shape: "circle" },
+  ext:  { label: "電極間・外部電極（片側だけを含む）", short: "外部電極", shape: "diamond" },
+  int:  { label: "電極間・内部電極", short: "内部電極", shape: "square" },
+  unk:  { label: "電極間・電極の種類が不明", short: "電極不明", shape: "triangle" },
+};
+const GASES = ["Ne", "Ar", "He", "Xe", "Kr", "N2", "air", "Hg", "不明・その他"];
+const KINDS = { paper: "論文", thesis: "学位論文", patent: "特許", datasheet: "データシート", appnote: "技術資料",
+                textbook: "教科書", product: "製品", hobby: "自作・個人", own: "自分の実験" };
+const CONF = { high: "高", medium: "中", low: "低" };
+const HAS = { image: "画像", vi: "点灯電圧", vs: "維持電圧", p: "圧力", gap: "距離", f: "周波数" };
+const UNIT = { peak: "Vpeak", rms: "Vrms", pp: "Vpp", dc: "Vdc", unknown: "V（表し方不明）" };
+
+const state = { all: [], src: {}, shown: [], sel: null,
+  ranges: {}, chips: { grp: new Set(), gas: new Set(), kind: new Set(), conf: new Set(), has: new Set() }, q: "" };
+
+// ---------------------------------------------------------------- 値の扱い
+const span = x => x == null ? null : Array.isArray(x) ? { lo: x[0], hi: x[1], m: (x[0] + x[1]) / 2 } : { lo: x, hi: x, m: x };
+const mapSpan = (s, f) => s && { lo: f(s.lo), hi: f(s.hi), m: f(s.m) };
+const group = r => r.config === "ball" ? "ball" : r.coupling === "internal" ? "int" : r.coupling == null ? "unk" : "ext";
+const conv = r => !$("peak").checked ? 1 : r.v_unit === "rms" ? Math.SQRT2 : r.v_unit === "pp" ? 0.5 : 1;
+const volt = (r, key) => mapSpan(span(r[key]), v => v * conv(r));
+const ratio = r => r.v_ignite != null && r.v_sustain != null ? span(r.v_sustain).m / span(r.v_ignite).m : null;
+const GAS_WORD = { neon: "Ne", argon: "Ar", helium: "He", xenon: "Xe", krypton: "Kr", nitrogen: "N2" };
+function primaryGas(r) {
+  const m = /(?<![A-Za-z])(Ne|Ar|He|Xe|Kr|N2|Hg)(?![a-z])|\b(air|neon|argon|helium|xenon|krypton|nitrogen)\b/i.exec(r.gas || "");
+  if (!m) return "不明・その他";
+  const w = m[0]; return GAS_WORD[w.toLowerCase()] || (w.toLowerCase() === "air" ? "air" : w);
+}
+const vlab = () => $("peak").checked ? "peak 換算" : "出典の表し方のまま";
+
+// 数値の項目。横軸・縦軸・範囲指定・並び順で共通に使う。
+const METRICS = {
+  p:     { label: "圧力", unit: "Torr", log: true, get: r => span(r.pressure_torr) },
+  gap:   { label: "放電の距離", unit: "mm", log: true, get: r => span(r.gap_mm) },
+  pd:    { label: "圧力×距離", unit: "Torr·cm", log: true, get: r => { const p = span(r.pressure_torr), g = span(r.gap_mm);
+           return p && g && { lo: p.lo * g.lo / 10, hi: p.hi * g.hi / 10, m: p.m * g.m / 10 }; } },
+  f:     { label: "周波数", unit: "kHz", log: true, get: r => mapSpan(span(r.freq_hz), v => v / 1000) },
+  vi:    { label: "点灯電圧", unit: "V", volt: true, log: true, get: r => volt(r, "v_ignite") },
+  vs:    { label: "維持電圧", unit: "V", volt: true, log: true, get: r => volt(r, "v_sustain") },
+  ratio: { label: "維持÷点灯", unit: "", log: false, get: r => span(ratio(r)) },
+  pw:    { label: "電力", unit: "W", log: true, get: r => span(r.power_w) },
+  i:     { label: "電流", unit: "mA", log: true, get: r => span(r.current_ma) },
+  year:  { label: "出典の年", unit: "", log: false, plain: true, get: r => span(typeof state.src[r.source]?.year === "number" ? state.src[r.source].year : null) },
+};
+const mlabel = k => { const m = METRICS[k]; const u = m.volt ? `V、${vlab()}` : m.unit; return m.label + (u ? ` [${u}]` : ""); };
+const PRESETS = [
+  ["点灯 × 維持", "vi", "vs"], ["比 × 形態", "grp", "ratio"], ["比 × 圧力", "p", "ratio"],
+  ["電圧 × 圧力", "p", "vboth"], ["電圧 × 距離", "gap", "vboth"], ["電圧 × 圧力×距離", "pd", "vboth"],
+  ["電圧 × 周波数", "f", "vboth"], ["圧力 × 距離", "gap", "p"],
+];
+
+// ---------------------------------------------------------------- 表示用の整形
+const fmt = v => v == null ? "—" : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US")
+  : Math.abs(v) >= 100 ? String(Math.round(v)) : String(+v.toPrecision(3));
+const rtext = x => { const s = span(x); return !s ? "—" : s.lo === s.hi ? fmt(s.lo) : fmt(s.lo) + "–" + fmt(s.hi); };
+function ftext(x) {
+  const s = span(x); if (!s) return "—"; if (s.hi === 0) return "DC";
+  const [d, u] = s.hi >= 1e6 ? [1e6, "MHz"] : s.hi >= 1e3 ? [1e3, "kHz"] : [1, "Hz"];
+  return (s.lo === s.hi ? fmt(s.lo / d) : fmt(s.lo / d) + "–" + fmt(s.hi / d)) + " " + u;
+}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : null;
+const imgPath = r => r.image ? "papers/" + r.image.split("/").map(encodeURIComponent).join("/") : null;
+const sig = v => +v.toPrecision(3);
+
+// ---------------------------------------------------------------- 絞り込み
+function matches(r) {
+  for (const k in state.ranges) {
+    const { min, max } = state.ranges[k]; if (min == null && max == null) continue;
+    const s = METRICS[k].get(r); if (!s) return false;
+    if (min != null && s.hi < min) return false;
+    if (max != null && s.lo > max) return false;
+  }
+  const c = state.chips;
+  if (c.grp.size && !c.grp.has(group(r))) return false;
+  if (c.gas.size && !c.gas.has(r._gas)) return false;
+  if (c.kind.size && !c.kind.has(state.src[r.source]?.kind)) return false;
+  if (c.conf.size && !c.conf.has(r.confidence)) return false;
+  for (const h of c.has) if (h === "image" ? !r.image : !METRICS[h].get(r)) return false;
+  if (state.q && !r._text.includes(state.q)) return false;
+  return true;
+}
+function buildFilters() {
+  const box = $("ranges");
+  for (const k of ["p", "gap", "pd", "f", "vi", "vs", "ratio", "pw", "i", "year"]) {
+    const m = METRICS[k], w = document.createElement("span"); w.className = "rng";
+    w.innerHTML = `${esc(m.label)} <input type="number" step="any" data-k="${k}" data-b="min" aria-label="${esc(m.label)} の下限" placeholder="下限">〜` +
+      `<input type="number" step="any" data-k="${k}" data-b="max" aria-label="${esc(m.label)} の上限" placeholder="上限"><span class="u">${esc(m.unit)}</span>`;
+    box.append(w);
+  }
+  box.addEventListener("input", debounce(() => { readRanges(); refresh(); }));
+  const count = (f) => state.all.filter(f).length;
+  const chip = (set, id, key, label, n) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.key = key;
+    b.setAttribute("aria-pressed", "false"); b.innerHTML = `${esc(label)}<small>${n}</small>`;
+    b.addEventListener("click", () => { set.has(key) ? set.delete(key) : set.add(key); b.setAttribute("aria-pressed", set.has(key)); refresh(); });
+    $(id).append(b);
+  };
+  for (const g in GROUPS) chip(state.chips.grp, "c-grp", g, GROUPS[g].short, count(r => group(r) === g));
+  for (const g of GASES) chip(state.chips.gas, "c-gas", g, g, count(r => r._gas === g));
+  for (const k in KINDS) { const n = count(r => state.src[r.source]?.kind === k); if (n) chip(state.chips.kind, "c-kind", k, KINDS[k], n); }
+  for (const k in CONF) chip(state.chips.conf, "c-conf", k, CONF[k], count(r => r.confidence === k));
+  for (const k in HAS) chip(state.chips.has, "c-has", k, HAS[k], count(r => k === "image" ? r.image : METRICS[k].get(r)));
+  $("q").addEventListener("input", debounce(() => { state.q = $("q").value.trim().toLowerCase(); refresh(); }));
+  $("reset").addEventListener("click", () => {
+    state.ranges = {}; state.q = ""; $("q").value = "";
+    for (const k in state.chips) state.chips[k].clear();
+    for (const i of document.querySelectorAll("#ranges input")) i.value = "";
+    for (const b of document.querySelectorAll(".chip")) b.setAttribute("aria-pressed", "false");
+    refresh();
+  });
+}
+function readRanges() {
+  state.ranges = {};
+  for (const i of document.querySelectorAll("#ranges input")) {
+    if (i.value === "" || isNaN(+i.value)) continue;
+    (state.ranges[i.dataset.k] ||= { min: null, max: null })[i.dataset.b] = +i.value;
+  }
+}
+function setRange(k, min, max) {
+  for (const [b, v] of [["min", min], ["max", max]]) document.querySelector(`#ranges input[data-k="${k}"][data-b="${b}"]`).value = v;
+}
+const debounce = (f, ms = 160) => { let t; return () => { clearTimeout(t); t = setTimeout(f, ms); }; };
+
+// ---------------------------------------------------------------- 目盛り
+function niceLog(lo, hi) {
+  const step = (v, up) => { const k = Math.floor(Math.log10(v)); const c = [1, 2, 5, 10].map(m => m * 10 ** k);
+    return up ? c.find(x => x >= v * 0.999) : [...c].reverse().find(x => x <= v * 1.001); };
+  return [step(lo / 1.25, false), step(hi * 1.25, true)];
+}
+function logTicks([lo, hi]) {
+  const all = [];
+  for (let k = Math.floor(Math.log10(lo)); k <= Math.ceil(Math.log10(hi)); k++)
+    for (const m of [1, 2, 5]) { const v = m * 10 ** k; if (v >= lo * 0.999 && v <= hi * 1.001) all.push({ v, m }); }
+  let t = all.length > 9 ? all.filter(t => t.m === 1) : all;
+  if (t.length > 9) t = t.filter((_, i) => i % Math.ceil(t.length / 8) === 0);
+  return t.map(t => +t.v.toPrecision(3));
+}
+function linAxis(lo, hi) {
+  if (lo === hi) { lo -= Math.abs(lo) * 0.1 || 1; hi += Math.abs(hi) * 0.1 || 1; }
+  const raw = (hi - lo) / 6, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const a = Math.floor((lo - (hi - lo) * 0.04) / step) * step, b = Math.ceil((hi + (hi - lo) * 0.04) / step) * step, ticks = [];
+  for (let v = a; v <= b + step / 2; v += step) ticks.push(+v.toPrecision(10));
+  return { dom: [a, b], ticks };
+}
+function makeScale(dom, [p, q], log) {
+  const f = log ? Math.log10 : x => x, a = f(dom[0]), b = f(dom[1]);
+  const s = v => p + (f(v) - a) / (b - a) * (q - p);
+  s.inv = px => { const u = a + (px - p) / (q - p) * (b - a); return log ? 10 ** u : u; };
+  return s;
+}
+
+// ---------------------------------------------------------------- 散布図
+const el = (name, attrs = {}, parent) => { const e = document.createElementNS(SVGNS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+function marker(shape, x, y, cls, parent) {
+  if (shape === "circle") return el("circle", { cx: x, cy: y, r: 4.6, class: cls }, parent);
+  if (shape === "square") return el("rect", { x: x - 4.2, y: y - 4.2, width: 8.4, height: 8.4, class: cls }, parent);
+  if (shape === "triangle") return el("path", { d: `M${x},${y - 5.8}L${x + 5.4},${y + 4.2}L${x - 5.4},${y + 4.2}Z`, class: cls }, parent);
+  return el("path", { d: `M${x},${y - 5.8}L${x + 5.8},${y}L${x},${y + 5.8}L${x - 5.8},${y}Z`, class: cls }, parent);
+}
+function swatch(g, hollow) {
+  const s = el("svg", { width: 16, height: 16, viewBox: "0 0 16 16" });
+  marker(GROUPS[g].shape, 8, 8, "mk" + (hollow ? " hollow" : ""), el("g", { class: "rec g-" + g }, s)); return s;
+}
+
+function draw() {
+  const recs = state.shown, plot = $("plot"), xk = $("xsel").value, yk = $("ysel").value;
+  const cat = xk === "grp", both = yk === "vboth", xlog = !cat && $("xlog").checked, ylog = $("ylog").checked;
+  plot.querySelector("svg")?.remove();
+  $("xlog").disabled = cat;
+
+  const lg = $("legend"); lg.textContent = "";
+  for (const g in GROUPS) { const s = document.createElement("span"); s.append(swatch(g), GROUPS[g].label); lg.append(s); }
+  if (both) for (const [h, t] of [[false, "塗り = 点灯"], [true, "白抜き = 維持"]]) {
+    const s = document.createElement("span"); s.append(swatch("ball", h), t); lg.append(s); }
+
+  // 点の計算
+  const ySeries = both ? [{ k: "vi" }, { k: "vs", hollow: true }] : [{ k: yk }];
+  const pts = []; let noVal = 0, nonPos = 0;
+  for (const r of recs) {
+    const xs = cat ? null : METRICS[xk].get(r);
+    const ys = ySeries.map(s => ({ ...s, v: METRICS[s.k].get(r) })).filter(s => s.v);
+    if (!cat && !xs || !ys.length) { noVal++; continue; }
+    if (xlog && xs.lo <= 0 || ylog && ys.some(s => s.v.lo <= 0)) { nonPos++; continue; }
+    pts.push({ r, xs, ys });
+  }
+
+  // 2 列表示のときは、パネルの残りの高さに収める
+  const panel = plot.parentElement, twoCol = matchMedia("(min-width: 901px)").matches;
+  const avail = panel.clientHeight - (plot.offsetTop - panel.offsetTop) - 64;
+  const W = Math.max(420, plot.clientWidth), H = Math.round(twoCol ? Math.min(640, Math.max(300, avail)) : Math.min(620, Math.max(380, W * 0.7)));
+  const M = { l: 66, r: 18, t: 14, b: 46 }, x0 = M.l, x1 = W - M.r, y0 = H - M.b, y1 = M.t;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "散布図" });
+  const ylabel = both ? `点灯電圧・維持電圧 [V、${vlab()}]` : mlabel(yk);
+  if (!pts.length) {
+    el("text", { x: W / 2, y: H / 2, "text-anchor": "middle", class: "axis-title" }, svg).textContent = "この軸の組み合わせで描ける記録がない";
+    plot.prepend(svg); $("note").textContent = `条件に合う ${recs.length} 件のうち 0 件を表示。`; return;
+  }
+
+  const ext = a => [Math.min(...a.map(s => s.lo)), Math.max(...a.map(s => s.hi))];
+  const axisOf = (spans, log) => { const [lo, hi] = ext(spans);
+    if (log) { const dom = niceLog(lo, hi); return { dom, ticks: logTicks(dom) }; } return linAxis(lo, hi); };
+  let ya = axisOf(pts.flatMap(p => p.ys.map(s => s.v)), ylog), xa = cat ? null : axisOf(pts.map(p => p.xs), xlog);
+  const same = !cat && METRICS[xk].volt && (both || METRICS[yk].volt) && xlog === ylog;   // 電圧どうしは同じ範囲にそろえる
+  if (same) { const lo = Math.min(xa.dom[0], ya.dom[0]), hi = Math.max(xa.dom[1], ya.dom[1]);
+    xa = ya = xlog ? { dom: [lo, hi], ticks: logTicks([lo, hi]) } : linAxis(lo, hi); }
+  const sy = makeScale(ya.dom, [y0, y1], ylog), sx = cat ? null : makeScale(xa.dom, [x0, x1], xlog);
+  const cats = Object.keys(GROUPS), band = (x1 - x0) / cats.length;
+  const tickText = (k, v) => k !== "vboth" && METRICS[k]?.plain ? String(v) : fmt(v);
+
+  const axis = el("g", { class: "axis" }, svg);
+  for (const v of ya.ticks) {
+    el("line", { x1: x0, x2: x1, y1: sy(v), y2: sy(v), class: "gridline" }, axis);
+    el("text", { x: x0 - 8, y: sy(v) + 4, "text-anchor": "end" }, axis).textContent = tickText(yk, v);
+  }
+  if (cat) cats.forEach((g, i) => el("text", { x: x0 + band * (i + 0.5), y: y0 + 20, "text-anchor": "middle" }, axis).textContent = GROUPS[g].short);
+  else for (const v of xa.ticks) {
+    el("line", { x1: sx(v), x2: sx(v), y1: y0, y2: y1, class: "gridline" }, axis);
+    el("text", { x: sx(v), y: y0 + 18, "text-anchor": "middle" }, axis).textContent = tickText(xk, v);
+  }
+  el("rect", { x: x0, y: y1, width: x1 - x0, height: y0 - y1, class: "frame" }, svg);
+  el("text", { x: 14, y: (y0 + y1) / 2, transform: `rotate(-90 14 ${(y0 + y1) / 2})`, "text-anchor": "middle", class: "axis-title" }, svg).textContent = ylabel;
+  if (!cat) el("text", { x: (x0 + x1) / 2, y: H - 8, "text-anchor": "middle", class: "axis-title" }, svg).textContent = mlabel(xk);
+
+  // 目安の線
+  const clip = el("clipPath", { id: "clip" }, svg); el("rect", { x: x0, y: y1, width: x1 - x0, height: y0 - y1 }, clip);
+  const guides = el("g", { class: "guide" }, svg);
+  if (xk === "vi" && yk === "vs" && xlog && ylog) for (const k of [1, 0.75, 0.5]) {
+    el("line", { x1: sx(xa.dom[0]), y1: sy(xa.dom[0] * k), x2: sx(xa.dom[1]), y2: sy(xa.dom[1] * k), "clip-path": "url(#clip)" }, guides);
+    const xv = Math.min(xa.dom[1], ya.dom[1] / k) / 1.12;
+    el("text", { x: sx(xv) - 6, y: sy(xv * k) - 6, "text-anchor": "end" }, guides).textContent = k === 1 ? "維持 = 点灯" : "×" + k;
+  }
+  if (yk === "ratio" && ya.dom[0] < 1 && ya.dom[1] > 1) {
+    el("line", { x1: x0, x2: x1, y1: sy(1), y2: sy(1) }, guides);
+    el("text", { x: x1 - 6, y: sy(1) - 6, "text-anchor": "end" }, guides).textContent = "維持 = 点灯";
+  }
+
+  // 範囲指定のドラッグ面（点より下に置く）
+  const bg = el("rect", { x: x0, y: y1, width: x1 - x0, height: y0 - y1, class: "bg" }, svg);
+  const layer = el("g", {}, svg);
+  if (cat) for (const g of cats) {                 // 同じ形態の中で、値の順に左右へ振る
+    const col = pts.filter(p => group(p.r) === g).sort((a, b) => a.ys[0].v.m - b.ys[0].v.m), n = Math.min(9, Math.max(1, Math.floor(band / 14) - 1));
+    col.forEach((p, i) => p.px = x0 + band * (cats.indexOf(g) + 0.5) + ((i % n) - (n - 1) / 2) * 12);
+  }
+  for (const p of pts) {
+    const g = group(p.r), px = cat ? p.px : sx(p.xs.m);
+    const node = el("g", { class: `rec g-${g}`, "data-id": p.r.id }, layer), pys = p.ys.map(s => sy(s.v.m));
+    if (pys.length > 1) el("line", { x1: px, x2: px, y1: pys[0], y2: pys[1], class: "link" }, node);
+    p.ys.forEach((s, i) => {
+      if (s.v.lo !== s.v.hi) el("line", { x1: px, x2: px, y1: sy(s.v.lo), y2: sy(s.v.hi), class: "whisker" }, node);
+      if (p.xs && p.xs.lo !== p.xs.hi) el("line", { x1: sx(p.xs.lo), x2: sx(p.xs.hi), y1: pys[i], y2: pys[i], class: "whisker" }, node);
+    });
+    p.ys.forEach((s, i) => { el("circle", { cx: px, cy: pys[i], r: 10, class: "hit" }, node);
+      marker(GROUPS[g].shape, px, pys[i], "mk" + (s.hollow ? " hollow" : ""), node); });
+    node.addEventListener("pointerenter", e => { hover(p.r.id); showTip(p.r, e); });
+    node.addEventListener("pointermove", e => showTip(p.r, e));
+    node.addEventListener("pointerleave", () => { hover(null); $("tip").style.display = "none"; });
+    node.addEventListener("click", () => select(p.r.id, true));
+  }
+  plot.prepend(svg);
+
+  // ドラッグした範囲を、絞り込みの範囲に入れる
+  let start = null, box = null;
+  const pos = e => { const b = svg.getBoundingClientRect(), k = W / b.width;
+    return [Math.min(x1, Math.max(x0, (e.clientX - b.left) * k)), Math.min(y0, Math.max(y1, (e.clientY - b.top) * k))]; };
+  bg.addEventListener("pointerdown", e => { start = pos(e); try { bg.setPointerCapture(e.pointerId); } catch {} box = el("rect", { class: "brush" }, svg); });
+  bg.addEventListener("pointermove", e => { if (!start) return; const [x, y] = pos(e);
+    box.setAttribute("x", Math.min(x, start[0])); box.setAttribute("y", Math.min(y, start[1]));
+    box.setAttribute("width", Math.abs(x - start[0])); box.setAttribute("height", Math.abs(y - start[1])); });
+  bg.addEventListener("pointerup", e => {
+    if (!start) return; const [x, y] = pos(e), [sx0, sy0] = start; start = null; box.remove();
+    if (Math.abs(x - sx0) < 6 || Math.abs(y - sy0) < 6) { if (state.sel) select(state.sel, false); return; }
+    if (!cat) { const a = sx.inv(Math.min(x, sx0)), b = sx.inv(Math.max(x, sx0)); setRange(xk, sig(a), sig(b)); }
+    if (!both) { const a = sy.inv(Math.max(y, sy0)), b = sy.inv(Math.min(y, sy0)); setRange(yk, sig(a), sig(b)); }
+    readRanges(); refresh();
+  });
+
+  $("note").textContent = `条件に合う ${recs.length} 件のうち ${pts.length} 件を表示。` +
+    (noVal ? `軸の値がない ${noVal} 件は描いていない。` : "") +
+    (nonPos ? `値が 0 以下の ${nonPos} 件（直流の周波数 0 など）は対数軸に描けない。` : "") +
+    " 値に幅がある記録は中央に印を置き、幅を線で示す。グラフ上をドラッグすると、その範囲で絞り込む。";
+  applyClasses();
+}
+
+function showTip(r, e) {
+  const t = $("tip"), box = $("plot").getBoundingClientRect(), img = imgPath(r), q = ratio(r);
+  t.innerHTML = `<b>${esc(r.id)}</b>${img ? `<img src="${esc(img)}" alt="">` : ""}<table>` + [
+    ["形態", GROUPS[group(r)].short], ["気体", r.gas], ["圧力", rtext(r.pressure_torr) + " Torr"],
+    ["距離", rtext(r.gap_mm) + " mm"], ["周波数", ftext(r.freq_hz)],
+    ["点灯", rtext(r.v_ignite) + " " + UNIT[r.v_unit]], ["維持", rtext(r.v_sustain) + " " + UNIT[r.v_unit]],
+    ["維持÷点灯", q == null ? "—" : q.toFixed(2)],
+  ].map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("") + "</table>";
+  t.style.display = "block";
+  const x = e.clientX - box.left, y = e.clientY - box.top;
+  t.style.left = Math.max(4, Math.min(x + 14, box.width - t.offsetWidth - 4)) + "px";
+  t.style.top = Math.max(4, Math.min(y + 14, box.height - t.offsetHeight - 4)) + "px";
+}
+
+// ---------------------------------------------------------------- 右の一覧
+function renderList() {
+  const key = $("sort").value, order = Object.keys(GROUPS), list = $("list");
+  const val = key === "grp" ? r => order.indexOf(group(r)) : key === "id" ? () => 0 : r => METRICS[key].get(r)?.m ?? Infinity;
+  const recs = [...state.shown].sort((a, b) => val(a) - val(b) || a.id.localeCompare(b.id));
+  list.textContent = "";
+  if (!recs.length) { list.innerHTML = `<div class="empty">条件に合う記録がない。</div>`; return; }
+  const frag = document.createDocumentFragment();
+  for (const r of recs) {
+    const s = state.src[r.source] || {}, g = group(r), url = safeUrl(s.url), img = imgPath(r), q = ratio(r);
+    const card = document.createElement("article");
+    card.className = "card"; card.dataset.id = r.id;
+    card.innerHTML =
+      (img ? `<a class="thumb" href="${esc(img)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(img)}" alt="${esc(r.id)} の画像"></a>`
+           : `<div class="thumb none">画像なし</div>`) +
+      `<div><h2><span class="sw"></span>${esc(r.id)} <span class="grp">${esc(GROUPS[g].short)}・${esc(KINDS[s.kind] || "")}・確度 ${esc(CONF[r.confidence] || "")}</span></h2>
+       <dl><dt>気体</dt><dd>${esc(r.gas)}</dd>
+           <dt>圧力</dt><dd>${esc(rtext(r.pressure_torr))} Torr</dd>
+           <dt>距離</dt><dd>${esc(rtext(r.gap_mm))} mm</dd>
+           <dt>周波数</dt><dd>${esc(ftext(r.freq_hz))}</dd>
+           <dt>点灯 → 維持</dt><dd>${esc(rtext(r.v_ignite))} → ${esc(rtext(r.v_sustain))} ${r.v_ignite != null || r.v_sustain != null ? esc(UNIT[r.v_unit]) : ""}${q == null ? "" : `（比 ${q.toFixed(2)}）`}</dd>
+</dl>
+       ${r.appearance_ja ? `<p class="look">${esc(r.appearance_ja)}</p>` : ""}
+       <details><summary>形状・根拠・注意</summary>
+         ${r.geometry ? `<p>形状: ${esc(r.geometry)}</p>` : ""}
+         ${r.evidence ? `<blockquote>${esc(r.evidence)}</blockquote>` : ""}
+         <p>${esc(r.locator || "")}${r.quote_check === "unmatched" ? "（引用文は原文と機械照合できていない）" : ""}</p>
+         ${r.note_ja ? `<p>注: ${esc(r.note_ja)}</p>` : ""}</details>
+       <p>出典: ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.title || r.source)}</a>` : esc(s.title || r.source)}${s.year ? "（" + esc(s.year) + "）" : ""}</p></div>`;
+    card.querySelector(".sw").append(swatch(g, false));
+    card.addEventListener("pointerenter", () => hover(r.id));
+    card.addEventListener("pointerleave", () => hover(null));
+    card.addEventListener("click", e => { if (!e.target.closest("a, summary, details")) select(r.id, false); });
+    frag.append(card);
+  }
+  list.append(frag); list.scrollTop = 0;
+}
+
+// ---------------------------------------------------------------- 連動
+let hovered = null;
+function hover(id) { hovered = id; applyClasses(); }
+function select(id, scroll) {
+  state.sel = state.sel === id ? null : id; applyClasses();
+  if (scroll && state.sel) document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function applyClasses() {
+  for (const n of document.querySelectorAll(".rec[data-id].hl, .card.hl, .rec[data-id].sel, .card.sel")) n.classList.remove("hl", "sel");
+  const mark = (id, cls) => { if (id) for (const n of document.querySelectorAll(`[data-id="${CSS.escape(id)}"]`)) n.classList.add(cls); };
+  mark(hovered, "hl"); mark(state.sel, "sel");
+  $("plot").querySelector("svg")?.classList.toggle("dim", !!(hovered || state.sel));
+}
+function refresh() {
+  state.shown = state.all.filter(matches);
+  if (state.sel && !state.shown.some(r => r.id === state.sel)) state.sel = null;
+  const n = state.shown.length, all = state.all.length;
+  $("count").textContent = `${n} 件 / 全 ${all} 件`;
+  $("meta").textContent = `全 ${all} 件のうち ${n} 件（${(n / all * 100).toFixed(1)}%）が条件に合う`;
+  const active = Object.values(state.ranges).filter(r => r.min != null || r.max != null).length
+    + Object.values(state.chips).reduce((a, s) => a + s.size, 0) + (state.q ? 1 : 0);
+  $("fsum").textContent = active ? `条件 ${active} 個` : "条件なし（全件）";
+  renderList(); draw();
+}
+
+// ---------------------------------------------------------------- 読み込み
+async function main() {
+  try {
+    if (!window.jsyaml) throw new Error("js-yaml を読み込めなかった（ネットワーク接続が必要）");
+    const get = async f => { const r = await fetch(f, { cache: "no-store" }); if (!r.ok) throw new Error(f + ": HTTP " + r.status); return jsyaml.load(await r.text()); };
+    const [recs, srcs] = await Promise.all([get("records.yaml"), get("sources.yaml")]);
+    state.src = Object.fromEntries(srcs.map(s => [s.key, s]));
+    for (const r of recs) {
+      r._gas = primaryGas(r);
+      r._text = [r.id, r.gas, r.geometry, r.appearance_ja, r.note_ja, state.src[r.source]?.title, state.src[r.source]?.authors].join(" ").toLowerCase();
+    }
+    state.all = recs;
+  } catch (err) {
+    $("filters").remove();
+    $("main").outerHTML = `<div class="panel error"><p><b>データを読み込めなかった。</b> ${esc(err.message)}</p>
+      <p>このページは <code>records.yaml</code> と <code>sources.yaml</code> をその場で読む。ファイルを直接開いた場合は読めないので、
+      <code>plasma00/</code> で <code>make view</code> を実行し、<code>http://localhost:8765/view.html</code> を開く。</p></div>`;
+    return;
+  }
+  buildFilters();
+  const opt = (sel, v, t) => { const o = document.createElement("option"); o.value = v; o.textContent = t; $(sel).append(o); };
+  opt("xsel", "grp", "形態（区分）"); opt("ysel", "vboth", "点灯電圧・維持電圧（両方）");
+  opt("sort", "grp", "形態"); opt("sort", "id", "ID");
+  for (const k in METRICS) { const m = METRICS[k], t = m.label + (m.unit ? ` [${m.unit}]` : ""); opt("xsel", k, t); opt("ysel", k, t); opt("sort", k, m.label); }
+  const setAxes = (x, y) => { $("xsel").value = x; $("ysel").value = y;
+    $("xlog").checked = x !== "grp" && METRICS[x].log; $("ylog").checked = y === "vboth" || METRICS[y].log; draw(); };
+  for (const [label, x, y] of PRESETS) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn"; b.textContent = label;
+    b.addEventListener("click", () => setAxes(x, y)); $("presets").append(b);
+  }
+  $("xsel").addEventListener("change", () => setAxes($("xsel").value, $("ysel").value));
+  $("ysel").addEventListener("change", () => setAxes($("xsel").value, $("ysel").value));
+  $("xlog").addEventListener("change", draw); $("ylog").addEventListener("change", draw);
+  $("peak").addEventListener("change", refresh);
+  $("sort").addEventListener("change", renderList);
+  $("xsel").value = "p"; $("ysel").value = "vboth"; $("xlog").checked = $("ylog").checked = true;
+  let last = "";   // パネルの大きさが変わったときだけ描き直す（グラフ自身の高さの変化では描き直さない）
+  const panel = $("plot").parentElement;
+  new ResizeObserver(() => { const k = panel.clientWidth + "x" + panel.clientHeight; if (k !== last) { last = k; draw(); } }).observe(panel);
+  $("filters").addEventListener("toggle", () => draw());
+  refresh();
+  // 再読み込みでブラウザが一覧のスクロール位置を復元することがあるので、先頭に戻す
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  for (const ms of [0, 300, 1000]) setTimeout(() => { if (!state.sel) $("list").scrollTop = 0; }, ms);
+}
+main();
+</script>
+</body>
+</html>

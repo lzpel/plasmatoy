@@ -13,7 +13,8 @@
 | [sources.yaml](sources.yaml) | 出典の一覧（題名・著者・年・URL・全文が読めるか） |
 | [check.py](check.py) | 項目の不備を一覧表示する。`uv run plasma00/check.py`。ファイルは書き換えない |
 | `papers/` | 集めた PDF と、記録ごとに切り抜いた画像 298 枚（`<分野>/<記録の ID>.jpg`）。各画像の出どころは `papers/images.json`。再配布できないものを含むので git には入れていない |
-| [makefile](makefile) | `make sync` で、リリースに置いた `plasma00_papers.tar.gz` を取得して `papers/` に展開する |
+| [makefile](makefile) | `make sync` で、リリースに置いた `plasma00_papers.tar.gz` を取得して `papers/` に展開する。`make view` で `view.html` 用のローカルサーバーを起動する |
+| [view.html](view.html) | 全記録を見るページ。範囲や区分で絞り込み、横軸と縦軸を選んで散布図にし、右に画像つきの一覧を出す。`records.yaml` をその場で読むので生成物は増えない。`make view` を実行して `http://localhost:8765/view.html` を開く（YAML の解釈に js-yaml を CDN から読み込む） |
 
 ## 記録の項目
 
