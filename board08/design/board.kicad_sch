@@ -1,0 +1,493 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "4ec23d97-ff8d-5872-8fc5-8cb073afb1b7")
+	(paper "A4")
+	(title_block
+		(title "plasmatoy board08 全体図 (XRSUTFER22-H1 48kHz 83.5% 高効率共振・92点)")
+		(date "2026-12-31")
+		(rev "8.0")
+		(comment 1 "100x100 mm 以内のフォーク形状面付け (ミシン目は C 境界のみ、他は全切断)")
+		(comment 2 "P: XL6008E1+HUSB238+SW (18点) / C: 分配+J202 (8点) / R1-3: ER22 + 47uH + CM0403CG (22点x3 = 計92点)")
+		(comment 3 "検証: board08/design/power80.py, resonance80.py (2mm ガラス 1700Vrms DBD 負荷 17/17 PASS)")
+	)
+	(lib_symbols)
+	(polyline
+		(pts
+			(xy 162.56 48.26)
+			(xy 198.12 48.26)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d190aa9c-b680-58b1-a8bb-707c236661ef")
+	)
+	(polyline
+		(pts
+			(xy 254 48.26)
+			(xy 264.16 48.26)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "4cf5c54e-b901-5199-ab3f-17e3ea24565c")
+	)
+	(polyline
+		(pts
+			(xy 162.56 90.17)
+			(xy 198.12 90.17)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "6cccc315-79d5-5646-b291-52bc8943f505")
+	)
+	(polyline
+		(pts
+			(xy 254 90.17)
+			(xy 264.16 90.17)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "075ccfd8-0012-590f-aa69-47758ada7cb8")
+	)
+	(polyline
+		(pts
+			(xy 162.56 132.08)
+			(xy 198.12 132.08)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "119ff7bd-c2e6-576d-b4c7-10effd6e3b58")
+	)
+	(polyline
+		(pts
+			(xy 254 132.08)
+			(xy 264.16 132.08)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "ac501d57-b05a-5d3d-9e5f-d5b507b28557")
+	)
+	(polyline
+		(pts
+			(xy 81.28 86.36)
+			(xy 111.76 86.36)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "6c3795d4-c3cc-57cf-b54c-d15b4cfc1a99")
+	)
+	(polyline
+		(pts
+			(xy 15.24 86.36)
+			(xy 30.48 86.36)
+		)
+		(stroke
+			(width 0.2)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "271421f2-7c7a-58f8-8d29-173b2ece80e1")
+	)
+	(text "最小給電回路 P (18点)\n\nUSB-C (右端)\nHUSB238 最大20V交渉\nSW101 + AO3401A x2\nXL6008E1 19.34V昇圧\nL101=47uH (共振共用)"
+		(exclude_from_sim no)
+		(at 33.02 72.39 0)
+		(effects
+			(font
+				(size 1.25 1.25)
+			)
+			(justify left)
+		)
+		(uuid "cccc3d18-7696-5c3f-b578-3fbf32926366")
+	)
+	(text "分配基板 C\n(8 点構成)\n\nV+ / GND 3 系統分配\nV+ ジャンパ x3\nJ202 (OUT/IN パッチ)"
+		(exclude_from_sim no)
+		(at 114.3 71.12 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left)
+		)
+		(uuid "79851b52-c4b0-5c14-a8e5-11946b209453")
+	)
+	(text "48kHz 自励共振 1 (22点)\nXRSUTFER22-H1 (14T:2000T)\nCM0403CG CT + 47uH (高圧C 0個)\n2664Vrms / 7.7W / 効率 83.5%"
+		(exclude_from_sim no)
+		(at 200.66 44.45 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "a0dee426-1e1a-5ba7-9f29-8a2f4fec4175")
+	)
+	(text "J211 - J301\nV+, IN, GND, OUT, V+"
+		(exclude_from_sim no)
+		(at 163.83 54.61 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "8edf657d-ba56-5f83-bb5c-963306af60d9")
+	)
+	(text "HV 1"
+		(exclude_from_sim no)
+		(at 256.54 53.34 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "d4f8c56f-2d0a-53a9-882a-866f6d85901e")
+	)
+	(text "48kHz 自励共振 2 (22点)\nXRSUTFER22-H1 (14T:2000T)\nCM0403CG CT + 47uH (高圧C 0個)\n2664Vrms / 7.7W / 効率 83.5%"
+		(exclude_from_sim no)
+		(at 200.66 86.36 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "3ec09e47-29aa-5dc4-a37f-d44e3b500ce1")
+	)
+	(text "J221 - J401\nV+, IN, GND, OUT, V+"
+		(exclude_from_sim no)
+		(at 163.83 96.52 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "c87e4077-b4fc-52ad-844b-7465980a1e56")
+	)
+	(text "HV 2"
+		(exclude_from_sim no)
+		(at 256.54 95.25 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "84d14d2d-fb75-5034-ac06-c329a6ede7cd")
+	)
+	(text "48kHz 自励共振 3 (22点)\nXRSUTFER22-H1 (14T:2000T)\nCM0403CG CT + 47uH (高圧C 0個)\n2664Vrms / 7.7W / 効率 83.5%"
+		(exclude_from_sim no)
+		(at 200.66 128.27 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "9bf550bc-6696-5cf9-8c1b-3c4be91b2556")
+	)
+	(text "J231 - J501\nV+, IN, GND, OUT, V+"
+		(exclude_from_sim no)
+		(at 163.83 138.43 0)
+		(effects
+			(font
+				(size 1.15 1.15)
+			)
+			(justify left)
+		)
+		(uuid "e77f8f48-c19f-5d0b-b327-c76972e048b4")
+	)
+	(text "HV 3"
+		(exclude_from_sim no)
+		(at 256.54 137.16 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "b3079964-47d0-50e0-b507-edb8ca6bdfc5")
+	)
+	(text "J102 - J201\nV+, -, GND, -, V+"
+		(exclude_from_sim no)
+		(at 82.55 92.71 0)
+		(effects
+			(font
+				(size 1.2 1.2)
+			)
+			(justify left)
+		)
+		(uuid "96ded18f-2acb-55a7-9bff-cd0c7b8302a1")
+	)
+	(text "USB-C"
+		(exclude_from_sim no)
+		(at 15.24 83.82 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "9f45712b-ac55-5ded-b179-0d64cf53e39b")
+	)
+	(text "面付け (board.kicad_pcb, 100.0 x 100.0 mm フォーク形状):\n  C 1 1 1\n  C 2 2 2\n  C 3 3 3\n  C P P P\n※ 2mm ガラス越し 10cm 放電 (40-60kHz / 3000Vrms 点火 / 2200Vrms 維持) に適合"
+		(exclude_from_sim no)
+		(at 30.48 167.64 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "900cfb86-e7ee-52ad-840d-b698395f4f4d")
+	)
+	(sheet
+		(at 30.48 66.04)
+		(size 50.8 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "aa313e57-9554-5525-9c68-778762643ceb")
+		(property "Sheetname" "P_power"
+			(at 30.48 65.278 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30.48 107.442 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4ec23d97-ff8d-5872-8fc5-8cb073afb1b7"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 35.56)
+		(size 50.8 111.76)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "b1f00887-1d52-5aa5-8010-98ec402bcd5f")
+		(property "Sheetname" "C_control"
+			(at 111.76 34.798 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "control.kicad_sch"
+			(at 111.76 148.082 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4ec23d97-ff8d-5872-8fc5-8cb073afb1b7"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 198.12 35.56)
+		(size 55.88 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "9f21d39d-f6c9-5cf6-a0e6-16304707378f")
+		(property "Sheetname" "R1"
+			(at 198.12 34.798 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 198.12 64.262 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4ec23d97-ff8d-5872-8fc5-8cb073afb1b7"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 198.12 77.47)
+		(size 55.88 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "f8c453ee-3fa5-572c-9876-90fb0670a16f")
+		(property "Sheetname" "R2"
+			(at 198.12 76.708 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 198.12 106.172 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4ec23d97-ff8d-5872-8fc5-8cb073afb1b7"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 198.12 119.38)
+		(size 55.88 27.94)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill
+			(color 255 255 194 1)
+		)
+		(uuid "d509eb5a-85a9-5ad4-b431-4509a4b41340")
+		(property "Sheetname" "R3"
+			(at 198.12 118.618 0)
+			(effects
+				(font
+					(size 1.5 1.5)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resonant.kicad_sch"
+			(at 198.12 148.082 0)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "board"
+				(path "/4ec23d97-ff8d-5872-8fc5-8cb073afb1b7"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
