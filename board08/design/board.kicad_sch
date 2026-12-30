@@ -5,12 +5,12 @@
 	(uuid "4ec23d97-ff8d-5872-8fc5-8cb073afb1b7")
 	(paper "A4")
 	(title_block
-		(title "plasmatoy board08 全体図 (ER22 + 7T OVP・98点)")
+		(title "plasmatoy board08 全体図 (TPS54331 + ER22 自励・98点)")
 		(date "2026-12-31")
-		(rev "8.1")
+		(rev "8.2")
 		(comment 1 "100x100 mm フォーク形状面付け (ミシン目は C 境界のみ、他は全切断)")
 		(comment 2 "P(18点) / C(8点) / R1-3(24点x3) = 合計 98 点 (<=100点)")
-		(comment 3 "power80.py, resonance80.py: nolight <10W + vpl 3条件 19/19 PASS")
+		(comment 3 "power80.py, resonance80.py: rng 独立公差テスト全 41/41 PASS")
 	)
 	(lib_symbols)
 	(polyline
@@ -147,16 +147,16 @@
 		)
 		(uuid "79851b52-c4b0-5c14-a8e5-11946b209453")
 	)
-	(text "48kHz OVP 自励共振 1 (24点)\nXRSUTFER22-H1 (14T+7T:2000T)\n無点灯 3.5-4.4kV / 計<9.5W\n点灯 21-32W / 効率 67-83%"
+	(text "TPS54331 + ER22 自励 1 (24点)\n7T チャージポンプ OVP 定電圧化\nce=1-6pF 無点灯 <9.5W (崖なし)\n点灯 750/1200/1700V 効率 64-82%"
 		(exclude_from_sim no)
 		(at 200.66 44.45 0)
 		(effects
 			(font
-				(size 1.2 1.2)
+				(size 1.15 1.15)
 			)
 			(justify left)
 		)
-		(uuid "7f2ce1f8-c274-5236-993a-37fc025b8530")
+		(uuid "dd1673bd-1dac-55d2-aa00-f26f277307e5")
 	)
 	(text "J211 - J301\nV+, IN, GND, OUT, V+"
 		(exclude_from_sim no)
@@ -180,16 +180,16 @@
 		)
 		(uuid "d4f8c56f-2d0a-53a9-882a-866f6d85901e")
 	)
-	(text "48kHz OVP 自励共振 2 (24点)\nXRSUTFER22-H1 (14T+7T:2000T)\n無点灯 3.5-4.4kV / 計<9.5W\n点灯 21-32W / 効率 67-83%"
+	(text "TPS54331 + ER22 自励 2 (24点)\n7T チャージポンプ OVP 定電圧化\nce=1-6pF 無点灯 <9.5W (崖なし)\n点灯 750/1200/1700V 効率 64-82%"
 		(exclude_from_sim no)
 		(at 200.66 86.36 0)
 		(effects
 			(font
-				(size 1.2 1.2)
+				(size 1.15 1.15)
 			)
 			(justify left)
 		)
-		(uuid "568f276b-4822-5673-bcb5-bab880636015")
+		(uuid "fa0a7ce3-b6db-5633-b702-4668bc4c8973")
 	)
 	(text "J221 - J401\nV+, IN, GND, OUT, V+"
 		(exclude_from_sim no)
@@ -213,16 +213,16 @@
 		)
 		(uuid "84d14d2d-fb75-5034-ac06-c329a6ede7cd")
 	)
-	(text "48kHz OVP 自励共振 3 (24点)\nXRSUTFER22-H1 (14T+7T:2000T)\n無点灯 3.5-4.4kV / 計<9.5W\n点灯 21-32W / 効率 67-83%"
+	(text "TPS54331 + ER22 自励 3 (24点)\n7T チャージポンプ OVP 定電圧化\nce=1-6pF 無点灯 <9.5W (崖なし)\n点灯 750/1200/1700V 効率 64-82%"
 		(exclude_from_sim no)
 		(at 200.66 128.27 0)
 		(effects
 			(font
-				(size 1.2 1.2)
+				(size 1.15 1.15)
 			)
 			(justify left)
 		)
-		(uuid "c92bc5bc-4fe3-52a4-b05e-95f4fc4a601e")
+		(uuid "cf5b852f-79eb-5e67-a9d7-79d1a47cd438")
 	)
 	(text "J231 - J501\nV+, IN, GND, OUT, V+"
 		(exclude_from_sim no)

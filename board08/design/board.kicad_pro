@@ -378,6 +378,14 @@
       },
       {
         "netclass": "Power",
+        "pattern": "/R1/BSW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/R1/VHB"
+      },
+      {
+        "netclass": "Power",
         "pattern": "/R1/SW"
       },
       {
@@ -394,6 +402,14 @@
       },
       {
         "netclass": "Power",
+        "pattern": "/R2/BSW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/R2/VHB"
+      },
+      {
+        "netclass": "Power",
         "pattern": "/R2/SW"
       },
       {
@@ -407,6 +423,14 @@
       {
         "netclass": "Power",
         "pattern": "/R3/V+"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/R3/BSW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "/R3/VHB"
       },
       {
         "netclass": "Power",

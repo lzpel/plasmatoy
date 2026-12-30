@@ -7,7 +7,7 @@
 	(title_block
 		(title "plasmatoy board08 P: HUSB238 PD + XL6008E1 昇圧 (18点)")
 		(date "2026-12-31")
-		(rev "8.1")
+		(rev "8.2")
 		(comment 1 "HUSB238 20V 交渉 + SW101 & AO3401A x2 並列 (Basic 共用) 主電源入切")
 		(comment 2 "XL6008E1 (400kHz・3A NMOS) 5-15V->19.34V 昇圧 / 20V 時は自動素通し")
 		(comment 3 "L101 (CYA1040-47UH 129mOhm) は共振基板 L301/401/501 と共用")
