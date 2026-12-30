@@ -1,0 +1,1789 @@
+# 出典の一覧。項目の定義は README.md。records.yaml の source がここの key を指す。
+
+- key: campanell2010
+  topic: globe
+  kind: paper
+  year: 2010
+  title: Measurements of the Motion of Plasma Filaments in a Plasma Ball (PPPL-4485; published as Phys. Plasmas 17, 053507, 2010)
+  authors: M. Campanell, J. Laird, T. Provost, S. Vasquez, S.J. Zweben
+  url: https://bp-pub.pppl.gov/pub_report/2010/PPPL-4485-abs.html
+  pdf_url: https://bp-pub.pppl.gov/pub_report/2010/PPPL-4485.pdf
+  access: open
+  lang: en
+  summary_ja: 市販プラズマボール(Edmund Scientific Nebula)のガス(Ne+Xe, 740 Torr)・駆動(約5 kV, 26 kHz)を実測し、高速カメラでフィラメントの運動を観測。外部パルス発生器とバリアックで周波数・電圧を振り、グロー→拡散フィラメント→鋭いフィラメントの遷移を記録。2 L フラスコの自作ボールでガス圧・ガス種も変えた。
+
+- key: burin2015
+  topic: globe
+  kind: paper
+  year: 2015
+  title: On filament structure and propagation within a commercial plasma globe
+  authors: M. J. Burin, G. G. Simmons, H. G. Ceja, S. J. Zweben, A. Nagy, C. Brunkhorst
+  url: https://pubs.aip.org/aip/pop/article/22/5/053509/111098/On-filament-structure-and-propagation-within-a
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 8インチ市販プラズマグローブ(Ne主体 720±20 Torr)の電源を高圧アンプ(Trek 10-10B-HS)に置き換え、±2〜±5 kV・1〜20 kHz の矩形波で駆動。電圧・電流(Q-V)と同期高速撮影で、維持下限電圧、フィラメント本数・直径、電流、等価回路の容量を測定。出版社サイトの HTML 全文を閲覧できた(OSTI には全文なし)。
+
+- key: simmons2013
+  topic: globe
+  kind: paper
+  year: 2013
+  title: Voltage Effects on a Commercial Plasma Globe (APS DPP 2013, JP8.00028, abstract)
+  authors: G.G. Simmons, L. Saucedo, M.J. Burin, A. Nagy, S. Zweben
+  url: https://meetings-archive.aps.org/dpp/2013/jp8/28/
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: APS プラズマ物理部会のポスター抄録。市販グローブの典型条件(Ne/Xe, 約740 Torr, 5〜10 kV, 約25 kHz)と、電圧・周波数がフィラメントに与える影響の定性的結論のみ(数値データは抄録に無い)。
+
+- key: shishpanov2020
+  topic: globe
+  kind: paper
+  year: 2020
+  title: Low-frequency one-electrode discharge in long tubes at low gas pressure
+  authors: A.I. Shishpanov, P.S. Bazhin, D.O. Ivanov, A.V. Meschanov
+  url: https://arxiv.org/abs/2001.00054
+  pdf_url: https://arxiv.org/pdf/2001.00054
+  access: open
+  lang: en
+  summary_ja: 長さ100 cm・内径1.5 cm の封じ切り管(Ne または Ar, 1 および 4 Torr)の片側電極だけに 1〜3.5 kV の矩形パルス(5 Hz〜10 kHz)を印加し、もう一方を浮かせた『一電極放電』の点灯電圧 Ub・最低維持電圧 Umin・プラズマ長・電流を測定。Plasma Research Express (2020) 掲載論文の arXiv 版。
+
+- key: volkov2021
+  topic: globe
+  kind: paper
+  year: 2021
+  title: 'Cold atmospheric pressure He-plasma jet and plasma ball interactions with the Venus flytrap: Electrophysiology and side effects'
+  authors: Alexander G. Volkov
+  url: https://par.nsf.gov/servlets/purl/10300895
+  pdf_url: https://par.nsf.gov/servlets/purl/10300895
+  access: open
+  lang: en
+  summary_ja: 市販 Nebula プラズマボール(直径20.32 cm)の外表面の電気信号を 10 kV 高圧分圧プローブとオシロで測定(26.81 kHz、振幅 2 kV)。主題は植物への電気刺激。
+
+- key: volkov2023
+  topic: globe
+  kind: paper
+  year: 2023
+  title: 'Cold Atmospheric Pressure Plasma Jet and Plasma Lamp Interaction with Plants: Electrostimulation, Reactive Oxygen and Nitrogen Species, and Side Effects'
+  authors: A.G. Volkov, J.S. Hairston, D. Patel, S. Sarkisov
+  url: https://par.nsf.gov/servlets/purl/10463488
+  pdf_url: https://par.nsf.gov/servlets/purl/10463488
+  access: open
+  lang: en
+  summary_ja: 市販 Nebula プラズマボール周囲の電気信号を高圧分圧プローブで測定(約22 kHz、表面から1 cm で振幅 628 V)。主題は植物への影響。
+
+- key: yunusov2020
+  topic: globe
+  kind: paper
+  year: 2020
+  title: Investigation of the electric field of the plasma ball
+  authors: R F Yunusov, E R Yunusova
+  url: https://iopscience.iop.org/article/10.1088/1742-6596/1683/3/032006
+  pdf_url: https://iopscience.iop.org/article/10.1088/1742-6596/1683/3/032006/pdf
+  access: open
+  lang: en
+  summary_ja: 直径10 cm・消費電力8 W の市販プラズマボールについて、DC 30 kV では点灯しないこと、外部のネオン球(点灯電圧85 V以下, 電極間3 mm)が10 cm 離れて点灯すること(外部電界 約30 V/mm)を報告。駆動 2〜5 kV・35 kHz は仕様値としての記載。
+
+- key: wolf2008cen
+  topic: globe
+  kind: hobby
+  year: 2008
+  title: What's That Stuff? Plasma Globes (Chemical & Engineering News 86(43))
+  authors: Lauren K. Wolf
+  url: https://cen.acs.org/articles/86/i43/Plasma-Globes.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: プラズマグローブの解説記事。発明者 Bill Parker と自作家 Scott Bogard への取材に基づき、ガス混合比(Ne 95%+Xe 5% など)と色、圧力(2〜10 Torr とする Bogard の発言)、電圧(小型は数千 V、博物館用大型は最大 30 kV)を紹介。測定論文ではない。
+
+- key: wikipedia_plasma_globe
+  topic: globe
+  kind: textbook
+  year: null
+  title: Plasma globe (Wikipedia)
+  authors: Wikipedia contributors
+  url: https://en.wikipedia.org/wiki/Plasma_globe
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 百科事典記事(wikitext を直接取得して確認)。駆動 約35 kHz・2〜5 kV(出典は Softpedia の一般向け記事)、ネオンをほぼ1気圧まで充填すると拡散した赤い発光になり、アルゴンを少量加えるとフィラメントができる、という記載(後者は出典なし)。一次測定ではない。
+
+- key: wikipedia_crackle_tube
+  topic: globe
+  kind: textbook
+  year: null
+  title: Crackle tube (Wikipedia)
+  authors: Wikipedia contributors
+  url: https://en.wikipedia.org/wiki/Crackle_tube
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 百科事典記事(wikitext を直接取得)。蛍光体を塗ったガラスビーズを二重管の隙間に詰め、5〜14 kV のトランスで稲妻状フィラメントを出すクラックル管の説明。平板型は Luminglas。出典の乏しい記述で測定値ではない。
+
+- key: boucher1999
+  topic: globe
+  kind: hobby
+  year: 1999
+  title: Plasma Displays & Inert Gas Discharge Tubes (IGDT)
+  authors: William J. Boucher (biltronix.com)
+  url: https://arcarc.xmission.com/Web%20Archives/biltronix.com/pdf_files/PlasmaDisplays.pdf
+  pdf_url: https://arcarc.xmission.com/Web%20Archives/biltronix.com/pdf_files/PlasmaDisplays.pdf
+  access: open
+  lang: en
+  summary_ja: 1988年から自作プラズマグローブを動かしている電子技術者の解説。経験則として圧力 2〜7 Torr、自励ハートレー発振のフライバックで 20〜40 kHz、7〜10インチ球に 10〜25 kV を推奨。測定方法の記載は無い。
+
+- key: barros2001
+  topic: globe
+  kind: hobby
+  year: 2001
+  title: POWERLABS Plasma Globe page / Homebuilt Plasma Globe (mirror)
+  authors: Sam Barros (PowerLabs)
+  url: https://pe2bz.philpem.me.uk/Lights/-%20Laser/Info-903-LightInfo/PlasmaSphere/plasmaglobes.htm
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 白熱電球・ネオン電球・6 L フラスコ(空気、冷蔵庫コンプレッサで排気)をフライバック(約20 kV, 約20 kHz)やテスラコイル(50 kV)で駆動した自作記録。圧力は真空計の読み(ゲージ値)で、一部は他サイトの受け売り。
+
+- key: klipstein_plaspher
+  topic: globe
+  kind: hobby
+  year: 2006
+  title: Plasma Spheres / Lightning Globes
+  authors: Don Klipstein
+  url: https://donklipstein.com/plaspher.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 照明技術に詳しい個人の解説ページ。中古の市販グローブを分光して N2+Ne+微量Ar と同定。ガス種ごとの見え方、電圧・周波数の目安(経験則)、電球を使う場合の注意を記載。
+
+- key: bogard2009
+  topic: globe
+  kind: hobby
+  year: 2009
+  title: Plasma Globe Colors (bogard.110mb.com, archived) incl. exact mixtures by Mike Davis
+  authors: Scott Bogard; recipes by Mike L. Davis
+  url: https://web.archive.org/web/2011/http://bogard.110mb.com/Plasmaglobecolors.htm
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 自作家のページ(Wayback Machine)。Mike Davis が真空ラインで調合したグローブの分圧レシピ(総圧 300〜450 Torr、Ne 主体+Xe/Kr/Ar)と、駆動周波数 20〜63 kHz での見え方を掲載。同じレシピが Tesla Coil Mailing List (pupman.com 2009/Aug/msg00186) にも投稿されている。電圧の記載は無い。
+
+- key: dunn2005
+  topic: globe
+  kind: hobby
+  year: 2005
+  title: 'RE: home grown plasma globe (Tesla list, 2005-10-17)'
+  authors: Mark Dunn (TeslaBoys)
+  url: https://pupman.com/listarchives/2005/Oct/msg00736.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 自作グローブ5個の充填条件の報告。Ne 90%+Xe 5%+Kr 5% を狙い、真空計で -20〜-22 inHg(ゲージ)が最良とする。電圧・周波数の記載は無い。
+
+- key: pupman2007
+  topic: globe
+  kind: hobby
+  year: 2007
+  title: 'Re: [TCML] Large Plsma Tube (Tesla Coil Mailing List, 2007-11-29)'
+  authors: Scott Bogard; 'Dr. Resonance' (Resonance Research Corp.)
+  url: https://www.pupman.com/listarchives/2007/Nov/msg00765.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 大型プラズマ管の作り方についての投稿。展示メーカーが 6×72 インチ管を空気 約5600 ミクロンで 14.4 kV 駆動していること、Bogard が大気圧アルゴンでよく光ると述べていることが分かる。
+
+- key: rieskamp2006
+  topic: globe
+  kind: appnote
+  year: 2006
+  title: Making Crackle Tubes - Create dazzling lightning-like effects neon (Signs of the Times, March 2006)
+  authors: Jacob Rieskamp (byline on web page)
+  url: https://signsofthetimes.com/making-crackle-tubes/
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: ネオンサイン業界誌の製作記事。ガラスビーズを詰めた太管(20〜25 mm)にネオンを 20〜100 Torr 封入すると細い稲妻状の放電が走る『クラックル管』になること、通常の鉄心トランスが適し、高周波の電子トランスでは全体が光って稲妻にならないことを述べる。電圧の数値は無い。
+
+- key: skyguided2026
+  topic: globe
+  kind: hobby
+  year: 2026
+  title: 'Plasma Toroid Generator (Make: Vol. 96)'
+  authors: sky-guided
+  url: https://makezine.com/projects/plasma-toroid-generator/
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: キセノン 約15 Torr を封じた 1 L(13 cm)ガラス球の外周に 2 ターンのコイルを置き、約12 MHz・600〜1000 V の自励発振で誘導結合プラズマのリングを作る製作記事。点火にはフライバックで数 kV のパルスをガラス面に与える。
+
+- key: strattman2008
+  topic: globe
+  kind: thesis
+  year: 2008
+  title: Technical and Artistic Innovation in Neon and Plasma Sculpture (PhD by existing published work, University of Sunderland)
+  authors: Wayne Strattman
+  url: https://sure.sunderland.ac.uk/3538/1/Strattman.pdf
+  pdf_url: https://sure.sunderland.ac.uk/3538/1/Strattman.pdf
+  access: open
+  lang: en
+  summary_ja: プラズマ彫刻家 Strattman の業績論文。ガラスビーズを挟んで融着した平板にキセノンを封入した Luminglas(US 5,383,295)の構造を説明。充填圧で『鋭く明るいアーク』か『扇状の面発光』かが変わると述べるが、圧力・電圧・周波数の数値は無い。
+
+- key: ucsb_glow
+  topic: globe
+  kind: textbook
+  year: null
+  title: 88.03 -- Glow discharge (UCSB Physics Lecture Demonstrations)
+  authors: UC Santa Barbara, Department of Physics
+  url: https://web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/88.03.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 講義実験の解説。電極間 71.5 cm・内径 4.5 cm の空気放電管を誘導コイルで駆動しながら排気し、数十 Torr で細いリボン状放電、数 Torr で全体発光と縞、という見え方の変化を記述。電圧・圧力は概数のみ。
+
+- key: arduino2009
+  topic: globe
+  kind: hobby
+  year: 2009
+  title: Plasma Ball anatomy (Arduino Forum)
+  authors: Arduino forum users
+  url: https://forum.arduino.cc/t/plasma-ball-anatomy/8448
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: USB 給電の小型プラズマボールの分解記事。フライバック+NPN トランジスタ(D882P)1石の自励発振で約 20 kHz。Arduino から 16.45 kHz・デューティ20% で外部駆動する例もある。高圧側の電圧は未測定。
+
+- key: guilbert1999
+  topic: globe
+  kind: paper
+  year: 1999
+  title: Deconstructing a plasma globe
+  authors: Nicholas R. Guilbert
+  url: https://pubs.aip.org/aapt/pte/article-abstract/37/1/11/272400/Deconstructing-a-plasma-globe
+  pdf_url: null
+  access: paywalled
+  lang: en
+  summary_ja: The Physics Teacher 37, 11-13 (doi:10.1119/1.880140)。プラズマグローブの物理と生徒実験の提案。Campanell らが『唯一の先行解説』として引用。要旨しか読めず、数値は未確認。
+
+- key: lincoln2018
+  topic: globe
+  kind: paper
+  year: 2018
+  title: Plasma globe revisited
+  authors: James Lincoln
+  url: https://doi.org/10.1119/1.5018702
+  pdf_url: null
+  access: paywalled
+  lang: en
+  summary_ja: The Physics Teacher 56, 62-63。プラズマグローブを使った教育実験。Crossref の書誌情報で存在を確認したのみで本文は未読。
+
+- key: parker1990
+  topic: patents
+  kind: patent
+  year: 1990
+  title: Self contained gas discharge device (US 4,963,792)
+  authors: William P. Parker
+  url: https://patents.google.com/patent/US4963792A/en
+  pdf_url: https://patentimages.storage.googleapis.com/75/8a/55/6c5e00749e5f1f/US4963792.pdf
+  access: open
+  lang: en
+  summary_ja: 電池内蔵の半球形プラズマグローブ(フィールドシールド付き)の特許。Table Iと請求項に9種の混合ガスと封入圧(40〜840 Torr)、駆動回路(5〜80 kHz、最大2400 Vp-p、約3 W)が明記されている。測定ではなく好適例の記載。
+
+- key: parker1988
+  topic: patents
+  kind: patent
+  year: 1988
+  title: Self contained gas discharge display device (US 4,754,199)
+  authors: William P. Parker
+  url: https://patents.google.com/patent/US4754199A/en
+  pdf_url: https://patentimages.storage.googleapis.com/51/45/7b/e301b9b7b3037e/US4754199.pdf
+  access: open
+  lang: en
+  summary_ja: US 4,963,792の親出願。同じ半球グローブと駆動回路(5〜80 kHz、最大2400 Vp-p、約3 W)、Table Iの混合ガス(100〜810 Torr)を記載。内容が重複するためレコードはparker1990側にのみ登録。
+
+- key: albright1990
+  topic: patents
+  kind: patent
+  year: 1990
+  title: Plasma Display using a double-walled enclosure (US 4,956,579)
+  authors: Larry W. Albright
+  url: https://patents.google.com/patent/US4956579A/en
+  pdf_url: https://patentimages.storage.googleapis.com/c6/a7/e7/535d76a17292b8/US4956579.pdf
+  access: open
+  lang: en
+  summary_ja: 二重壁ガラス円筒(デュワー形)の壁間に希ガス混合を封入し、内壁側の単一電極から高周波パルスで励起する装飾プラズマ表示の特許。壁間隔(1/4〜1インチ、最適約3/4インチ)、封入圧(1/4〜1気圧)、駆動周波数(6〜16 kHz)を記載。
+
+- key: albright1994
+  topic: patents
+  kind: patent
+  year: 1994
+  title: Display device (US 5,281,898)
+  authors: Larry Albright
+  url: https://patents.google.com/patent/US5281898A/en
+  pdf_url: https://patentimages.storage.googleapis.com/bb/d8/5c/4da829883f24f7/US5281898.pdf
+  access: open
+  lang: en
+  summary_ja: 二重壁ガラス容器の壁間に誘電体ビーズ等を詰め、両端の内部電極にネオントランス(60 Hz、1.5〜15 kV)を掛けて稲妻状(crackling)放電を得る表示装置の特許。壁間隔Sと接地導体による放電位置の制御を記載。
+
+- key: strattman1995
+  topic: patents
+  kind: patent
+  year: 1995
+  title: Luminous display device (US 5,383,295)
+  authors: Wayne P. Strattman
+  url: https://patents.google.com/patent/US5383295A/en
+  pdf_url: https://patentimages.storage.googleapis.com/b9/c5/9c/61bc03a510b853/US5383295.pdf
+  access: open
+  lang: en
+  summary_ja: 3枚のガラス板を融着した平板チャンバにガラスビーズを一層敷き、単一電極に1〜7 kV・20〜50 kHzを加えて指状の放電が動き回る平板プラズマ表示(Luminglas系)の特許。圧力・電圧・周波数が見え方に与える傾向を記載。
+
+- key: albright2002
+  topic: patents
+  kind: patent
+  year: 2002
+  title: Plasma column (US 6,420,840)
+  authors: Larry Albright
+  url: https://patents.google.com/patent/US6420840B1/en
+  pdf_url: https://patentimages.storage.googleapis.com/7d/3a/14/ef826f9cf4baf4/US6420840.pdf
+  access: open
+  lang: en
+  summary_ja: 球部と円筒部をつないだ単層ガラス柱の両端電極に高周波(25〜30 kHz、9 kV rms、15〜30 mA)を加える装飾プラズマ柱の特許。高純度Kr 1/3気圧の例と、従来品が5〜20 ppmのN2/O2混入で放電を不安定化(稲妻化)していたことを記載。
+
+- key: myer1983
+  topic: patents
+  kind: patent
+  year: 1983
+  title: Ornamental lamp and method and apparatus for operation thereof (US 4,379,253)
+  authors: Robert E. Myer
+  url: https://patents.google.com/patent/US4379253A/en
+  pdf_url: https://patentimages.storage.googleapis.com/31/a9/e4/dbd1156cd672b1/US4379253.pdf
+  access: open
+  lang: en
+  summary_ja: ガラス球に各種ガス(Ar、Kr、Ne、He、減圧空気)を封入し、パルス変調した高周波高電圧(10〜25 kV、10〜50 kHz、変調1〜12 kHz)で励起する装飾ランプの特許。図ごとにガス・電圧・周波数・放電の見え方を記載(圧力は不記載)。
+
+- key: lee2000
+  topic: patents
+  kind: patent
+  year: 2000
+  title: Plasma display (US 6,118,229)
+  authors: Jung Dong Lee
+  url: https://patents.google.com/patent/US6118229A/en
+  pdf_url: https://patentimages.storage.googleapis.com/6e/e9/f0/4471e0b96bb295/US6118229.pdf
+  access: open
+  lang: en
+  summary_ja: 外球と内球(内面に導電コート)の二重バルブ間にKr系またはNe系混合ガスを封入し、フライバックトランスで約6〜7 kV・75〜100 kHzを加えるプラズマ表示の特許。混合比と最適周波数範囲を請求項・実施例に記載。
+
+- key: turcan2004
+  topic: patents
+  kind: patent
+  year: 2004
+  title: Luminescent plasma discharge device, timepiece, having controlled motion of luminous discharge through multiple, independent discharge chambers (US 2004/0113552 A1; granted as US 6,919,688)
+  authors: Silviu Turcan
+  url: https://patents.google.com/patent/US20040113552A1/en
+  pdf_url: https://patentimages.storage.googleapis.com/7e/a7/42/a50a17fe92c126/US20040113552A1.pdf
+  access: open
+  lang: en
+  summary_ja: 溝付きガラス板を融着した平板放電室を複数持つプラズマ時計の出願。封入圧は数mTorr〜1気圧、駆動はkV級・15 kHz超とだけ記載(範囲の記述のみ)。
+
+- key: iannini1988
+  topic: patents
+  kind: patent
+  year: 1988
+  title: Single connection gas discharge display and driver (US 4,742,278)
+  authors: Robert E. Iannini
+  url: https://patents.google.com/patent/US4742278A/en
+  pdf_url: https://patentimages.storage.googleapis.com/24/f1/8f/d06fb3f388ffe0/US4742278.pdf
+  access: open
+  lang: en
+  summary_ja: ネオン管の片端電極だけに約20 kHzの高周波を加え、周囲の対地容量を帰路として点灯させる単極駆動の特許。出力をランプ波で振って発光部が管に沿って伸びる表示を得る。出力電圧値は不記載。
+
+- key: iannini1992
+  topic: patents
+  kind: patent
+  year: 1992
+  title: Amusement device incorporating gas discharge tube (US 5,089,745)
+  authors: Robert E. Iannini
+  url: https://patents.google.com/patent/US5089745A/en
+  pdf_url: https://patentimages.storage.googleapis.com/6d/93/e3/478e217c405a5e/US5089745.pdf
+  access: open
+  lang: en
+  summary_ja: 長さ2〜5フィートの直管ネオン管を単一電極(内部電極または管外に巻いた線による容量結合)・約20 kHzで駆動し、音などに応じて発光長を変える玩具(プラズマ剣等)の特許。電池電圧と点灯長の対応表あり。
+
+- key: cocks1991a
+  topic: patents
+  kind: patent
+  year: 1991
+  title: Low voltage gas discharge device (US 4,990,826)
+  authors: Franklin H. Cocks; Peter W. Farner
+  url: https://patents.google.com/patent/US4990826A/en
+  pdf_url: https://patentimages.storage.googleapis.com/a3/a1/2a/16603e30fd23c0/US4990826.pdf
+  access: open
+  lang: en
+  summary_ja: ガラス板に彫った溝の表裏に細線電極を配し、ネオン1〜20 mTorr(原文のまま)で120 V AC/DCによりグロー放電させるという平板ネオン表示の特許。
+
+- key: cocks1991b
+  topic: patents
+  kind: patent
+  year: 1991
+  title: Glass plate illumination device sign with integral electrodes of particular thermal resistance (US 5,036,243)
+  authors: Franklin H. Cocks; Peter W. Farner
+  url: https://patents.google.com/patent/US5036243A/en
+  pdf_url: https://patentimages.storage.googleapis.com/d4/23/c6/1e09df397d19bb/US5036243.pdf
+  access: open
+  lang: en
+  summary_ja: ガラス板に溝を彫って融着した平板ネオンサインで、板内に内蔵した電極を連続運転できる条件(電流1〜40 mA、電圧1〜18 kV、ガス圧1〜30 mTorr(原文のまま))を請求項に記載。
+
+- key: parker1992
+  topic: patents
+  kind: patent
+  year: 1992
+  title: Luminous panel display device (US 5,126,632)
+  authors: William P. Parker
+  url: https://patents.google.com/patent/US5126632A/en
+  pdf_url: https://patentimages.storage.googleapis.com/f9/9d/90/1f00ae9a231fd7/US5126632.pdf
+  access: open
+  lang: en
+  summary_ja: 2枚のガラス板の間(ギャップ0.25〜1 mm、試作例では1/4インチ)にNe系ペニング混合を封入し、ガラス外面の導電膜電極から高周波で容量結合駆動する発光パネルの特許。ガス・圧力・電圧・周波数の具体例が複数ある。
+
+- key: hepburn2002
+  topic: patents
+  kind: patent
+  year: 2002
+  title: Decorative lamp assembly having a transparent envelope containing inert gas mixtures (US 6,362,572)
+  authors: Mundy M. Hepburn
+  url: https://patents.google.com/patent/US6362572B1/en
+  pdf_url: https://patentimages.storage.googleapis.com/fd/e3/dc/1f04953d3e0c96/US6362572.pdf
+  access: open
+  lang: en
+  summary_ja: 渦巻き形やキノコ形のガラス外囲器にXe/Kr/Ar等の混合ガスを封入し、回転・蛇行するアークや「ホタル」状の光を得る装飾ランプの特許。効果ごとの混合比・封入圧と駆動回路(5〜80 kHz、最大4000 Vp-p、15 W)を記載。
+
+- key: fu2003
+  topic: patents
+  kind: patent
+  year: 2003
+  title: Luminous display and method of making same (US 6,512,331)
+  authors: Hing Hung Ricky Fu
+  url: https://patents.google.com/patent/US6512331B1/en
+  pdf_url: https://patentimages.storage.googleapis.com/af/26/96/4766eca34e7cf3/US6512331.pdf
+  access: open
+  lang: en
+  summary_ja: 突起を成形したガラス板2枚を融着した平板プラズマ表示(ビーズの代わりに突起で放電路を作る)の特許。単一電極に約1〜7 kV(原文は誤って「thousand kilovolts」)・20〜50 kHzを加えると指状の放電が動き回ると記載。
+
+- key: hamamoto1998
+  topic: patents
+  kind: patent
+  year: 1998
+  title: 鑑賞用プラズマ発生装置 (Ornamental plasma generator, JP 2726733 B2)
+  authors: 浜本員年; 堀江哲夫; 内田聡; 村田正義 (三菱重工業)
+  url: https://patents.google.com/patent/JP2726733B2/en
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: 金属底板で封じたガラス真空容器内の線状電極に商用周波数(50/60 Hz)・数十kVを加え、1e-3〜1e-4 Torrでオーロラ状プラズマを得る鑑賞用装置の特許(Google Patentsの機械翻訳を参照)。
+
+- key: okamoto2004
+  topic: patents
+  kind: patent
+  year: 2004
+  title: 装飾用光源装置 (Decorative light source device, JP 3539284 B2)
+  authors: 岡本昌士 (ウシオ電機)
+  url: https://patents.google.com/patent/JP3539284B2/en
+  pdf_url: https://patentimages.storage.googleapis.com/2b/80/ca/1e465dc9563b01/JP3539284B2.pdf
+  access: open
+  lang: ja
+  summary_ja: 誘電体バリア放電を使って自然の炎を模擬する装飾用光源の特許。Ne主体10〜200 Torr、10 kHz〜10 MHz・100 V〜10 kVの交流高電圧という範囲を記載(Google Patentsの機械翻訳を参照)。
+
+- key: zou2022
+  topic: patents
+  kind: patent
+  year: 2022
+  title: 气体放电螺旋等离子体灯 (Gas discharge spiral plasma lamp, CN 115188655 A)
+  authors: 邹丹旦; 涂忱胜; 蔡智超; 项成恩 (East China Jiaotong University)
+  url: https://patents.google.com/patent/CN115188655A/en
+  pdf_url: https://patentimages.storage.googleapis.com/c1/40/fc/063fa0ba82ddc5/CN115188655A.pdf
+  access: open
+  lang: zh
+  summary_ja: N2 4 kPaを封入した石英管に石英被覆の単一電極を挿入し、直流パルス電源(6〜7.5 kV、700〜1400 Hz)とミリ波発生器で螺旋状のプラズマ柱を作る装飾灯の出願(Google Patentsの機械翻訳を参照)。
+
+- key: orenstein1990
+  topic: patents
+  kind: patent
+  year: 1990
+  title: Overvoltage shutdown circuit for excitation supply for gas discharge tubes (US 4,980,611)
+  authors: Edward D. Orenstein (Neon Dynamics Corp)
+  url: https://patents.google.com/patent/US4980611A/en
+  pdf_url: https://patentimages.storage.googleapis.com/ec/89/99/f2e03565b75f0e/US4980611.pdf
+  access: open
+  lang: en
+  summary_ja: ネオン管用の可変周波数スイッチング電源の特許。スイッチング周波数を変えて出力を4〜15 kVに調整でき、定在波による「バブル効果」(明暗の縞がゆっくり流れる)を第2の周波数で強調・抑制すると記載。周波数値は不記載。
+
+- key: herrick1993
+  topic: patents
+  kind: patent
+  year: 1993
+  title: Apparatus and method for forming segmented luminosity in gas discharge tubes (EP 0 327 602 B1; related US 4,862,042)
+  authors: Kennan Clark Herrick
+  url: https://data.epo.org/publication-server/rest/v1.2/patents/EP0327602NWB1/document.html
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US4862042.pdf
+  access: open
+  lang: en
+  summary_ja: ネオン管(1〜15 mmHg)を1.5〜8 kHz・2〜12 kVの交流で駆動すると発光が「泡(バブル)」状に分節し、波形の非対称度(正味の直流分)で泡の流れる向きと速さを制御できるという特許。泡の形・大きさと周波数・管径の関係を記述。
+
+- key: byrum2004
+  topic: patents
+  kind: patent
+  year: 2004
+  title: Low voltage high efficiency illuminated display having capacitive coupled electrodes (US 6,836,072 B2)
+  authors: Bernard W. Byrum; Robert E. Carter II et al. (Electro Plasma, Inc.)
+  url: https://patentimages.storage.googleapis.com/pdfs/US6836072.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US6836072.pdf
+  access: open
+  lang: en
+  summary_ja: ガラス板に彫った溝(チャネル)の表裏のガラス外面に電極を置き、Ne+Xe(4〜20%)を容量結合で横方向に放電させる平板サインの特許。1〜3 kV・1〜100 kHz、圧力×ギャップ積5,000〜200,000 torr·mil、従来の陽光柱型(6〜9 kV、15〜50 kHz)との比較を記載。
+
+- key: chow1984
+  topic: patents
+  kind: patent
+  year: 1984
+  title: Display device using a discharge lamp (US 4,471,350)
+  authors: Shing C. Chow
+  url: https://patentimages.storage.googleapis.com/pdfs/US4471350.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US4471350.pdf
+  access: open
+  lang: en
+  summary_ja: 直径2〜10 mmのガラス管の中心に線状の内部電極、管の外面に透明導電膜(または巻線)の外部電極を設けた小型放電ランプを並べる表示装置の特許。Ne/Kr/Xeを数〜数百mmHg封入し、200〜2000 V・3〜20 kHzで始動回路なしに全長が均一に光ると記載。
+
+- key: chow1988
+  topic: patents
+  kind: patent
+  year: 1988
+  title: Plural-color discharge lamps (US 4,740,729)
+  authors: Shing C. Chow
+  url: https://patentimages.storage.googleapis.com/pdfs/US4740729.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US4740729.pdf
+  access: open
+  lang: en
+  summary_ja: 外管と内管の同軸二重放電管(各管に内部電極1本、外面に共通の透明導電膜電極)で色を切り替える表示用放電ランプの特許。Ne/Kr/Xe数〜数百mmHg、200〜2000 V・3〜30 kHz、電圧または周波数を徐々に上げると発光領域が電極側から伸びる(スイープ)と記載。
+
+- key: skirvin1969
+  topic: patents
+  kind: patent
+  year: 1969
+  title: System for producing illumination of progressive portions of a gas-filled luminescent tube (US 3,440,488)
+  authors: C. D. Skirvin (Microdot, Inc.)
+  url: https://patentimages.storage.googleapis.com/pdfs/US3440488.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US3440488.pdf
+  access: open
+  lang: en
+  summary_ja: ネオン管の発光長を電圧・周波数で伸縮させる「書き込みサイン」の特許。直径10 mm・長さ26フィートの管(ガス圧は通常より低い約10 mmHg)で、800→6000 Hz、管電圧600→2000 Vで全長点灯という実測例を記載。
+
+- key: hendry1931
+  topic: patents
+  kind: patent
+  year: 1931
+  title: Electric discharge device (US 1,804,467)
+  authors: William F. Hendry (Manhattan Electrical Supply Co.)
+  url: https://patentimages.storage.googleapis.com/pdfs/US1804467.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US1804467.pdf
+  access: open
+  lang: en
+  summary_ja: 両端の膨らみに錫箔を巻いた外部電極と、細い銅線の内部電極を併用する文字形ネオン管の特許。ネオン圧は大きい管で約2 mmHg、小さい管で4 mmHgまで必要と記載(電圧値は不記載)。
+
+- key: greenlee1953
+  topic: patents
+  kind: patent
+  year: 1953
+  title: Gaseous discharge lamp (US 2,624,858)
+  authors: William B. Greenlee
+  url: https://patentimages.storage.googleapis.com/pdfs/US2624858.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US2624858.pdf
+  access: open
+  lang: en
+  summary_ja: 比誘電率100以上(望ましくは2000超)のチタン酸系誘電体でできた端キャップの外面を電極にして、120 Hz未満・500〜10,000 Vの低周波で外部電極駆動する放電ランプの特許。ガス種・圧力は「減圧」とのみ記載。
+
+- key: lee2003
+  topic: patents
+  kind: patent
+  year: 2003
+  title: Plasma display (US 2003/0011324 A1)
+  authors: Jung Dong Lee
+  url: https://patentimages.storage.googleapis.com/pdfs/US20030011324.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US20030011324.pdf
+  access: open
+  lang: en
+  summary_ja: 円錐形の二重バルブ(内バルブの中に導体棒、内外バルブ間にKr系またはNe系混合ガス)を使う装飾プラズマ表示の出願。フライバックで約6 kV・約90 kHz、動作電圧8〜11 kV・80〜110 kHz、内外バルブ間隔(上端1インチ未満、下端1インチ超)を記載。
+
+- key: orenstein1995
+  topic: patents
+  kind: patent
+  year: 1995
+  title: Swept frequency switching excitation supply for gas discharge tubes (US 5,386,181)
+  authors: Edward D. Orenstein (Neon Dynamics Corp.)
+  url: https://patentimages.storage.googleapis.com/pdfs/US5386181.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US5386181.pdf
+  access: open
+  lang: en
+  summary_ja: 2電極のネオン管で、スイッチング電源の周波数を約80 kHzから15 kHzへ掃引すると励起点が両端電極から管中央へ這うように進む「クローリング効果」が得られるという電源の特許。電圧値・ガス圧は不記載。
+
+- key: vollrath1932
+  topic: patents
+  kind: patent
+  year: 1932
+  title: Luminous electrical discharge device (US 1,851,532)
+  authors: Richard E. Vollrath
+  url: https://patentimages.storage.googleapis.com/34/69/ff/b5719c3b2280c2/US1851532.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/34/69/ff/b5719c3b2280c2/US1851532.pdf
+  access: open
+  lang: en
+  summary_ja: ネオン管に石英砂やガラス粒を詰めると、一様なグローの代わりに粒の隙間を縫う明るい筋(フィラメント)が現れて稲妻のように動き回る、という粒充填放電管の原特許。外管と内管の間に粒を1層だけ挟む二重管構造も記載。圧力・電圧の数値はない。
+
+- key: kaiser2019
+  topic: lamps
+  kind: paper
+  year: 2019
+  title: External Electrode Fluorescent Lamp (EEFL) Driving Methods
+  authors: Walter Kaiser, Ricardo Paulino Marques
+  url: https://repositorio.usp.br/directbitstream/cdaa8a0e-6998-4a7c-8246-07bb0050aa05/Kaiser-2019-External_Elec...
+  pdf_url: https://repositorio.usp.br/directbitstream/cdaa8a0e-6998-4a7c-8246-07bb0050aa05/Kaiser-2019-External_Elec...
+  access: open
+  lang: en
+  summary_ja: 市販CCFL管(外径2.6 mm)に銅箔の外部電極を巻いた自作EEFL(125/250/310 mm)を約50 kHzの正弦波・方形波で駆動し、電圧・電流波形と輝度を測定。EEFLの一般的な封入条件(30〜100 Torr)と等価回路定数も記載。
+
+- key: gil2006
+  topic: lamps
+  kind: paper
+  year: 2006
+  title: 외부전극 형광램프의 핀홀 현상 (Pinhole phenomenon in external electrode fluorescent lamps)
+  authors: 길도현, 김상범, 송혁수, 유동근, 이상훈, 박민순, 강준길, 조광섭 (Guangsup Cho), 조미령, 황명근, 김영욱
+  url: https://koreascience.kr/article/JAKO200629734086423.pub?lang=en
+  pdf_url: https://web.archive.org/web/2023id_/https://koreascience.kr/article/JAKO200629734086423.pdf
+  access: open
+  lang: ko
+  summary_ja: Ne97%+Ar3%+Hg・80 TorrのEEFL/CCFL(長さ352 mm、外径2.6 mm)を70 kHzインバータで過電圧駆動し、輝度飽和と破壊点(EEFLはガラスのピンホール)の電圧・電流・電力を外部電極長ごとに測定。薄板ガラスの絶縁破壊試験も実施。韓国真空学会誌 15(3) 266-272。
+
+- key: us5514934
+  topic: lamps
+  kind: patent
+  year: 1996
+  title: Discharge lamp, image display device using the same and discharge lamp producing method (US 5,514,934)
+  authors: Sadayuki Matsumoto et al. (Mitsubishi Electric Corp)
+  url: https://patents.google.com/patent/US5514934/en
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: ガラス管の外面に管軸に沿って対向する一対の外部電極を付けたXe封入蛍光ランプ。管径方向に放電させる構成で、印加電圧・周波数・封入圧と放電形態（糸状/グロー状）の関係を記述。
+
+- key: us6603248
+  topic: lamps
+  kind: patent
+  year: 2003
+  title: External electrode driven discharge lamp (US 6,603,248 B1)
+  authors: Jackson P. Trentelman (Corning Incorporated)
+  url: https://patentimages.storage.googleapis.com/pdfs/US6603248.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US6603248.pdf
+  access: open
+  lang: en
+  summary_ja: 積層ガラス板に成形した放電チャンネル（ネオン封入）を、内部電極(約28 kHz)と外部容量結合電極(約280〜290 kHz)の両方で駆動し、周波数・ランプ抵抗・電極容量リアクタンス・電力・照度を表で比較。
+
+- key: us6297599
+  topic: lamps
+  kind: patent
+  year: 2001
+  title: Dielectric barrier discharge lamp with a segmented electrode (US 6,297,599 B1)
+  authors: Jürgen Dirscherl, Markus Klein, Robert P. Scholl (U.S. Philips Corporation)
+  url: https://patentimages.storage.googleapis.com/pdfs/US6297599.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US6297599.pdf
+  access: open
+  lang: en
+  summary_ja: Xe 300 mbar封入、電極間距離5 mmの誘電体バリア放電ランプ（ITO主電極40×40 mm）。補助放電の有無による点灯開始電圧の振幅を実施例として記載。
+
+- key: us7952280
+  topic: lamps
+  kind: patent
+  year: 2011
+  title: Fluorescent lamp and liquid crystal display device having the same (US 7,952,280 B2)
+  authors: Ki-Duck Park (LG Display Co Ltd)
+  url: https://patents.google.com/patent/US7952280B2/en
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: EEFLの外部電極を主電極と副電極に分割する特許。従来EEFL(電極長40 mm)と発明品のランプしきい電圧Vthとランプ電圧VLの例示値を記載。
+
+- key: us7504778
+  topic: lamps
+  kind: patent
+  year: 2009
+  title: External electrode fluorescent lamp and backlight unit of liquid crystal display device (US 7,504,778 B2)
+  authors: Jae Bum Kim (LG.Philips LCD Co., Ltd.)
+  url: https://patents.google.com/patent/US7504778B2/en
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 強誘電体膜付きガラス管を使うEEFLの特許。従来EEFLの封入条件(Ne+Ar、50 Torr以上、Ar約10%)と、発明品の低圧Ar(5〜45 Torr)を記載。電圧値はなし。
+
+- key: tscho2002
+  topic: lamps
+  kind: paper
+  year: 2002
+  title: Effects of Electrode Length on Capacitively Coupled External Electrode Fluorescent Lamps
+  authors: Tae S. Cho, Young M. Kim, Nam O. Kwon, Sung J. Kim, June G. Kang, Eun H. Choi, Guangsup Cho
+  url: https://iopscience.iop.org/article/10.1143/JJAP.41.L355
+  pdf_url: null
+  access: paywalled
+  lang: en
+  summary_ja: 外径2.6 mmのEEFLをスイッチングインバータの方形パルスで駆動し、外部電極長1〜5 cmと輝度の関係を電荷-電圧リサージュで解析（Jpn. J. Appl. Phys. 41, L355）。抄録のみ閲覧。
+
+- key: cho2004ieee
+  topic: lamps
+  kind: paper
+  year: 2004
+  title: The characteristics of current and voltage in an external electrode fluorescent lamp
+  authors: Guangsup Cho et al. (Kwangwoon Univ.)
+  url: https://bvbvf1.bib-bvb.de/vufind/PrimoRecord/cdi_ieee_primary_1339880
+  pdf_url: null
+  access: partial
+  lang: en
+  summary_ja: EEFLの電流-電圧特性（暗電流→タウンゼント放電→グロー）を測定したIEEE会議論文。検索結果のスニペットのみ確認（本文・抄録ページは未閲覧）。
+
+- key: kim2008imid
+  topic: lamps
+  kind: paper
+  year: 2008
+  title: IMID/IDMC/Asia Display 2008 digest paper on EEFL gas pressure and Ne-Ar mixing ratio (exact title not verified)
+  authors: Hyung Dong Kim et al.
+  url: https://koreascience.kr/article/CFKO200823557664761.pdf
+  pdf_url: https://koreascience.kr/article/CFKO200823557664761.pdf
+  access: partial
+  lang: en
+  summary_ja: 32インチ用EEFLでNe-Ar全圧とAr混合比を変え、点灯開始電圧・輝度・効率を測定した会議論文。koreascience.kr に接続できず未閲覧（検索スニペットで『圧力とともに点灯開始電圧が徐々に上昇、低圧・低Ar比で輝度と効率が最大』と確認）。正確な題名は未確認。レコードなし。
+
+- key: cho2005kvs
+  topic: lamps
+  kind: paper
+  year: 2005
+  title: Discharge Characteristics of the Cold Cathode and External Electrode Fluorescent Lamps
+  authors: Guangsup Cho et al. (Kwangwoon Univ.)
+  url: https://koreascience.kr/article/JAKO200516610521192.page?lang=en
+  pdf_url: null
+  access: partial
+  lang: ko
+  summary_ja: 安定コンデンサ付きCCFLと容量結合EEFLの放電特性を比較した論文。koreascience.kr に接続できず未閲覧。レコードなし。
+
+- key: jkl_cf26_37b
+  topic: lamps
+  kind: datasheet
+  year: 2004
+  title: JKL Components CF 26-37B Miniature Cold Cathode Fluorescent Lamp (drawing/datasheet)
+  authors: JKL Components Corporation
+  url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1011/CF26-37B.pdf
+  pdf_url: https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1011/CF26-37B.pdf
+  access: open
+  lang: en
+  summary_ja: 外径2.6 mmのCCFL 6品種（長さ346〜600 mm）の始動回路電圧(0℃, Vrms)と動作ランプ電圧(Vrms)、ランプ電流6 mArmsの規格表。
+
+- key: digikey_jkl_ccfl
+  topic: lamps
+  kind: product
+  year: null
+  title: DigiKey product pages for JKL Components CCFL lamps (BF325-22B, BF4142-20B, BF23312-24B)
+  authors: DigiKey / JKL Components Corp.
+  url: https://www.digikey.com/en/products/detail/jkl-components-corp/BF325-22B/268557
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: JKL製CCFLの販売ページに載っている始動電圧・動作電圧・電流・寸法（直径×長さ）。短い管・太い管の例。
+
+- key: williams1995_an65
+  topic: lamps
+  kind: appnote
+  year: 1995
+  title: 'Application Note 65: A Fourth Generation of LCD Backlight Technology'
+  authors: Jim Williams (Linear Technology)
+  url: https://www.analog.com/media/en/technical-documentation/application-notes/an65fa.pdf
+  pdf_url: https://www.analog.com/media/en/technical-documentation/application-notes/an65fa.pdf
+  access: open
+  lang: en
+  summary_ja: CCFLバックライト用インバータの設計ノート。CCFLの負性抵抗、始動電圧と動作電圧の典型値、駆動周波数範囲、管長と動作電圧の関係（図）を解説。（Web Archive経由で閲覧）
+
+- key: us7595583
+  topic: lamps
+  kind: patent
+  year: 2009
+  title: Cold-cathode fluorescent lamp and backlight unit (US 7,595,583 B2)
+  authors: Hirofumi Yamashita et al. (Panasonic Corp)
+  url: https://patents.google.com/patent/US7595583B2/en
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: CCFLの封入ガス（Ne+Ar、Ne+Ar+Kr、Ne+Kr）と圧力・周囲温度を変えて始動電圧を比較した特許。数値の大半は図表で、本文に一部の値が記載。
+
+- key: thielen2009
+  topic: lamps
+  kind: appnote
+  year: 2009
+  title: Loaded to the Max?
+  authors: Marcus Thielen (Signs of the Times, March 2009 issue)
+  url: https://signsofthetimes.com/loaded-max/
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: ネオンサイン検査技師による変圧器選定法の解説。管径とガス種から電圧勾配(V/inch)を読み、電極損失を加えて動作電圧を求め、点灯開始に必要な倍率(Ar/Hgは1.5倍、Neは1.8倍)を掛ける経験則と計算例。
+
+- key: boonstra1996
+  topic: lamps
+  kind: hobby
+  year: 1996
+  title: 'Re: small (& large) tube filling pressures (NEON-L mailing list, 23 Apr 1996)'
+  authors: Dirk A. Boonstra
+  url: https://neonshop.com/neonweb/nl/archive/html_archive/msg00301.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 欧州のネオン講師が授業で使っている、管径10 mmのネオン管の管長別バックフィル圧力表（Torr）と、ネオンをAr+Hgより高圧に充填する理由の説明。
+
+- key: crook1996
+  topic: lamps
+  kind: hobby
+  year: 1996
+  title: 'Re: small tube filling pressures (NEON-L mailing list, 1 Apr 1996; shop tests by ''Morgan'' quoted by Kenny Greenberg)'
+  authors: Morgan (quoted in a reply by Kenny Greenberg)
+  url: https://www.neonshop.com/neonweb/nl/archive/html_archive/msg00302.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: ネオン工房での充填圧力の比較試験の報告。11 mm管を6/12/24 mmHg、6 mm管を20〜200 mmHg、20 mm管を約3/4気圧で充填したときの明るさ・電流・見た目。
+
+- key: greenberg1995
+  topic: lamps
+  kind: hobby
+  year: 1995
+  title: 'Re: Transformer CGI program (NEON-L mailing list, 14 Oct 1995)'
+  authors: Kenny Greenberg (Krypton Neon), quoting another list member
+  url: https://www.neonshop.com/neonweb/nl/archive/html_archive/msg00174.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: ネオン変圧器の負荷チャートの3点に 1/管径 の式を当てはめた『1フィートあたり電圧』の近似式と、ネオン管とAr-Hg管の電気的ふるまいの違いについてのコメント。
+
+- key: ventex_chart2002
+  topic: lamps
+  kind: datasheet
+  year: 2002
+  title: Ventex Luminous Tube Footage Chart
+  authors: Ventex Technology, Inc.
+  url: https://assets.1000bulbs.com/pdf/ventex-vt12030120-chart.pdf
+  pdf_url: https://assets.1000bulbs.com/pdf/ventex-vt12030120-chart.pdf
+  access: open
+  lang: en
+  summary_ja: 電子式（高周波）ネオン電源の機種ごとに、管径8〜15 mmのネオン管を何フィートまで駆動できるかの表と、管径ごとの推奨充填圧力(mmHg)。
+
+- key: ventex_brochure
+  topic: lamps
+  kind: product
+  year: null
+  title: Ventex Generation III electronic neon power supplies (brochure with specification tables)
+  authors: Ventex Technology, Inc.
+  url: https://assets.1000bulbs.com/pdf/ventex-vt12030120-brochure.pdf
+  pdf_url: https://assets.1000bulbs.com/pdf/ventex-vt12030120-brochure.pdf
+  access: open
+  lang: en
+  summary_ja: 電子式ネオン電源（チャンネル文字用CLシリーズ等）の仕様表。12 mm標準管での駆動可能長、出力電圧範囲、出力電流、出力周波数（可変または20 kHz固定）。
+
+- key: france_p5g2ue
+  topic: lamps
+  kind: datasheet
+  year: null
+  title: France P5G-2UE Neon Transformer Installation Guide (with Luminous Tube Footage Chart)
+  authors: France (neon transformer manufacturer)
+  url: https://assets.1000bulbs.com/pdf/France-P5G-2UE-Install.pdf
+  pdf_url: https://assets.1000bulbs.com/pdf/France-P5G-2UE-Install.pdf
+  access: open
+  lang: en
+  summary_ja: ネオン変圧器(9 kV/15 kV、30/60 mA)の設置説明書。管径9〜18 mmごとの推奨充填圧力(mmHg)と、Ne管・Hg管の駆動可能な管長範囲(ft)の表。
+
+- key: meti_j61347_2_10
+  topic: lamps
+  kind: appnote
+  year: 2003
+  title: J61347-2-10(H15) ランプ制御装置 第2-10部：冷間起動管状放電灯（ネオン管）の高周波作動用電子インバータおよび変換器の個別要求事項
+  authors: 経済産業省（IEC 61347-2-10:2000 対応の技術基準）
+  url: https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2003/files/150331youhin-188-3.pdf
+  pdf_url: https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2003/files/150331youhin-188-3.pdf
+  access: open
+  lang: ja
+  summary_ja: ネオン管用高周波インバータの安全規格。タイプA/B/Cごとの周波数範囲、出力電圧のピーク上限、出力電流上限を規定。実験データではなく、実用品が収まっている設計範囲の目安。
+
+- key: us5231333
+  topic: lamps
+  kind: patent
+  year: 1993
+  title: Switching excitation supply for gas discharge tubes having means for eliminating the bubble effect (US 5,231,333)
+  authors: Edward D. Orenstein (Neon Dynamics Inc)
+  url: https://patents.google.com/patent/US5231333A/en
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 18〜50 kHzのスイッチング式ネオン電源で起きる『バブル効果』（明暗の縞）の説明と、約1000 Vの60 Hzバイアスを重畳して消す方法。
+
+- key: us5497310
+  topic: lamps
+  kind: patent
+  year: 1996
+  title: High-frequency power unit for neon tubes (US 5,497,310)
+  authors: Makoto Noda, Fumio Ichimiya, Ryoichi Uda (Sanyo Denki Seisakusho / Lecip)
+  url: https://patents.google.com/patent/US5497310A/en
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 20〜30 kHzのネオン管用高周波電源。デューティ50%（高調波の少ない正弦波）だと『ジェリービーンズ』状の縞が出やすく、デューティを45〜48%または52〜55%にずらすと抑えられるという記述。
+
+- key: glowlamp_spec
+  topic: lamps
+  kind: datasheet
+  year: null
+  title: Glow Lamp Specifications (NE-2 family specification sheets; scan hosted on TekWiki)
+  authors: null
+  url: https://w140.com/tekwiki/images/e/e6/Neon_lamp_specifications.pdf
+  pdf_url: https://w140.com/tekwiki/images/e/e6/Neon_lamp_specifications.pdf
+  access: open
+  lang: en
+  summary_ja: NE-2系グローランプ各品種のDCブレークダウン電圧（最小/平均/最大）、維持電圧、設計電流、寿命の規格表。
+
+- key: vcc_neon_appinfo
+  topic: lamps
+  kind: appnote
+  year: null
+  title: Neon Application Information
+  authors: VCC (Visual Communications Company)
+  url: https://vcclite.com/wp-content/uploads/2024/10/Neon-Application-Information.pdf
+  pdf_url: https://vcclite.com/wp-content/uploads/2024/10/Neon-Application-Information.pdf
+  access: open
+  lang: en
+  summary_ja: ネオン表示ランプの構造、電圧-電流特性、点灯(striking)電圧・維持電圧・消灯電圧の定義と典型値をまとめたメーカー資料。
+
+- key: us3814971
+  topic: lamps
+  kind: patent
+  year: 1974
+  title: Fill gas mixture for glow lamps (US 3,814,971)
+  authors: Ashok K. Bhattacharya (General Electric Company)
+  url: https://patentimages.storage.googleapis.com/pdfs/US3814971.pdf
+  pdf_url: https://patentimages.storage.googleapis.com/pdfs/US3814971.pdf
+  access: open
+  lang: en
+  summary_ja: グローランプの封入ガス（Ne+微量Xeのペニング混合）の特許。市販GEグローランプの電極間隔・封入圧と、混合ガスごとのブレークダウン電圧の実験値を記載。
+
+- key: wikipedia_neonlamp
+  topic: lamps
+  kind: textbook
+  year: 2026
+  title: Neon lamp (Wikipedia)
+  authors: Wikipedia contributors
+  url: https://en.wikipedia.org/wiki/Neon_lamp
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: ネオンランプ（NE-2等）の概説。封入ガスの組成と圧力範囲、ブレークダウン電圧と維持電圧の関係を記載（二次資料）。
+
+- key: meisser2013
+  topic: lamps
+  kind: thesis
+  year: 2013
+  title: Resonant Behaviour of Pulse Generators for the Efficient Drive of Optical Radiation Sources Based on Dielectric Barrier Discharges
+  authors: Michael Meißer
+  url: https://publikationen.bibliothek.kit.edu/1000036098
+  pdf_url: https://publikationen.bibliothek.kit.edu/1000036098/2789637
+  access: open
+  lang: en
+  summary_ja: Xeエキシマ誘電体バリア放電ランプ（平面形Planilum/Planon、同軸形）を駆動する共振パルス電源の学位論文(KIT)。ランプの点灯電圧、容量、消弧電圧と点灯電圧の比などを記載。
+
+- key: kaken06555084
+  topic: lamps
+  kind: paper
+  year: 1994
+  title: 管壁負グローを利用した発光色可変光源の開発（1994年度 実績報告書, KAKENHI 06555084）
+  authors: 竜子 雅俊（明石工業高等専門学校）ほか
+  url: https://kaken.nii.ac.jp/ja/report/KAKENHI-PROJECT-06555084/065550841994jisseki
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: ランプ外壁の透明(ITO)外部電極による高周波の管壁放電と軸方向放電を組み合わせた色可変蛍光ランプの研究報告。封入ガス(Hg+Ne、Hg+Xe)と適正なXe封入圧を記載。電圧値はなし。
+
+- key: marjanovic2024
+  topic: breakdown
+  kind: paper
+  year: 2024
+  title: 'RF breakdown in argon at low-pressures: experiment and modelling'
+  authors: Marjanović J., Marić D., Puač M., Đorđević A., Petrović Z.Lj.
+  url: https://doi.org/10.69646/aob103p138
+  pdf_url: https://aob.rs/images/doi/konferencije/2024/PDF/2024-32nd-SPIG/138-141.pdf
+  access: open
+  lang: en
+  summary_ja: 銅の平行平板電極(直径3.5 cm, ギャップ0.7 cm, ガラス円筒内)で13.56 MHzのAr破壊電圧曲線を0.9〜29 Torrで容量ブリッジ法により測定し、モンテカルロ計算と比較。
+
+- key: penning1931
+  topic: breakdown
+  kind: paper
+  year: 1931
+  title: Anomalous variations of the sparking potential as a function of p0d
+  authors: Penning F.M.
+  url: https://dwc.knaw.nl/DL/publications/PU00016165.pdf
+  pdf_url: https://dwc.knaw.nl/DL/publications/PU00016165.pdf
+  access: open
+  lang: en
+  summary_ja: 鉄平板電極(直径8 cm)でNeおよびNe+微量Ar(約0.002%)のDC火花電圧をp0dの関数として測定。ペニング混合では極小が2つ現れ、電極間距離2 cmと10 cmでパッシェン則からずれることを示した原典。
+
+- key: ling2006
+  topic: breakdown
+  kind: paper
+  year: 2006
+  title: 低气压介质阻挡放电击穿特性的研究 (Study on Breakdown Characteristic of Low Pressure Dielectric Barrier Discharge)
+  authors: 凌一鸣 (Ling Yi-ming)
+  url: https://www.ejournal.org.cn/rc-pub/front/front-article/download/114811136/lowqualitypdf/低气压介质阻挡放电击穿特性的研究.pdf
+  pdf_url: https://www.ejournal.org.cn/rc-pub/front/front-article/download/114811136/lowqualitypdf/低气压介质阻挡放电击穿特性的研究.pdf
+  access: open
+  lang: zh
+  summary_ja: 半径2.5 cmのガラス管の両端を厚さ1.4 mmの平板ガラスで塞ぎ、その外側にアルミ電極を貼った低圧DBD(電極間3.2 cmと4.8 cm)で、He・Ne・Arの50 Hz正弦波での破壊電圧(振幅)をpdの関数として測定。パッシェン計算値より明確に高く、pdだけでは決まらないことを示す。
+
+- key: ling2007
+  topic: breakdown
+  kind: paper
+  year: 2007
+  title: Study on breakdown characteristics of a low-pressure dielectric barrier discharge
+  authors: Ling Yi-ming
+  url: https://doi.org/10.1017/S0022377806004715
+  pdf_url: null
+  access: paywalled
+  lang: en
+  summary_ja: ling2006と同内容の英語版(Journal of Plasma Physics)。要旨のみ確認。数値はling2006(中国語版)から採取した。
+
+- key: lisovskiy2005
+  topic: breakdown
+  kind: paper
+  year: 2005
+  title: The effect of discharge chamber geometry on the ignition of low-pressure rf capacitive discharges
+  authors: Lisovskiy V., Martins S., Landry K., Douai D., Booth J.-P., Cassagne V., Yegorenkov V.
+  url: https://ekhnuir.karazin.ua/bitstreams/6edcb15b-42dc-40e2-ae3e-8b1ea550f5f0/download
+  pdf_url: https://ekhnuir.karazin.ua/bitstreams/6edcb15b-42dc-40e2-ae3e-8b1ea550f5f0/download
+  access: open
+  lang: en
+  summary_ja: 直径143 mmのAl平行平板(ギャップ11.9/20.4 mm)で13.56 MHzのRF破壊電圧(振幅)をAr・N2・H2・Heについて0.01〜10 Torrで測定。誘電体円筒で囲んだ対称チャンバーでは低圧側で多価(それ以下の圧力では点かない折返し点)になる。
+
+- key: lisovskiy2010
+  topic: breakdown
+  kind: paper
+  year: 2010
+  title: Low-pressure gas breakdown in longitudinal combined electric fields
+  authors: Lisovskiy V.A., Kharchenko N.D., Yegorenkov V.D.
+  url: https://ekhnuir.karazin.ua/bitstreams/62043760-26bc-45f0-b8f7-23e06a458d4b/download
+  pdf_url: https://ekhnuir.karazin.ua/bitstreams/62043760-26bc-45f0-b8f7-23e06a458d4b/download
+  access: open
+  lang: en
+  summary_ja: 石英管(内径100 mm)内のステンレス平行平板でN2(ギャップ10 mm)とAr(12/32 mm)のRF(13.56 MHz)破壊曲線、DC破壊曲線、およびRF+DC重畳時の破壊を測定。
+
+- key: khatun2010
+  topic: breakdown
+  kind: paper
+  year: 2010
+  title: Experimental study of low-pressure nitrogen dielectric barrier discharge
+  authors: Khatun H., Sharma A.K., Barhai P.K.
+  url: https://www.redalyc.org/pdf/464/46415799016.pdf
+  pdf_url: https://www.redalyc.org/pdf/464/46415799016.pdf
+  access: open
+  lang: en
+  summary_ja: 封止した同軸二重バリア型パイレックス管(ガラス厚2 mm, ギャップ3.25 mm, N2 10 mbar)を60 Hz交流・35 kHz交流・単極パルスで駆動し、破壊電圧と放電モード(拡散グロー/フィラメント)を比較。
+
+- key: ivanov2024
+  topic: breakdown
+  kind: paper
+  year: 2024
+  title: Evolution of plasma radiation from barrier discharge in low-pressure neon. Atomic spectrum
+  authors: Ivanov V.A. (corresponding author; full author list not captured)
+  url: https://journals.rcsi.science/0044-4510/article/download/268170/272069
+  pdf_url: https://journals.rcsi.science/0044-4510/article/download/268170/272069
+  access: open
+  lang: en
+  summary_ja: 直径4 cmのガラス管の外面に電極を置いた低周波(80/500 Hz)バリア放電でNe 0.4〜1.7 Torrのプラズマを生成し分光。電圧値の記載はないが、均一性とフィラメント化の圧力境界について記述がある。
+
+- key: koppisetty2008
+  topic: breakdown
+  kind: thesis
+  year: 2008
+  title: Breakdown studies of helium and nitrogen in partial vacuum subject to non-uniform, unipolar fields in the 20-220 kHz range
+  authors: 'Koppisetty K. (advisor: Kirkici H.)'
+  url: https://etd.auburn.edu/handle/10415/1557
+  pdf_url: https://etd.auburn.edu/bitstream/handle/10415/1557/Koppisetty_Kalyan_50.pdf?sequence=1&isAllowed=y
+  access: open
+  lang: en
+  summary_ja: 先端半径0.5 mmのステンレス針電極(針-針、針-平板)でHe(ギャップ1 cm)・N2・ゼロエア(0.5 cm)の破壊電圧を0.2〜10 Torr、DCおよび20〜220 kHzの単極矩形パルスで測定。kHzではDCより低い電圧で破壊する。
+
+- key: lipham2010
+  topic: breakdown
+  kind: paper
+  year: 2010
+  title: Breakdown characteristics of argon in partial vacuum under kHz pulsed voltage with varying duty cycle for point-to-point electrode geometry
+  authors: Lipham M., Zhao H., Kirkici H.
+  url: https://ewh.ieee.org/soc/nps/PSAC/ICOPS_info/2010/clickable%20program/Program/Abstracts/ICOPS_4D-3.pdf
+  pdf_url: https://ewh.ieee.org/soc/nps/PSAC/ICOPS_info/2010/clickable%20program/Program/Abstracts/ICOPS_4D-3.pdf
+  access: partial
+  lang: en
+  summary_ja: ICOPS 2010の講演要旨のみ。針-針1 cmギャップでAr 0.1〜3 Torr、DCと20/50/100 kHz単極パルスの破壊電圧を比較(数値は要旨に無い)。
+
+- key: ionikh2019
+  topic: breakdown
+  kind: paper
+  year: 2019
+  title: Зависимость потенциала пробоя от скорости роста напряжения в длинной разрядной трубке при низком давлении (Dependence of the breakdown potential on the voltage rise rate in a long discharge tube at low pressure)
+  authors: Ионих Ю.З., Мещанов А.В., Иванов Д.О. (Ionikh Yu.Z., Meshchanov A.V., Ivanov D.O.)
+  url: https://www.mathnet.ru/eng/jtf5557
+  pdf_url: https://www.mathnet.ru/php/getFT.phtml?jrnid=jtf&paperid=5557&what=fullt&option_lang=eng
+  access: open
+  lang: ru
+  summary_ja: 電極間75〜80 cm・内径15〜28 mmのガラス放電管(Ne, Ar, 混合; 80〜400 Pa)の陽極にランプ電圧を加え、破壊電圧Ubを電圧上昇率dU/dt(1e-4〜1e2 kV/ms)の関数として測定。遅すぎるランプでは壁帯電により破壊電圧が約3倍に上がる。
+
+- key: chen2016
+  topic: breakdown
+  kind: thesis
+  year: 2016
+  title: Electrical breakdown of gases in subatmospheric pressure
+  authors: 'Chen Y. (advisor: Kirkici H.)'
+  url: https://etd.auburn.edu/bitstream/handle/10415/5207/Chen_Thesis%205.13.2016.pdf?sequence=2
+  pdf_url: https://etd.auburn.edu/bitstream/handle/10415/5207/Chen_Thesis%205.13.2016.pdf?sequence=2
+  access: open
+  lang: en
+  summary_ja: ステンレス針-針電極(ギャップ1 cm)で空気・N2・He・ArのDC破壊電圧を0.1〜10 Torrで測定し、教科書定数A,B,γ=0.1のパッシェン計算と比較(実測は計算よりほぼ一定量だけ高い)。
+
+- key: hridya2025
+  topic: breakdown
+  kind: paper
+  year: 2025
+  title: Experimental study of argon gas breakdown with symmetric and asymmetric electrode configurations
+  authors: Hridya P, Choudhary M.
+  url: https://arxiv.org/abs/2511.23108
+  pdf_url: https://arxiv.org/pdf/2511.23108
+  access: open
+  lang: en
+  summary_ja: 直径80 mm(および20/40 mm)の円板電極でArのDCパッシェン曲線を電極間距離2〜30 cmについて測定。距離が長いほど最小破壊電圧とpd_minが上がる(パッシェン則からのずれ)。
+
+- key: chen2025dc
+  topic: breakdown
+  kind: paper
+  year: 2025
+  title: A DC discharge plasma experiment for undergraduate laboratories
+  authors: Chen Y.-H., Wang T.-A., Chen P.
+  url: https://arxiv.org/abs/2512.10259
+  pdf_url: https://arxiv.org/pdf/2512.10259
+  access: open
+  lang: en
+  summary_ja: 長さ1.1 mの石英管と可動銅電極によるHeのDCグロー放電装置。50〜700 mTorrでの破壊電圧を測定し、細長い管では壁への拡散損失のためパッシェン理論より高くなることを報告。
+
+- key: sasaki2007
+  topic: breakdown
+  kind: paper
+  year: 2007
+  title: Capacitively Coupled RF Discharge Breakdown in Gas Mixtures
+  authors: Sasaki N., Shoji M., Uchida Y.
+  url: https://www.jstage.jst.go.jp/article/ieejfms/127/11/127_11_714/_article/-char/en
+  pdf_url: https://www.jstage.jst.go.jp/article/ieejfms/127/11/127_11_714/_pdf
+  access: open
+  lang: en
+  summary_ja: 平行平板容量結合RF(13.56 MHz, 電極間26.4 mmと77.4 mm)でNe-N2, Ne-Ar, He-N2混合気体の破壊電圧(ピークツーピーク値)を圧力0.03〜50 Torrで測定。微量Ar/N2添加によるペニング効果での低下率を評価。
+
+- key: sasaki2010
+  topic: breakdown
+  kind: paper
+  year: 2010
+  title: Effect of Excited Particles on Electron Production in Rare Gas RF Breakdown (希ガスRF破壊における電子発生過程への励起粒子の効果)
+  authors: Sasaki N., Nogaku M., Uchida Y.
+  url: https://www.jstage.jst.go.jp/article/ieejfms/130/12/130_12_1073/_article/-char/ja
+  pdf_url: https://www.jstage.jst.go.jp/article/ieejfms/130/12/130_12_1073/_pdf
+  access: open
+  lang: ja
+  summary_ja: Al平行平板(40×50 cm2, 間隔1.63〜7.74 cm)の13.56 MHz容量結合放電でHe, Ne, Ar, Krの破壊電圧(ピークツーピーク値)を圧力の関数として測定。Ar/KrはV字、He/Neは広い圧力範囲で平坦なL字曲線になる。
+
+- key: uchida2010
+  topic: breakdown
+  kind: paper
+  year: 2010
+  title: Discharge analysis of SrO- and SrCaO-cathode PDP operated at lower voltage
+  authors: Uchida G., Uchida S., Kajiyama H., Shinoda T.
+  url: https://www.jstage.jst.go.jp/article/tmrsj/35/3/35_575/_article
+  pdf_url: https://www.jstage.jst.go.jp/article/tmrsj/35/3/35_575/_pdf
+  access: open
+  lang: en
+  summary_ja: 4インチAC型PDPテストパネル(面放電、電極間80 µm、誘電体30 µm+保護膜500 nm)で、Ne/Xe(20%) 67 kPa・15 kHz矩形波駆動時の最初のセルの放電開始電圧Vf1を保護膜材料(MgO, CaO, SrO, SrCaO)ごとに比較。
+
+- key: yano2012
+  topic: breakdown
+  kind: paper
+  year: 2012
+  title: Discharge Characteristics of Plasma Display Panels with SrCaO Protective Layer Manufactured Using "All-in-Vacuum" Process
+  authors: Yano T., Uchida K., Uchida G., Shinoda T., Kajiyama H.
+  url: https://www.jstage.jst.go.jp/article/matertrans/53/2/53_M2011181/_article
+  pdf_url: https://www.jstage.jst.go.jp/article/matertrans/53/2/53_M2011181/_pdf
+  access: open
+  lang: en
+  summary_ja: AC型PDPテストパネル(電極間80 µm, Ne+Xe 67 kPa, 15 kHz連続パルス)で放電開始電圧(Vf1, Vfn)と維持電圧(Vs max, Vs min)をMgOとSrCaO保護膜で比較。点灯電圧と最小維持電圧の両方が読める。
+
+- key: wagenaars2006
+  topic: breakdown
+  kind: paper
+  year: 2006
+  title: Experimental and modelling investigations of a dielectric barrier discharge in low-pressure argon
+  authors: Wagenaars E., Brandenburg R., Brok W.J.M., Bowden M.D., Wagner H.-E.
+  url: https://oro.open.ac.uk/16103
+  pdf_url: null
+  access: partial
+  lang: en
+  summary_ja: 低圧ArのDBDを実験と2D流体モデルで調査(J. Phys. D 39, 700)。本文は取得できず(リポジトリが自動取得を拒否)、検索結果の要旨断片のみ確認。圧力・ギャップ・電圧値は未確認で、入手すれば最も直接的な比較対象になる。
+
+- key: navratil2005
+  topic: breakdown
+  kind: paper
+  year: 2005
+  title: Comparative study of diffuse barrier discharges in neon and helium
+  authors: Navrátil Z., Brandenburg R., Trunec D., Brablec A., Šťahel P., Wagner H.-E., Kopecký Z.
+  url: https://www.muni.cz/en/research/publications/588987
+  pdf_url: null
+  access: partial
+  lang: en
+  summary_ja: 大気圧のNeとHeで、アルミナ被覆電極・10 kHz交流・ギャップ2.2 mm/5 mmの拡散型バリア放電を電気計測と時空間分解発光分光で比較(Plasma Sources Sci. Technol.)。要旨のみ確認、電圧値は未確認。
+
+- key: sobota2011
+  topic: breakdown
+  kind: paper
+  year: 2011
+  title: High-frequency AC breakdown in near-atmospheric pressure noble gasses
+  authors: Sobota A., Kanters J.H.M., Gendre M.F., Manders F., van Dijk J., van Veldhuizen E.M., Haverlag M.
+  url: https://meetings-archive.aps.org/gec/2011/nr3/2
+  pdf_url: null
+  access: partial
+  lang: en
+  summary_ja: ArとXe(大気圧近傍、封入ピン-ピン電極4/7 mm)の60 kHz〜1 MHz交流破壊を実験とシミュレーションで調査したGEC講演要旨。数値は要旨に無く、対応するJ. Phys. D論文と学位論文(TU Eindhoven)は取得できなかった。
+
+- key: boisvert2016
+  topic: breakdown
+  kind: paper
+  year: 2016
+  title: Transitions of an atmospheric-pressure diffuse dielectric barrier discharge in helium for frequencies increasing from kHz to MHz (conference contribution and 2017 PSST paper)
+  authors: Boisvert J.-S., Margot J., Massines F.
+  url: https://indico.cern.ch/event/472838/contributions/1150174/
+  pdf_url: null
+  access: partial
+  lang: en
+  summary_ja: 大気圧He(ppm級N2不純物)のDBDで、駆動周波数をkHzからMHzへ上げたときのグロー→RF-αモード遷移を調べた研究。ページがボット対策で開けず、検索結果の断片のみ確認。
+
+- key: radu2003
+  topic: breakdown
+  kind: paper
+  year: 2003
+  title: Frequency and voltage dependence of glow and pseudoglow discharges in helium under atmospheric pressure
+  authors: Radu I., Bartnikas R., Wertheimer M.R.
+  url: https://doi.org/10.1109/TPS.2003.820970
+  pdf_url: null
+  access: paywalled
+  lang: en
+  summary_ja: 大気圧Heの0.5 mm金属-誘電体ギャップで0.3〜32 kHzの交流に対する疑似グロー/グロー放電の挙動を調査(IEEE Trans. Plasma Sci. 31, 1363)。検索結果の要旨断片のみ確認。
+
+- key: korolov2014
+  topic: breakdown
+  kind: paper
+  year: 2014
+  title: Experimental and kinetic simulation studies of radio-frequency and direct-current breakdown in synthetic air
+  authors: Korolov I., Derzsi A., Donkó Z.
+  url: https://real.mtak.hu/51456/
+  pdf_url: null
+  access: paywalled
+  lang: en
+  summary_ja: 合成空気のDCおよび13.56 MHz RF破壊曲線を同一セルで測定しモンテカルロ計算と比較(J. Phys. D 47, 475202)。リポジトリは登録者限定で本文未取得。DCとRFの直接比較データとして重要。
+
+- key: dtic_ad0618503
+  topic: breakdown
+  kind: paper
+  year: null
+  title: 'DTIC report AD0618503 (title not retrieved): high-frequency breakdown potential of He, Ne, Ar and Xe between parallel plates, DC to 1000 Mc/s'
+  authors: null
+  url: https://apps.dtic.mil/sti/pdfs/AD0618503.pdf
+  pdf_url: https://apps.dtic.mil/sti/pdfs/AD0618503.pdf
+  access: partial
+  lang: en
+  summary_ja: He, Ne, Ar, Xeの平行平板間破壊電圧をDCから1000 MHzまで圧力を変えて測定したとされる古い報告書。DTICが自動取得を拒否(403)したため本文未確認。NeのkHz〜MHz周波数依存の一次データである可能性が高い。
+
+- key: matsushita1996
+  topic: ja
+  kind: patent
+  year: 1996
+  title: 無電極放電ネオンランプ（特開平8-264160）
+  authors: 西岡浩二, 小谷幹（松下電工）
+  url: https://patents.google.com/patent/JPH08264160A/ja
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: シリカ電球形バルブにNeを0.5〜10Torr封入し、外周2ターンの誘導コイルに13.56MHzを通電する無電極ネオンランプで、封入圧と始動電圧・点灯維持電圧の関係を測定。従来例として20〜50kHz・約2000Vで駆動する美顔用無電極ネオン放電管（数〜10数Torr）も記載。
+
+- key: osram1996
+  topic: ja
+  kind: patent
+  year: 1996
+  title: ネオン放電ランプの動作方法（特開平8-96747）
+  authors: Scott D. Jennato, Harold L. Rothwell Jr., Robert H. Colburn（Osram Sylvania）
+  url: https://patents.google.com/patent/JPH0896747A/ja
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: 内径5mm以下・Ne 50〜220Torrの細管ネオン（車両用ストップランプ）をパルス直流/正弦波で駆動し、効率と色度を周波数・パルス幅・圧力について調べた米国出願の日本語公報。
+
+- key: spaceart2010
+  topic: ja
+  kind: patent
+  year: 2010
+  title: 疑似炎発光用の放電ランプ及び該疑似炎発光用の放電ランプを用いた装飾用照明装置（特許第4557924号）
+  authors: 奥井貫人（株式会社スペースアート）
+  url: https://patents.google.com/patent/JP4557924B2/ja
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: ネオン封入ガラス管に内部電極1個と外周らせん状外部電極を設け、管内に絶縁体（ガラス片）を多数入れると、揺らぐ明るい線状光が生じることを示した特許。圧力・電圧の数値は無いが、線状光の出る/出ない条件の比較例がある。
+
+- key: hattori2018
+  topic: ja
+  kind: paper
+  year: 2018
+  title: 螺旋プラズマ演示装置によるプラズマ生成とその特性（２）
+  authors: 服部邦彦, 國松亮人, 佐藤杉弥（日本工業大学）
+  url: https://www.jspf.or.jp/jspf_annual2018/JSPF35/pdf/6P04.pdf
+  pdf_url: https://www.jspf.or.jp/jspf_annual2018/JSPF35/pdf/6P04.pdf
+  access: open
+  lang: ja
+  summary_ja: 同軸円筒ガラス管（外径55mm・内径18mm・長さ1m）内の直流放電で紐状プラズマを作り、中心管の磁石で螺旋にする演示装置。Ar, N2, Heで生成・維持の電圧と背景圧を比較（第35回プラズマ・核融合学会年会予稿）。
+
+- key: yang2018
+  topic: ja
+  kind: paper
+  year: 2018
+  title: 低圧、磁場環境下における誘電体バリア放電特性の実験的検証
+  authors: 楊建鴻, 李宗懋, 河森栄一郎（台湾国立成功大学）
+  url: https://www.jspf.or.jp/jspf_annual2018/JSPF35/pdf/4Pa48.pdf
+  pdf_url: https://www.jspf.or.jp/jspf_annual2018/JSPF35/pdf/4Pa48.pdf
+  access: open
+  lang: ja
+  summary_ja: 内径15〜50mmのガラス管からAr/Heを放出し、冷陰極管用インバータ（1〜50kHz）でDBDプラズマジェットを大気圧〜数mTorrで生成した予稿。
+
+- key: heira2015
+  topic: ja
+  kind: paper
+  year: 2015
+  title: 双方向性トリガーダイオードを用い生成した低気圧円筒形誘電体バリア放電動作特性解析
+  authors: 平良優介, 上杉喜彦, 田中康規, 石島達夫（金沢大学）
+  url: https://www.jstage.jst.go.jp/article/ieejfms/135/3/135_182/_article/-char/ja/
+  pdf_url: https://www.jstage.jst.go.jp/article/ieejfms/135/3/135_182/_pdf
+  access: open
+  lang: ja
+  summary_ja: 石英管（内径15mm）外面の一対のCuテープ電極に、SIDACでステップ状にした240Hz・6kVrmsを印加し、N2 2Paの低気圧DBDの電圧電流波形を解析（電気学会論文誌A 135巻3号）。
+
+- key: noguchi2002
+  topic: ja
+  kind: paper
+  year: 2002
+  title: 片側外部電極型希ガス蛍光ランプの発光特性
+  authors: 野口英彦, 矢野英寿, 本村英樹, 青野正明
+  url: https://www.jstage.jst.go.jp/article/jieij1980/86/8/86_8_535/_pdf
+  pdf_url: https://www.jstage.jst.go.jp/article/jieij1980/86/8/86_8_535/_pdf
+  access: open
+  lang: ja
+  summary_ja: 内径2.4mmの細管にXe:Ne=70:30を8〜18.6kPa封入し、片側内部電極＋らせん外部電極に矩形波を印加。周波数・電力・圧力に対して拡散陽光柱（安定）と収縮陽光柱（不安定・線状）の領域と管電圧を測定（照明学会誌86巻8A号）。
+
+- key: inoue1957
+  topic: ja
+  kind: paper
+  year: 1957
+  title: ネオンサインの設計
+  authors: 井上晃（ウララネオン）
+  url: https://www.jstage.jst.go.jp/article/jieij1917/41/10/41_10_441/_pdf
+  pdf_url: https://www.jstage.jst.go.jp/article/jieij1917/41/10/41_10_441/_pdf
+  access: open
+  lang: ja
+  summary_ja: ネオンサイン設計の解説（照明学会雑誌41巻10号）。管径・封入ガス圧と必要電圧の関係、ネオントランス二次電圧ごとの点灯可能管長の表（第2・1表）を掲載。
+
+- key: ishii2011
+  topic: ja
+  kind: paper
+  year: 2011
+  title: 0.3mmピッチ超高精細PDPにおける放電発光特性
+  authors: 石井啓二, 平野芳邦, 村上由紀夫（NHK放送技術研究所）
+  url: https://www.nhk.or.jp/strl/publica/rd/130/6.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: Ne95%+Xe5%・全圧67kPaを封入した画素ピッチ0.3mmの面放電AC-PDP実験素子で、放電維持電圧・電流・発光効率と放電ギャップ長（60〜200μm）依存性を測定（NHK技研R&D No.130）。
+
+- key: jsda_data
+  topic: ja
+  kind: appnote
+  year: null
+  title: サイン基本データ
+  authors: 公益社団法人日本サイン協会
+  url: https://www.sign-jp.org/98/tech/data.pdf
+  pdf_url: https://www.sign-jp.org/98/tech/data.pdf
+  access: open
+  lang: ja
+  summary_ja: ネオンサイン施工用の基本データ集。巻線型（6〜15kV）およびインバータ式（9kV, 1kV）ネオン変圧器1台で点灯できるネオン管の標準長さを管外径・封入ガス別に掲載。
+
+- key: jsda_book
+  topic: ja
+  kind: textbook
+  year: null
+  title: （ネオンサイン技術解説書）第2章 器具・材料
+  authors: 公益社団法人日本サイン協会
+  url: https://www.sign-jp.org/98/book/04.pdf
+  pdf_url: https://www.sign-jp.org/98/book/04.pdf
+  access: open
+  lang: ja
+  summary_ja: ネオン管の構造・グロー放電の解説章（スキャンPDF）。ネオン管の封入圧を水銀柱10〜15mmと記載。
+
+- key: lecip
+  topic: ja
+  kind: datasheet
+  year: null
+  title: 巻線式ネオン変圧器（製品情報）
+  authors: レシップ株式会社
+  url: https://www.lecip.co.jp/lecip/products/inds/product_inds_05.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: 15kV/12kV巻線式ネオン変圧器（二次短絡電流20mA）の仕様と、管種（Ne/Ar/混合）・管径別の最大点灯管長。測定条件として封入ガス圧を明記。
+
+- key: aichi_an10
+  topic: ja
+  kind: datasheet
+  year: null
+  title: 新製品紹介 インバータネオントランスAN-10（愛知電機技報 No.24）
+  authors: 長野愛知電機株式会社
+  url: https://www.aichidenki.jp/report/24/24_48.pdf
+  pdf_url: https://www.aichidenki.jp/report/24/24_48.pdf
+  access: open
+  lang: ja
+  summary_ja: 20kHz共振インバータ＋リーケージトランス式ネオントランス（出力10kV0-p、短絡電流30mA、80VA）の仕様と、管種・管径別の最大点灯管長。
+
+- key: sanken_ccfl
+  topic: ja
+  kind: datasheet
+  year: null
+  title: 冷陰極蛍光放電管 / CCFLインバータ カタログ
+  authors: サンケン電気株式会社
+  url: http://u.dianyuan.com/bbs/u/21/1094854914.pdf
+  pdf_url: http://u.dianyuan.com/bbs/u/21/1094854914.pdf
+  access: open
+  lang: ja
+  summary_ja: 液晶バックライト用CCFL（Ne-Ar混合+Hg）の標準仕様（管径別標準ガス圧、推奨点灯周波数）、φ2.0×255mm管の始動電圧・管電圧特性グラフ、適用インバータの開放出力電圧。
+
+- key: takagi1999
+  topic: ja
+  kind: textbook
+  year: 1999
+  title: Vacuum Technology 3-6 ガイスラー管
+  authors: 高木郁二（京都大学）
+  url: http://www.nucleng.kyoto-u.ac.jp/people/ikuji/edu/vac/chap3/geiss.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: ガイスラー管（電極間隔7〜10cm、内径15〜20mm）に約10kVの交流（ネオントランス10kV-10mA等）を印加したときの、圧力ごとの放電の形状の目安表。
+
+- key: jvia_hoden
+  topic: ja
+  kind: textbook
+  year: null
+  title: 真空実験コーナー 真空放電とプラズマ
+  authors: '日本真空工業会（機材協力: 島津理化器械）'
+  url: https://jvia.gr.jp/vacuum/files/hodenpra.pdf
+  pdf_url: https://jvia.gr.jp/vacuum/files/hodenpra.pdf
+  access: open
+  lang: ja
+  summary_ja: 展示パネル。放電管に約1万ボルトを印加し、空気を導入して圧力を変えたときの放電の色・形状の変化（大気圧〜1Pa）を表にしたもの。
+
+- key: teu2015
+  topic: ja
+  kind: textbook
+  year: 2015
+  title: １万ボルトの輝き～ガイスラー管とネオンサインの関係（高橋教授）
+  authors: 東京工科大学 工学部 応用化学科ブログ
+  url: http://blog.ac.eng.teu.ac.jp/blog/2015/12/post-f6ac.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: 真空装置の粗引き確認に使うガイスラー管の解説。約1万ボルトを印加し、圧力低下に伴って放電が線状から管全体へ広がる様子を記述。
+
+- key: klchem2013
+  topic: ja
+  kind: textbook
+  year: 2013
+  title: ガイスラー管の火花放電
+  authors: 川口液化ケミカル株式会社（ブログ「真空の知恵」）
+  url: https://klchem.co.jp/blog/2013/10/post-2154.php
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: ガス販売会社による解説。誘導トランス数万ボルトで駆動するガイスラー管が放電できる圧力範囲（1〜1000Pa）とガス別の色。
+
+- key: yamamoto2000
+  topic: ja
+  kind: hobby
+  year: 2000
+  title: 小型高圧電源による電気実験あれこれ Part.5 ミニ真空放電管の製作
+  authors: 山本明利（神奈川県立湘南台高校・YPC横浜物理サークル）
+  url: https://www2.hamajima.co.jp/~tenjin/labo/discharg.pdf
+  pdf_url: https://www2.hamajima.co.jp/~tenjin/labo/discharg.pdf
+  access: open
+  lang: ja
+  summary_ja: 50ml注射器に電極2本を挿し、ピストンを引いて1気圧〜約1/30気圧まで連続的に減圧しながら小型直流高圧電源で放電させ、火花放電→グロー放電の移行を観察する教材。
+
+- key: abcdefg2010
+  topic: ja
+  kind: hobby
+  year: 2010
+  title: 大人の分解遊戯・プラズマボールの分解
+  authors: ABCDEFG / efu（個人サイト）
+  url: http://abcdefg.jpn.org/elebunkai/plaball/cc.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: 単三4本（6V）駆動の市販プラズマボールを分解。ブロッキング発振の周波数（約14kHz）と、空気中の火花ギャップから推定した出力電圧（4〜5kV）、直流10kVでは光らないことを確認。
+
+- key: denshikit2012
+  topic: ja
+  kind: hobby
+  year: 2012
+  title: プラズマボールのしくみ
+  authors: 電子キット（MASAKATSU BABA）
+  url: https://denshikit.main.jp/topf/technology37.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: 秋葉原で980円の市販プラズマボールを分解し、ブロッキング発振の昇圧回路と外部電極構造を確認、周囲の電界周波数を約20kHzと測定。
+
+- key: wikipedia_plasmaball
+  topic: ja
+  kind: textbook
+  year: null
+  title: プラズマボール
+  authors: Wikipedia日本語版
+  url: https://ja.wikipedia.org/wiki/プラズマボール
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: 市販プラズマボールの一般的な仕様（約1気圧の希ガス混合、約35kHz・2〜5kV）と、封入ガスによるフィラメントの出方の違いの解説（英語版からの翻訳、一部要出典）。
+
+- key: wikipedia_neonkan
+  topic: ja
+  kind: textbook
+  year: null
+  title: ネオン管
+  authors: Wikipedia日本語版
+  url: https://ja.wikipedia.org/wiki/ネオン管
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: ネオン管の封入圧（100〜1000Pa、うち陽光柱利用のものは250〜400Pa）、1mあたりの点灯電圧、ネオントランスの規格値（15kV・20mA）の概説。
+
+- key: okwave2008
+  topic: ja
+  kind: hobby
+  year: 2008
+  title: プラズマボールの作り方を教えてください（Q&A回答）
+  authors: OKWAVE 回答者（匿名）
+  url: https://okwave.jp/qa/q3885264.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: プラズマボール自作に関するQ&A。回答者が市販品の構成として「大気圧の1/100程度の希ガス、2000V・数10kHz」と説明。出典なし。
+
+- key: seesaa2026
+  topic: ja
+  kind: hobby
+  year: 2026
+  title: 白熱電球はプラズマボールになれるのか
+  authors: ゆう（ブログ Synthesized Malfunction）
+  url: https://yuuuuuutu.seesaa.net/article/520391160.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: 直径95mmのクリアボール電球（Ar+N2封入）にSSTC・冷陰極管トランス・直流高圧モジュールを接続してプラズマボール化を試した実験記事。
+
+- key: uec2014
+  topic: ja
+  kind: hobby
+  year: 2014
+  title: プラズマボールの製作（ETL2014 実験紹介）
+  authors: 電気通信大学 レーザー新世代研究センター
+  url: https://www.ils.uec.ac.jp/AtractiveGI/ETL2014/Prog16.pdf
+  pdf_url: https://www.ils.uec.ac.jp/AtractiveGI/ETL2014/Prog16.pdf
+  access: open
+  lang: ja
+  summary_ja: 高周波回路とイグニッションコイルで12Vから約6kVに昇圧し、電球に印加してプラズマボールにする学生実験の紹介スライド。
+
+- key: uec2011
+  topic: ja
+  kind: textbook
+  year: 2011
+  title: ETL2011 真空放電（実験テキスト）
+  authors: 石黒雄介（電気通信大学 中村研究室）
+  url: https://www.ils.uec.ac.jp/AtractiveGI/ETL2011/ETL2011prog/prog15_text.pdf
+  pdf_url: https://www.ils.uec.ac.jp/AtractiveGI/ETL2011/ETL2011prog/prog15_text.pdf
+  access: open
+  lang: ja
+  summary_ja: 自作ガイスラー管を真空ポンプで排気し5〜10kVを印加して、真空度による放電の変化を観察する学生実験テキスト。排気に伴う見え方の変化を定性的に記述。
+
+- key: ushio1998
+  topic: ja
+  kind: appnote
+  year: 1998
+  title: ライトエッジ No.15 その他の放電ランプ（5.1 外部電極型希ガス蛍光ランプ）
+  authors: ウシオ電機株式会社
+  url: https://www.ushio.co.jp/jp/technology/lightedge/199811/100186.html
+  pdf_url: null
+  access: open
+  lang: ja
+  summary_ja: ガラス管外面に2本の帯状電極を持つ外部電極型Xe蛍光ランプの動作原理（多数の微細放電）と特長の解説。電圧の数値はない。
+
+- key: bogard_globe
+  topic: hobby
+  kind: hobby
+  year: 2009
+  title: Plasma Ball (The Plasma Globe)
+  authors: Scott Bogard
+  url: http://web.archive.org/web/20111217011037/http://bogard.110mb.com/Plasmaglobe.htm
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 冷蔵庫/エアコン用コンプレッサで排気しアルゴンを封入した自作グローブを、無整流フライバック(ハートレー発振)やテスラコイル(約500 kHz)で点灯した記録。圧力は数値なし。
+
+- key: pupman2009_cox
+  topic: hobby
+  kind: hobby
+  year: 2009
+  title: 'Re: [TCML] parker globe for sale (DC Cox on sphere pressure)'
+  authors: D.C. Cox (Resonance Research), quoted in Tesla Coil Mailing List
+  url: https://www.pupman.com/listarchives/2009/Aug/msg00196.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 展示用プラズマ球メーカーの人物による『多くのプラズマ球は5,500-7,000ミクロンで動作』という発言。単位の使い方が不正確で解釈に注意。
+
+- key: teslaboys_plasma
+  topic: hobby
+  kind: hobby
+  year: 2008
+  title: TeslaBoys Plasma Globe Projects (main, Charging, Power Supply, gas pages)
+  authors: Mark Dunn (TeslaBoys)
+  url: http://web.archive.org/web/20111018062730/http://www.teslaboys.com/Plasma/index.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 割れた12インチ球を修理し、Ne/Kr/Xe等を水銀マノメータで計量して封入。共振フライバック電源(18-25 kV, 22-27 kHz)で駆動し、ガスごとの好適周波数を記載。
+
+- key: pupman2005_speck
+  topic: hobby
+  kind: hobby
+  year: 2005
+  title: 'Re: green plasma globe'
+  authors: David Speck, Tesla list
+  url: https://pupman.com/listarchives/2005/Jan/msg00503.html
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: Bill Parker製プラズマ彫刻(12インチ球)はほぼ大気圧で動作するという所有者の伝聞的記述。
+
+- key: hackaday2012_dallienne
+  topic: hobby
+  kind: hobby
+  year: 2012
+  title: DIY Electron Accelerator (reader comment by a glassblower)
+  authors: david dallienne (Hackaday comment)
+  url: https://hackaday.com/2011/08/30/diy-electron-accelerator/
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: ガラス職人を名乗るコメント投稿者による、プラズマアートとネオンサインの充填圧の目安とアルゴン洗浄手順。
+
+- key: strattman_satw
+  topic: hobby
+  kind: product
+  year: null
+  title: Blue Plasma Tube / Blaues Plasma-Rohr (exhibit handout)
+  authors: Wayne Strattman (exhibit text, SATW)
+  url: https://www.satw.ch/fileadmin/user_upload/documents/03_Dialog/02_TecDays_TecNights/Blaues_Plasma-Rohr_Tube_de_plasma_bleu.pdf
+  pdf_url: https://www.satw.ch/fileadmin/user_upload/documents/03_Dialog/02_TecDays_TecNights/Blaues_Plasma-Rohr_Tube_de_plasma_bleu.pdf
+  access: open
+  lang: en
+  summary_ja: Strattman作『Blue Plasma Tube』の展示解説。希ガス混合+微量ドープガス(CO2等)でフィラメント化すること、配合・圧力・電圧・周波数は非公開であることを述べる。
+
+- key: willis2013_4hv
+  topic: hobby
+  kind: hobby
+  year: 2013
+  title: Decorative plasma display tubes (4hv.org forum thread)
+  authors: Carl A. Willis; Sigurthr and others
+  url: http://web.archive.org/web/20240122135909/https://4hv.org/e107_plugins/forum/forum_viewtopic.php?id=150630
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 高真空系と静電容量式マノメータでXe/Kr/Ne/N2/O2/I2を計量封入した無電極ガラス管・1 Lフラスコを、10-50 kHzの自作HF電源で水カップ経由に容量結合駆動。圧力と見え方(フィラメント/拡散)を多数報告。
+
+- key: sailer2024_hvf
+  topic: hobby
+  kind: hobby
+  year: 2024
+  title: 'Plasma Torid - Class E Self Resonant Dual/Stereo - Plasma Torid Build (post #15)'
+  authors: alan sailer (highvoltageforum.net)
+  url: https://highvoltageforum.net/index.php?topic=2919.0
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 自分で封入したキセノン50 Torrの球でもプラズマトロイドが動作したという報告(電源28 V 3 A)。
+
+- key: mcaluney2022_toroid
+  topic: hobby
+  kind: hobby
+  year: 2022
+  title: Xenon Plasma Toroid Theory
+  authors: Tate McAluney, Jeff Feigin
+  url: https://docs.google.com/document/d/12zzin_l4TYB7Etak3atULsMw10s3H--E5xJSFTTWbV8
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: キセノン15 Torr封入のホウケイ酸ガラス球を50 W・15.5 MHzのクラスE発振器で駆動するプラズマトロイドの解説文書。
+
+- key: iannini1988_tornado
+  topic: hobby
+  kind: hobby
+  year: 1988
+  title: Electronic Tornado - Plasma Display Power Supply (Radio-Electronics, March 1988, pp. 43-48, 82)
+  authors: Robert Iannini
+  url: https://teslauniverse.com/build/plans/electronic-tornado-plasma-display-power-supply
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: Eye-of-the-Storm型プラズマ球やネオン管を片側給電で駆動する汎用電源(整流160 VDC、ハートレー発振20-25 kHz、出力約10 kV)の製作記事。Information Unlimitedのキット。
+
+- key: burin2012_aps
+  topic: hobby
+  kind: paper
+  year: 2012
+  title: Sensitivity of RF-Driven Plasma Filaments to Trace Gases in Neon (APS DPP 2012 poster abstract TP8.116)
+  authors: M.J. Burin et al.
+  url: https://meetings-archive.aps.org/dpp/2012/tp8/116/
+  pdf_url: null
+  access: partial
+  lang: en
+  summary_ja: 市販プラズマ球(主にネオン、約740 Torr)のフィラメント形成が微量ガスと絶対圧に依存することを自作球で調べたポスター要旨。
+
+- key: loneoceans2003_flyglobe
+  topic: hobby
+  kind: hobby
+  year: 2003
+  title: Flyback Powered Plasma Globes
+  authors: Gao Guangyan (Loneoceans Laboratories)
+  url: http://web.archive.org/web/2020/https://www.loneoceans.com/labs/flyglobe/
+  pdf_url: null
+  access: open
+  lang: en
+  summary_ja: 40/60/100 Wの白熱電球を無整流フライバック(一次11.5 V・20 kHz AC)で駆動した電球プラズマグローブの観察記。
