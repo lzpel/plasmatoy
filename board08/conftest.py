@@ -1,5 +1,7 @@
 import functools
+import hashlib
 import importlib
+import random
 from pathlib import Path
 from types import ModuleType
 
@@ -18,3 +20,12 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:  # pytest がテ�
 def candidates(kind: str) -> tuple[ModuleType, ...]:
 	design = Path(__file__).parent / 'design'
 	return tuple(importlib.import_module('design.' + f.stem) for f in sorted(design.glob(kind + '[0-9]*.py')))
+
+
+@pytest.fixture
+def rng(request: pytest.FixtureRequest) -> random.Random:  # 実行順や並列化に依存しないテスト固有の乱数生成器
+	return random.Random(int.from_bytes(hashlib.sha256(request.node.nodeid.encode()).digest()[:8], 'little'))
+
+
+def sample(rng: random.Random | None, avg: float, pm_percent: float) -> float:  # rng が None なら公称値 avg、あれば ±pm_percent % の一様乱数
+	return avg if rng is None else avg * (1.0 + rng.uniform(-pm_percent, pm_percent) / 100.0)
